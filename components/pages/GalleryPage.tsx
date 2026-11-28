@@ -17,6 +17,20 @@ import { GalleryType } from "@/db/schema";
 
 const ITEMS_PER_LOAD = 16;
 
+// Staggered masonry aspect-ratio rhythm so cards form an authentic Pinterest waterfall
+const MASONRY_ASPECTS = [
+  "aspect-[3/4]",
+  "aspect-[4/3]",
+  "aspect-[4/5]",
+  "aspect-square",
+  "aspect-[4/3]",
+  "aspect-[2/3]",
+  "aspect-square",
+  "aspect-[4/5]",
+  "aspect-[5/4]",
+  "aspect-[3/4]",
+];
+
 const GalleryPage = ({
   galleryItems,
   categories,
@@ -28,7 +42,21 @@ const GalleryPage = ({
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [visibleCount, setVisibleCount] = useState(ITEMS_PER_LOAD);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const [columnCount, setColumnCount] = useState(4);
   const observerTarget = useRef<HTMLDivElement | null>(null);
+
+  // Responsive masonry column count (2 mobile, 3 tablet, 4 desktop)
+  useEffect(() => {
+    const updateColumns = () => {
+      const w = window.innerWidth;
+      if (w < 640) setColumnCount(2);
+      else if (w < 1024) setColumnCount(3);
+      else setColumnCount(4);
+    };
+    updateColumns();
+    window.addEventListener("resize", updateColumns);
+    return () => window.removeEventListener("resize", updateColumns);
+  }, []);
 
   // Normalize and deduplicate categories
   const normalizedCategories = useMemo(() => {
@@ -56,7 +84,23 @@ const GalleryPage = ({
     );
   }, [galleryItems, selectedCategory]);
 
-  const visibleImages = filteredImages.slice(0, visibleCount);
+  const visibleImages = useMemo(
+    () => filteredImages.slice(0, visibleCount),
+    [filteredImages, visibleCount]
+  );
+
+  // Distribute items left-to-right into columns for true masonry order
+  const masonryColumns = useMemo(() => {
+    const cols: { image: GalleryType; index: number }[][] = Array.from(
+      { length: columnCount },
+      () => []
+    );
+    visibleImages.forEach((image, index) => {
+      cols[index % columnCount].push({ image, index });
+    });
+    return cols;
+  }, [visibleImages, columnCount]);
+
   const hasMore = visibleCount < filteredImages.length;
   const currentLightboxItem =
     lightboxIndex !== null ? visibleImages[lightboxIndex] : null;
@@ -163,49 +207,56 @@ const GalleryPage = ({
           {/* Pinterest Masonry Grid */}
           {visibleImages.length > 0 ? (
             <>
-              <div className="columns-2 sm:columns-2 md:columns-3 lg:columns-4 gap-4">
-                {visibleImages.map((image, index) => (
-                  <div
-                    key={image.id || index}
-                    className="break-inside-avoid mb-4 group relative rounded-2xl overflow-hidden bg-muted/30 border border-border/40 shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer"
-                    onClick={() => setLightboxIndex(index)}
-                  >
-                    {/* Natural height image */}
-                    <img
-                      src={image.url}
-                      alt={image.title || "Sundarban Trip Photo"}
-                      loading="lazy"
-                      className="w-full h-auto object-cover rounded-2xl transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-
-                    {/* Pinterest Hover Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-3 sm:p-4 rounded-2xl">
-                      {/* Top Badges */}
-                      <div className="flex items-center justify-between">
-                        {image.category && (
-                          <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider bg-white/95 text-slate-900 px-2.5 py-1 rounded-full shadow backdrop-blur-sm">
-                            {image.category}
-                          </span>
-                        )}
-                        <button
-                          type="button"
-                          className="w-8 h-8 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-lg transition-transform hover:scale-110 ml-auto"
-                          title="View Full Photo"
-                          aria-label="View Full Photo"
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 items-start">
+                {masonryColumns.map((column, colIdx) => (
+                  <div key={colIdx} className="flex flex-col gap-3 sm:gap-4">
+                    {column.map(({ image, index }) => {
+                      const aspectClass =
+                        MASONRY_ASPECTS[index % MASONRY_ASPECTS.length];
+                      return (
+                        <div
+                          key={image.id || index}
+                          className={`group relative ${aspectClass} w-full rounded-2xl overflow-hidden bg-muted/30 border border-border/40 shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer`}
+                          onClick={() => setLightboxIndex(index)}
                         >
-                          <Maximize2 className="w-4 h-4" />
-                        </button>
-                      </div>
+                          <img
+                            src={image.url}
+                            alt={image.title || "Sundarban Trip Photo"}
+                            loading="lazy"
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                          />
 
-                      {/* Bottom Title */}
-                      {image.title && (
-                        <div>
-                          <h4 className="text-white text-xs sm:text-sm font-semibold leading-snug drop-shadow line-clamp-2">
-                            {image.title}
-                          </h4>
+                          {/* Pinterest Hover Overlay */}
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-3 sm:p-4">
+                            {/* Top Badges */}
+                            <div className="flex items-center justify-between">
+                              {image.category && (
+                                <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider bg-white/95 text-slate-900 px-2.5 py-1 rounded-full shadow backdrop-blur-sm">
+                                  {image.category}
+                                </span>
+                              )}
+                              <button
+                                type="button"
+                                className="w-8 h-8 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-lg transition-transform hover:scale-110 ml-auto"
+                                title="View Full Photo"
+                                aria-label="View Full Photo"
+                              >
+                                <Maximize2 className="w-4 h-4" />
+                              </button>
+                            </div>
+
+                            {/* Bottom Title */}
+                            {image.title && (
+                              <div>
+                                <h4 className="text-white text-xs sm:text-sm font-semibold leading-snug drop-shadow line-clamp-2">
+                                  {image.title}
+                                </h4>
+                              </div>
+                            )}
+                          </div>
                         </div>
-                      )}
-                    </div>
+                      );
+                    })}
                   </div>
                 ))}
               </div>
