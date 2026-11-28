@@ -204,6 +204,24 @@ export const PopularPackagesSection = ({
                         </div>
                       </div>
 
+                      {/* Price Display */}
+                      {pkg.price && (
+                        <div className="mb-4 flex items-baseline justify-between border-t border-border/50 pt-3">
+                          <span className="text-xs text-muted-foreground font-medium">Starting from</span>
+                          <div className="flex items-baseline gap-1.5">
+                            {pkg.originalPrice && (
+                              <span className="text-xs line-through text-muted-foreground">
+                                ₹{pkg.originalPrice}
+                              </span>
+                            )}
+                            <span className="text-lg font-bold text-emerald-700 dark:text-emerald-400">
+                              ₹{pkg.price}
+                            </span>
+                            <span className="text-[11px] text-muted-foreground">/ person</span>
+                          </div>
+                        </div>
+                      )}
+
                       {/* Action Buttons */}
                       <div>
                         <div className="flex items-center gap-3 mt-auto">

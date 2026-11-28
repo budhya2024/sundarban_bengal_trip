@@ -198,7 +198,7 @@ export const SonarBanglaPackagesSection = () => {
 
                       {/* Price & Action Buttons */}
                       <div>
-                        {/* Price Display (Commented out)
+                        {/* Price Display */}
                         {pkg.price && (
                           <div className="mb-4 flex items-baseline justify-between border-t border-border/50 pt-3">
                             <span className="text-xs text-muted-foreground font-medium">Starting from</span>
@@ -215,7 +215,6 @@ export const SonarBanglaPackagesSection = () => {
                             </div>
                           </div>
                         )}
-                        */}
 
                         <div className="flex items-center gap-3 mt-auto">
                           <div className="w-full">

@@ -390,13 +390,22 @@ const PackageDetailsPage = ({
                 data-aos="fade-left"
               >
                 <TourGallerySlider />
-                {/* <div className="text-center mb-6">
-                  <span className="text-muted-foreground">Starting from</span>
-                  <div className="font-display text-4xl font-bold text-primary">
-                    {data.price}
+                {data.price && (
+                  <div className="text-center mb-6 pt-2">
+                    <span className="text-sm text-muted-foreground font-medium">Starting from</span>
+                    <div className="flex items-center justify-center gap-2 mt-1">
+                      {data.originalPrice && (
+                        <span className="text-base text-muted-foreground line-through">
+                          ₹{data.originalPrice}
+                        </span>
+                      )}
+                      <div className="font-display text-3xl font-bold text-primary">
+                        ₹{data.price}
+                      </div>
+                      <span className="text-xs text-muted-foreground">/ person</span>
+                    </div>
                   </div>
-                  <span className="text-muted-foreground">per person</span>
-                </div> */}
+                )}
 
                 <div className="space-y-4 mb-6">
                   {/* <div className="flex items-center gap-3 text-muted-foreground">

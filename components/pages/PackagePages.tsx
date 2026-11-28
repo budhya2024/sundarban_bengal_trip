@@ -121,21 +121,26 @@ const Packages = ({
                   {/* Bottom */}
                   <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 md:gap-6 pt-4 md:pt-8 border-t border-border">
                     {/* Price */}
-                    {/* <div>
-                      <span className="text-sm text-muted-foreground">
-                        Starting From
-                      </span>
-
-                      <div className="flex items-center gap-3">
-                        <span className="text-lg text-muted-foreground line-through">
-                          ₹ {pkg.originalPrice}
+                    {pkg.price && (
+                      <div>
+                        <span className="text-sm text-muted-foreground">
+                          Starting From
                         </span>
 
-                        <h4 className="text-2xl md:text-3xl font-bold text-foreground">
-                          ₹ {pkg.price}
-                        </h4>
+                        <div className="flex items-center gap-3">
+                          {pkg.originalPrice && (
+                            <span className="text-lg text-muted-foreground line-through">
+                              ₹ {pkg.originalPrice}
+                            </span>
+                          )}
+
+                          <h4 className="text-2xl md:text-3xl font-bold text-foreground">
+                            ₹ {pkg.price}
+                          </h4>
+                          <span className="text-xs text-muted-foreground">/ person</span>
+                        </div>
                       </div>
-                    </div> */}
+                    )}
 
                     {/* Buttons */}
                     <div className="grid grid-cols-2 gap-4 w-full lg:w-auto">
