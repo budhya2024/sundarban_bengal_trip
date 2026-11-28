@@ -119,7 +119,7 @@ export const HeroSection = () => {
                   </p>
 
                   {/* Price block */}
-                  {/* <div>
+                  <div>
                     <p className="text-xs  md:text-sm font-medium uppercase tracking-wider text-white/70 mb-1">
                       Starting From
                     </p>
@@ -149,7 +149,7 @@ export const HeroSection = () => {
                     </div>
 
                 
-                  </div> */}
+                  </div>
                 </div>
               </div>
             </div>
