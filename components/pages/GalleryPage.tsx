@@ -30,6 +30,9 @@ const MASONRY_ASPECTS = [
   "aspect-[3/4]",
 ];
 
+const sanitizeUrl = (url?: string | null) =>
+  (url || "").replace(/['"]+/g, "").trim();
+
 const GalleryPage = ({
   galleryItems,
 }: {
@@ -38,38 +41,12 @@ const GalleryPage = ({
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [visibleCount, setVisibleCount] = useState(ITEMS_PER_LOAD);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
-  const [columnCount, setColumnCount] = useState(4);
   const observerTarget = useRef<HTMLDivElement | null>(null);
-
-  // Responsive masonry column count (2 mobile, 3 tablet, 4 desktop)
-  useEffect(() => {
-    const updateColumns = () => {
-      const w = window.innerWidth;
-      if (w < 640) setColumnCount(2);
-      else if (w < 1024) setColumnCount(3);
-      else setColumnCount(4);
-    };
-    updateColumns();
-    window.addEventListener("resize", updateColumns);
-    return () => window.removeEventListener("resize", updateColumns);
-  }, []);
 
   const visibleImages = useMemo(
     () => galleryItems.slice(0, visibleCount),
     [galleryItems, visibleCount]
   );
-
-  // Distribute items left-to-right into columns for true masonry order
-  const masonryColumns = useMemo(() => {
-    const cols: { image: GalleryType; index: number }[][] = Array.from(
-      { length: columnCount },
-      () => []
-    );
-    visibleImages.forEach((image, index) => {
-      cols[index % columnCount].push({ image, index });
-    });
-    return cols;
-  }, [visibleImages, columnCount]);
 
   const hasMore = visibleCount < galleryItems.length;
   const currentLightboxItem =
@@ -155,41 +132,44 @@ const GalleryPage = ({
           {/* Pinterest Masonry Grid */}
           {visibleImages.length > 0 ? (
             <>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 items-start">
-                {masonryColumns.map((column, colIdx) => (
-                  <div key={colIdx} className="flex flex-col gap-3 sm:gap-4">
-                    {column.map(({ image, index }) => {
-                      const aspectClass =
-                        MASONRY_ASPECTS[index % MASONRY_ASPECTS.length];
-                      return (
-                        <div
-                          key={image.id || index}
-                          className={`group relative ${aspectClass} w-full rounded-2xl overflow-hidden bg-muted/30 border border-border/40 shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer`}
-                          onClick={() => setLightboxIndex(index)}
-                        >
-                          <img
-                            src={image.url}
-                            alt={image.title || "Sundarban Trip Photo"}
-                            loading="lazy"
-                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                          />
+              <div className="columns-2 sm:columns-3 lg:columns-4 gap-3 sm:gap-4">
+                {visibleImages.map((image, index) => {
+                  const aspectClass =
+                    MASONRY_ASPECTS[index % MASONRY_ASPECTS.length];
+                  const imgSrc = sanitizeUrl(image.url);
+                  if (!imgSrc) return null;
 
-                          {/* Clean Hover Overlay */}
-                          <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-start justify-end p-3 sm:p-4">
-                            <button
-                              type="button"
-                              className="w-8 h-8 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-lg transition-transform hover:scale-110"
-                              title="View Full Photo"
-                              aria-label="View Full Photo"
-                            >
-                              <Maximize2 className="w-4 h-4" />
-                            </button>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                ))}
+                  return (
+                    <div
+                      key={image.id || index}
+                      className={`break-inside-avoid mb-3 sm:mb-4 group relative block w-full ${aspectClass} rounded-2xl overflow-hidden bg-muted/30 border border-border/40 shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer`}
+                      onClick={() => setLightboxIndex(index)}
+                    >
+                      <img
+                        src={imgSrc}
+                        alt={image.title || "Sundarban Trip Photo"}
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+
+                      {/* Clean Hover Overlay */}
+                      <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-start justify-end p-3 sm:p-4">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setLightboxIndex(index);
+                          }}
+                          className="w-8 h-8 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-lg transition-transform hover:scale-110"
+                          title="View Full Photo"
+                          aria-label="View Full Photo"
+                        >
+                          <Maximize2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
 
               {/* INFINITE SCROLL TRIGGER & SPINNER */}
@@ -263,7 +243,7 @@ const GalleryPage = ({
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={currentLightboxItem.url}
+              src={sanitizeUrl(currentLightboxItem.url)}
               alt={currentLightboxItem.title || "Sundarban Photo"}
               className="max-w-full max-h-[80vh] object-contain rounded-xl shadow-2xl"
             />
