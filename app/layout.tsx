@@ -10,7 +10,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { SocialSidebar } from "@/components/SocialSidebar";
-import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import TanstackProvider from "@/components/TanstackProvider";
 
 export const metadata: Metadata = {
@@ -439,8 +438,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <ScrollToTop />
 
             <SocialSidebar />
-
-            <ScrollToTopButton />
 
             {/* <GlobalBookingModal /> */}
 
