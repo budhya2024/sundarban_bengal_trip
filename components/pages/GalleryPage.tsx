@@ -7,7 +7,6 @@ import { PageHeader } from "@/components/PageHeader";
 import {
   X,
   ImageOff,
-  RefreshCcw,
   Loader2,
   ChevronLeft,
   ChevronRight,
@@ -33,12 +32,9 @@ const MASONRY_ASPECTS = [
 
 const GalleryPage = ({
   galleryItems,
-  categories,
 }: {
   galleryItems: GalleryType[];
-  categories: string[];
 }) => {
-  const [selectedCategory, setSelectedCategory] = useState("all");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [visibleCount, setVisibleCount] = useState(ITEMS_PER_LOAD);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
@@ -58,35 +54,9 @@ const GalleryPage = ({
     return () => window.removeEventListener("resize", updateColumns);
   }, []);
 
-  // Normalize and deduplicate categories
-  const normalizedCategories = useMemo(() => {
-    const set = new Set<string>();
-    set.add("all");
-    categories.forEach((c) => {
-      if (c && typeof c === "string") {
-        set.add(c.trim().toLowerCase());
-      }
-    });
-    return Array.from(set);
-  }, [categories]);
-
-  // Reset visible count when category changes
-  useEffect(() => {
-    setVisibleCount(ITEMS_PER_LOAD);
-  }, [selectedCategory]);
-
-  const filteredImages = useMemo(() => {
-    if (selectedCategory.toLowerCase() === "all") {
-      return galleryItems;
-    }
-    return galleryItems.filter(
-      (img) => (img.category || "").toLowerCase() === selectedCategory.toLowerCase()
-    );
-  }, [galleryItems, selectedCategory]);
-
   const visibleImages = useMemo(
-    () => filteredImages.slice(0, visibleCount),
-    [filteredImages, visibleCount]
+    () => galleryItems.slice(0, visibleCount),
+    [galleryItems, visibleCount]
   );
 
   // Distribute items left-to-right into columns for true masonry order
@@ -101,7 +71,7 @@ const GalleryPage = ({
     return cols;
   }, [visibleImages, columnCount]);
 
-  const hasMore = visibleCount < filteredImages.length;
+  const hasMore = visibleCount < galleryItems.length;
   const currentLightboxItem =
     lightboxIndex !== null ? visibleImages[lightboxIndex] : null;
 
@@ -116,7 +86,7 @@ const GalleryPage = ({
           setIsLoadingMore(true);
           setTimeout(() => {
             setVisibleCount((prev) =>
-              Math.min(prev + ITEMS_PER_LOAD, filteredImages.length)
+              Math.min(prev + ITEMS_PER_LOAD, galleryItems.length)
             );
             setIsLoadingMore(false);
           }, 200);
@@ -132,7 +102,7 @@ const GalleryPage = ({
         observer.unobserve(currentTarget);
       }
     };
-  }, [hasMore, filteredImages.length, isLoadingMore]);
+  }, [hasMore, galleryItems.length, isLoadingMore]);
 
   // Lightbox keyboard navigation (Esc, Left, Right)
   useEffect(() => {
@@ -182,28 +152,6 @@ const GalleryPage = ({
 
       <section className="py-8 md:py-16">
         <div className="container px-4 sm:px-6">
-          {/* Pinterest-style Category Filter Bar */}
-          {galleryItems.length > 0 && (
-            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8 md:mb-12">
-              {normalizedCategories.map((category) => {
-                const isActive = selectedCategory === category;
-                return (
-                  <button
-                    key={category}
-                    onClick={() => setSelectedCategory(category)}
-                    className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold capitalize transition-all duration-200 ${
-                      isActive
-                        ? "bg-emerald-700 text-white shadow-md shadow-emerald-700/25 scale-105"
-                        : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground hover:scale-102"
-                    }`}
-                  >
-                    {category}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-
           {/* Pinterest Masonry Grid */}
           {visibleImages.length > 0 ? (
             <>
@@ -226,33 +174,16 @@ const GalleryPage = ({
                             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                           />
 
-                          {/* Pinterest Hover Overlay */}
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-3 sm:p-4">
-                            {/* Top Badges */}
-                            <div className="flex items-center justify-between">
-                              {image.category && (
-                                <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider bg-white/95 text-slate-900 px-2.5 py-1 rounded-full shadow backdrop-blur-sm">
-                                  {image.category}
-                                </span>
-                              )}
-                              <button
-                                type="button"
-                                className="w-8 h-8 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-lg transition-transform hover:scale-110 ml-auto"
-                                title="View Full Photo"
-                                aria-label="View Full Photo"
-                              >
-                                <Maximize2 className="w-4 h-4" />
-                              </button>
-                            </div>
-
-                            {/* Bottom Title */}
-                            {image.title && (
-                              <div>
-                                <h4 className="text-white text-xs sm:text-sm font-semibold leading-snug drop-shadow line-clamp-2">
-                                  {image.title}
-                                </h4>
-                              </div>
-                            )}
+                          {/* Clean Hover Overlay */}
+                          <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-start justify-end p-3 sm:p-4">
+                            <button
+                              type="button"
+                              className="w-8 h-8 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-lg transition-transform hover:scale-110"
+                              title="View Full Photo"
+                              aria-label="View Full Photo"
+                            >
+                              <Maximize2 className="w-4 h-4" />
+                            </button>
                           </div>
                         </div>
                       );
@@ -271,9 +202,9 @@ const GalleryPage = ({
                   <span>Loading more photos...</span>
                 </div>
               ) : (
-                filteredImages.length > ITEMS_PER_LOAD && (
+                galleryItems.length > ITEMS_PER_LOAD && (
                   <div className="text-center mt-8 md:mt-16 text-muted-foreground text-sm font-medium">
-                    Showing all {filteredImages.length} photos
+                    Showing all {galleryItems.length} photos
                   </div>
                 )
               )}
@@ -285,25 +216,11 @@ const GalleryPage = ({
                 <ImageOff className="w-10 h-10 text-muted-foreground/40" />
               </div>
               <h3 className="text-2xl font-display font-bold text-foreground mb-2">
-                {galleryItems.length === 0
-                  ? "Gallery is Empty"
-                  : `No photos in "${selectedCategory}"`}
+                Gallery is Empty
               </h3>
-              <p className="text-muted-foreground max-w-xs mb-8 text-sm">
-                {galleryItems.length === 0
-                  ? "We are currently updating our collection. Please check back later."
-                  : `We couldn't find any photos under ${selectedCategory}.`}
+              <p className="text-muted-foreground max-w-xs text-sm">
+                We are currently updating our collection. Please check back later.
               </p>
-
-              {galleryItems.length > 0 && (
-                <button
-                  onClick={() => setSelectedCategory("all")}
-                  className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold hover:underline text-sm"
-                >
-                  <RefreshCcw size={16} />
-                  View All Photos
-                </button>
-              )}
             </div>
           )}
         </div>
@@ -315,13 +232,10 @@ const GalleryPage = ({
           className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
           onClick={() => setLightboxIndex(null)}
         >
-          {/* Top Bar with title, category and close */}
+          {/* Top Bar with counter and close */}
           <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-white z-20 pointer-events-none">
             <div className="flex items-center gap-3 pointer-events-auto">
-              <span className="text-xs uppercase tracking-wider font-semibold bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full">
-                {currentLightboxItem.category || "Sundarban"}
-              </span>
-              <span className="text-xs text-white/70">
+              <span className="text-xs text-white/80 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full">
                 {(lightboxIndex ?? 0) + 1} of {visibleImages.length}
               </span>
             </div>
@@ -343,21 +257,16 @@ const GalleryPage = ({
             <ChevronLeft className="w-6 h-6 sm:w-7 sm:h-7" />
           </button>
 
-          {/* Image & Caption */}
+          {/* Image */}
           <div
             className="relative max-w-5xl max-h-[85vh] flex flex-col items-center justify-center z-10"
             onClick={(e) => e.stopPropagation()}
           >
             <img
               src={currentLightboxItem.url}
-              alt={currentLightboxItem.title}
-              className="max-w-full max-h-[75vh] object-contain rounded-xl shadow-2xl"
+              alt={currentLightboxItem.title || "Sundarban Photo"}
+              className="max-w-full max-h-[80vh] object-contain rounded-xl shadow-2xl"
             />
-            {currentLightboxItem.title && (
-              <p className="mt-4 text-center text-white/90 text-sm sm:text-base font-medium max-w-xl">
-                {currentLightboxItem.title}
-              </p>
-            )}
           </div>
 
           {/* Next Button */}
