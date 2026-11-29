@@ -11,17 +11,20 @@ export const MobileCallbackBar = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
 
+  const isHiddenRoute =
+    pathname?.includes("admin") || pathname?.startsWith("/packages/");
+
   useEffect(() => {
-    if (pathname?.includes("admin")) return;
+    if (isHiddenRoute) return;
 
     const timer = setTimeout(() => {
       setIsVisible(true);
     }, 5000);
 
     return () => clearTimeout(timer);
-  }, [pathname]);
+  }, [isHiddenRoute]);
 
-  if (pathname?.includes("admin")) return null;
+  if (isHiddenRoute) return null;
 
   const showBar = isVisible && !isDismissed;
 
