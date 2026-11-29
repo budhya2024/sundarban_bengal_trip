@@ -14,7 +14,7 @@ export const MobileCallbackBar = () => {
 
   return (
     <>
-      <div className="fixed bottom-0 left-0 right-0 md:bottom-5 md:right-5 md:left-auto z-40">
+      <div className="fixed max-md:bottom-0 max-md:left-0 max-md:right-0 md:bottom-5 md:right-5 z-50">
         <div className="relative bg-card/95 backdrop-blur-md border-t md:border border-border/80 shadow-elevated md:shadow-2xl px-3.5 py-2.5 md:px-5 md:py-3.5 flex items-center justify-between gap-3 md:gap-6 rounded-none md:rounded-2xl">
           {/* Top-Middle Close Button */}
           <button
