@@ -103,11 +103,11 @@ export const HeroSection = () => {
                 <div className="max-w-md text-white mt-20">
 
                   {/* Title */}
-                  <h1
+                  <h2
                     className="text-2xl sm:text-4xl xl:text-5xl lg:text-6xl font-bold leading-tight mb-3 md:mb-5"
                   >
                     {slide.title}
-                  </h1>
+                  </h2>
 
 
 
@@ -119,7 +119,7 @@ export const HeroSection = () => {
                   </p>
 
                   {/* Price block */}
-                  <div>
+                  {/* <div>
                     <p className="text-xs  md:text-sm font-medium uppercase tracking-wider text-white/70 mb-1">
                       Starting From
                     </p>
@@ -148,8 +148,8 @@ export const HeroSection = () => {
                       </p>
                     </div>
 
-                
-                  </div>
+
+                  </div> */}
                 </div>
               </div>
             </div>

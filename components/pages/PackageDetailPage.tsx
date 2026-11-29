@@ -443,12 +443,7 @@ const PackageDetailsPage = ({
                         </div>
                       )}
 
-                      <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-primary mb-3 pb-2.5 border-b border-border/60">
-                        <ShieldCheck className="w-4 h-4 shrink-0 text-primary" />
-                        <span>
-                          100% Verified Partners &amp; Best Price Guarantee
-                        </span>
-                      </div>
+
                     </>
                   );
                 })()}
