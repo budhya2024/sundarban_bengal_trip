@@ -2,19 +2,30 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { PhoneCall, Tag } from "lucide-react";
+import { PhoneCall, Tag, X } from "lucide-react";
 import { BookingModal } from "@/components/BookingModal";
 
 export const MobileCallbackBar = () => {
   const pathname = usePathname();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isDismissed, setIsDismissed] = useState(false);
 
-  if (pathname?.includes("admin")) return null;
+  if (pathname?.includes("admin") || isDismissed) return null;
 
   return (
     <>
-      <div className="fixed bottom-2.5 left-2.5 right-2.5 z-40 md:hidden">
-        <div className="bg-card/95 backdrop-blur-md border border-border/80 rounded-2xl shadow-elevated px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <div className="fixed bottom-0 left-0 right-0 z-40 md:hidden">
+        <div className="relative bg-card/95 backdrop-blur-md border-t border-border shadow-elevated px-3.5 py-2.5 flex items-center justify-between gap-2 rounded-none">
+          {/* Top-Middle Close Button */}
+          <button
+            type="button"
+            onClick={() => setIsDismissed(true)}
+            aria-label="Close callback bar"
+            className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-card border border-border shadow-md flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+
           <div className="min-w-0">
             <p className="text-[11px] text-muted-foreground leading-tight">
               Plan your dream trip
@@ -31,7 +42,7 @@ export const MobileCallbackBar = () => {
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-[#064e3b] hover:bg-[#003c2f] text-white px-3.5 py-2.5 text-xs font-semibold shadow-sm transition-colors"
+            className="shrink-0 inline-flex items-center gap-1.5 rounded-[4px] bg-[#064e3b] hover:bg-[#003c2f] text-white px-3.5 py-2.5 text-xs font-semibold shadow-sm transition-colors"
           >
             <PhoneCall className="w-3.5 h-3.5 shrink-0" />
             <span>Request a Call Back</span>
