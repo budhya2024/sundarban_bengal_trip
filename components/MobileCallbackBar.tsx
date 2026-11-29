@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { CalendarCheck, Tag, X } from "lucide-react";
 import { BookingModal } from "@/components/BookingModal";
@@ -8,14 +8,32 @@ import { BookingModal } from "@/components/BookingModal";
 export const MobileCallbackBar = () => {
   const pathname = usePathname();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
 
-  if (pathname?.includes("admin") || isDismissed) return null;
+  useEffect(() => {
+    if (pathname?.includes("admin")) return;
+
+    const timer = setTimeout(() => {
+      setIsVisible(true);
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  }, [pathname]);
+
+  if (pathname?.includes("admin")) return null;
+
+  const showBar = isVisible && !isDismissed;
 
   return (
     <>
-      <div className="fixed max-md:bottom-0 max-md:left-0 max-md:right-0 md:bottom-5 md:right-5 z-50">
-        <div className="relative overflow-hidden bg-[#064e3b] text-white border-t md:border border-emerald-700/60 shadow-elevated md:shadow-2xl px-3.5 py-2.5 md:px-5 md:py-3.5 flex items-center justify-between gap-3 md:gap-5 rounded-none md:rounded-2xl">
+      <div
+        className={`fixed max-md:bottom-0 max-md:left-0 max-md:right-0 md:bottom-4 md:right-4 z-50 transition-all duration-500 ease-out ${showBar
+          ? "translate-y-0 opacity-100 pointer-events-auto"
+          : "translate-y-[150%] opacity-0 pointer-events-none"
+          }`}
+      >
+        <div className="relative overflow-hidden bg-[#064e3b] text-white border-t md:border border-emerald-700/60 shadow-elevated md:shadow-2xl px-3.5 py-2.5 md:px-5 md:py-3.5 flex items-center justify-between gap-3 md:gap-5 rounded-none md:rounded-sm">
           <span className="shine" />
 
           <div className="min-w-0 relative z-10">
@@ -43,14 +61,7 @@ export const MobileCallbackBar = () => {
               <span>Book Your Trip</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => setIsDismissed(true)}
-              aria-label="Close bar"
-              className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors shrink-0"
-            >
-              <X className="w-3.5 h-3.5 md:w-4 md:h-4" />
-            </button>
+
           </div>
         </div>
       </div>

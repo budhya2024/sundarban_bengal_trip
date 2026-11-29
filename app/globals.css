@@ -391,30 +391,32 @@ select:focus {
 .shine {
   position: absolute;
   top: 0;
-  left: -100%;
-  width: 40%;
+  left: 0;
+  width: 55%;
   height: 100%;
   background: linear-gradient(120deg,
       transparent 0%,
-      rgba(255, 255, 255, 0.45) 50%,
+      rgba(255, 255, 255, 0.1) 30%,
+      rgba(255, 255, 255, 0.28) 50%,
+      rgba(255, 255, 255, 0.1) 70%,
       transparent 100%);
-  transform: skewX(-25deg);
-  animation: shine 3.5s ease-in-out infinite;
+  transform: translateX(-160%) skewX(-25deg);
+  animation: shine 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   pointer-events: none;
-  will-change: left;
+  will-change: transform;
 }
 
 @keyframes shine {
   0% {
-    left: -100%;
+    transform: translateX(-160%) skewX(-25deg);
   }
 
-  65% {
-    left: 170%;
+  55% {
+    transform: translateX(320%) skewX(-25deg);
   }
 
   100% {
-    left: 170%;
+    transform: translateX(320%) skewX(-25deg);
   }
 }
 
