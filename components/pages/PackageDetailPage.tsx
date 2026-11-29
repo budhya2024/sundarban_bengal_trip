@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { PackageValues } from "@/schemas/package.schema";
-import { BookingModal } from "../BookingModal";
+import { SidebarBookingForm } from "../SidebarBookingForm";
 import { FaCarSide } from "react-icons/fa6";
 import { cn } from "@/lib/utils";
 import { TourGallerySlider } from "@/components/TourGallerySlider";
@@ -407,23 +407,7 @@ const PackageDetailsPage = ({
                   </div>
                 )}
 
-                <div className="space-y-4 mb-6">
-                  {/* <div className="flex items-center gap-3 text-muted-foreground">
-                    <Calendar className="w-5 h-5 text-secondary" />
-                    <span>Daily departures available</span>
-                  </div> */}
-                  {/* <div className="flex items-center gap-3 text-muted-foreground">
-                    <Users className="w-5 h-5 text-secondary" />
-                    <span>{data.groupSize}</span>
-                  </div> */}
-                </div>
-                <div className="flex gap-2 items-center">
-
-                  <BookingModal packageName={data.packageName} />
-                  <Button variant="outline" className="w-full text-base h-12" asChild>
-                    <Link href="/contact">Custom Tour</Link>
-                  </Button>
-                </div>
+                <SidebarBookingForm packageName={data.packageName} />
               </div>
             </div>
           </div>
