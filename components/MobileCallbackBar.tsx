@@ -15,7 +15,7 @@ export const MobileCallbackBar = () => {
   return (
     <>
       <div className="fixed bottom-0 left-0 right-0 md:bottom-5 md:right-5 md:left-auto z-40">
-        <div className="relative bg-card/95 backdrop-blur-md border-t md:border border-border shadow-elevated px-3.5 py-2.5 md:px-4 md:py-3 flex items-center justify-between gap-3 md:gap-5 rounded-none md:rounded-lg">
+        <div className="relative bg-card/95 backdrop-blur-md border-t md:border border-border/80 shadow-elevated md:shadow-2xl px-3.5 py-2.5 md:px-5 md:py-3.5 flex items-center justify-between gap-3 md:gap-6 rounded-none md:rounded-2xl">
           {/* Top-Middle Close Button */}
           <button
             type="button"
@@ -27,14 +27,14 @@ export const MobileCallbackBar = () => {
           </button>
 
           <div className="min-w-0">
-            <p className="text-[11px] text-muted-foreground leading-tight">
+            <p className="text-[11px] md:text-xs text-muted-foreground leading-tight">
               Explore Sundarban Delta
             </p>
-            <p className="text-sm font-bold text-foreground leading-tight mt-0.5 truncate">
+            <p className="text-sm md:text-base font-bold text-foreground leading-tight mt-0.5 truncate">
               Best Tour Packages
             </p>
-            <span className="mt-1 inline-flex items-center gap-1 rounded-[4px] bg-secondary px-2 py-0.5 text-[10px] font-semibold text-secondary-foreground">
-              <Tag className="w-2.5 h-2.5" />
+            <span className="mt-1.5 inline-flex items-center gap-1 rounded-[4px] md:rounded-md bg-secondary px-2 py-0.5 text-[10px] md:text-[11px] font-semibold text-secondary-foreground">
+              <Tag className="w-2.5 h-2.5 md:w-3 md:h-3" />
               Upto 20% OFF
             </span>
           </div>
@@ -42,10 +42,12 @@ export const MobileCallbackBar = () => {
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="relative overflow-hidden shrink-0 inline-flex items-center gap-1.5 rounded-[4px] bg-[#064e3b] hover:bg-[#003c2f] text-white px-4 py-2.5 text-xs sm:text-sm font-semibold shadow-sm transition-colors"
+            className="relative overflow-hidden shrink-0 inline-flex items-center gap-2 rounded-[4px] md:rounded-xl bg-[#064e3b] hover:bg-[#003c2f] text-white px-4 py-2.5 md:px-5 md:py-3 text-xs md:text-sm font-semibold shadow-sm transition-colors"
           >
             <span className="shine" />
-            <CalendarCheck className="w-3.5 h-3.5 shrink-0 relative z-10" />
+            <span className="relative z-10 w-5 h-5 md:w-6 md:h-6 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+              <CalendarCheck className="w-3 h-3 md:w-3.5 md:h-3.5" />
+            </span>
             <span className="relative z-10">Book Your Trip</span>
           </button>
         </div>
