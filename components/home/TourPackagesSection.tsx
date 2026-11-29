@@ -197,22 +197,22 @@ export const TourPackagesSection = () => {
                         <PackagePriceDisplay
                           price={pkg.price}
                           originalPrice={pkg.originalPrice}
-                          className="mb-4 border-t border-border/50 pt-3"
+                          className="mb-3 border-t border-border/50 pt-2.5"
                         />
 
-                        <div className="flex items-center gap-3 mt-auto">
+                        <div className="flex items-center gap-2.5 mt-auto">
                           <div className="w-full">
                             <BookingModal
                               packageName={pkg.packageName}
                               triggerLabel="Book Now"
-                              triggerClassName="text-sm rounded-[4px] font-medium w-full"
+                              triggerClassName="h-10 text-sm rounded-[4px] font-medium w-full"
                             />
                           </div>
 
                           <div className="w-full">
                             <Button
                               variant="outline"
-                              className="h-12 px-6 rounded-[4px] font-medium w-full"
+                              className="h-10 px-4 text-sm rounded-[4px] font-medium w-full"
                               onClick={() => router.push(`/packages/${pkg.key}`)}
                             >
                               View Details

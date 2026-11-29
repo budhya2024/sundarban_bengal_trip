@@ -202,23 +202,23 @@ export const SonarBanglaPackagesSection = () => {
                         <PackagePriceDisplay
                           price={pkg.price}
                           originalPrice={pkg.originalPrice}
-                          priceClassName="text-xl font-bold text-amber-600 dark:text-amber-400"
-                          className="mb-4 border-t border-border/50 pt-3"
+                          priceClassName="text-base sm:text-lg font-bold text-amber-600 dark:text-amber-400"
+                          className="mb-3 border-t border-border/50 pt-2.5"
                         />
 
-                        <div className="flex items-center gap-3 mt-auto">
+                        <div className="flex items-center gap-2.5 mt-auto">
                           <div className="w-full">
                             <BookingModal
                               packageName={pkg.packageName}
                               triggerLabel="Book Now"
-                              triggerClassName="text-sm rounded-[4px] font-medium w-full bg-amber-600 hover:bg-amber-700 text-white"
+                              triggerClassName="h-10 text-sm rounded-[4px] font-medium w-full bg-amber-600 hover:bg-amber-700 text-white"
                             />
                           </div>
 
                           <div className="w-full">
                             <Button
                               variant="outline"
-                              className="h-12 px-6 rounded-[4px] font-medium w-full hover:bg-primary text-primary"
+                              className="h-10 px-4 text-sm rounded-[4px] font-medium w-full hover:bg-primary text-primary"
                               onClick={() => router.push(`/packages/${pkg.key}`)}
                             >
                               View Details

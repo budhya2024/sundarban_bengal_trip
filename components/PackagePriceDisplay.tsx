@@ -26,32 +26,42 @@ export const PackagePriceDisplay = ({
 
   return (
     <div className={className}>
-      <div className="flex items-center gap-2 flex-wrap">
+      <div className="flex items-center gap-1.5 flex-wrap">
         <span
           className={
             size === "lg"
-              ? "text-sm text-muted-foreground font-medium"
-              : "text-xs text-muted-foreground font-medium"
+              ? "text-xs sm:text-sm text-muted-foreground font-medium"
+              : "text-[11px] text-muted-foreground font-medium"
           }
         >
           Starting From
         </span>
 
         {savings > 0 && (
-          <span className="inline-flex items-center gap-1 rounded-[4px] border border-amber-300/80 bg-amber-50 dark:bg-amber-950/40 dark:border-amber-700/60 px-2 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
-            <Tag className="w-3 h-3" />
+          <span
+            className={`inline-flex items-center gap-1 rounded-[4px] border border-amber-300/80 bg-amber-50 dark:bg-amber-950/40 dark:border-amber-700/60 font-semibold text-amber-700 dark:text-amber-300 ${
+              size === "lg"
+                ? "px-2 py-0.5 text-[11px]"
+                : "px-1.5 py-0.5 text-[10px]"
+            }`}
+          >
+            <Tag className={size === "lg" ? "w-3 h-3" : "w-2.5 h-2.5"} />
             Save ₹{savings.toLocaleString("en-IN")}
           </span>
         )}
       </div>
 
-      <div className="flex items-baseline gap-2 mt-1">
+      <div
+        className={`flex items-baseline gap-1.5 ${
+          size === "lg" ? "mt-1" : "mt-0.5"
+        }`}
+      >
         {originalPrice && (
           <span
             className={
               size === "lg"
-                ? "text-base md:text-lg text-muted-foreground line-through"
-                : "text-sm text-muted-foreground line-through"
+                ? "text-sm md:text-base text-muted-foreground line-through"
+                : "text-xs text-muted-foreground line-through"
             }
           >
             ₹{originalPrice}
@@ -61,13 +71,21 @@ export const PackagePriceDisplay = ({
           className={
             priceClassName ||
             (size === "lg"
-              ? "text-2xl md:text-3xl font-bold text-foreground"
-              : "text-xl font-bold text-emerald-700 dark:text-emerald-400")
+              ? "text-xl md:text-2xl font-bold text-foreground"
+              : "text-base sm:text-lg font-bold text-emerald-700 dark:text-emerald-400")
           }
         >
           ₹{price}
         </span>
-        <span className="text-xs text-muted-foreground">/ person</span>
+        <span
+          className={
+            size === "lg"
+              ? "text-xs text-muted-foreground"
+              : "text-[11px] text-muted-foreground"
+          }
+        >
+          / person
+        </span>
       </div>
     </div>
   );
