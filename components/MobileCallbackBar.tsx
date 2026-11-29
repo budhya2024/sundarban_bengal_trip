@@ -51,7 +51,8 @@ export const MobileCallbackBar = () => {
       </div>
 
       <BookingModal
-        packageName="Sundarban Tour Package"
+        packageName=""
+        showPackageSelect
         isOpen={isModalOpen}
         onOpenChange={setIsModalOpen}
         hideTrigger

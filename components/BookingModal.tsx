@@ -41,6 +41,7 @@ import { Button, ButtonProps } from "@/components/ui/button";
 import { BookingSchema, BookingValues } from "@/schemas/booking.schema";
 import { useToast } from "@/hooks/use-toast";
 import { createBooking } from "@/app/actions/home.actions";
+import { getPackageKeys } from "@/app/actions/package.actions";
 
 interface BookingModalProps {
   packageName: string;
@@ -50,6 +51,7 @@ interface BookingModalProps {
   isOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
   hideTrigger?: boolean;
+  showPackageSelect?: boolean;
 }
 
 export const BookingModal = ({
@@ -60,9 +62,11 @@ export const BookingModal = ({
   isOpen,
   onOpenChange,
   hideTrigger = false,
+  showPackageSelect = false,
 }: BookingModalProps) => {
   const [isPending, startTransition] = useTransition();
   const [internalBookingOpen, setInternalBookingOpen] = useState(false);
+  const [packages, setPackages] = useState<{ key: string; name: string }[]>([]);
 
   const bookingOpen = isOpen !== undefined ? isOpen : internalBookingOpen;
   const [isSuccess, setIsSuccess] = useState(false);
@@ -84,6 +88,15 @@ export const BookingModal = ({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // Fetch packages when dropdown is enabled
+  useEffect(() => {
+    if (!showPackageSelect) return;
+    (async () => {
+      const { data, success } = await getPackageKeys();
+      if (success && data) setPackages(data);
+    })();
+  }, [showPackageSelect]);
+
   const form = useForm<BookingValues>({
     resolver: zodResolver(BookingSchema),
     defaultValues: {
@@ -92,7 +105,7 @@ export const BookingModal = ({
       phone: "",
       date: "",
       guests: "1",
-      package: packageName,
+      package: showPackageSelect ? "" : packageName,
       status: "pending",
     },
   });
@@ -145,8 +158,16 @@ export const BookingModal = ({
                 Book Your Trip
               </DialogTitle>
               <DialogDescription className="text-muted-foreground leading-relaxed">
-                You are booking for{" "}
-                <span className="font-semibold text-[#064e3b]">{packageName}</span>. Fill in your details and our travel expert will confirm your booking within 24 hours.
+                {showPackageSelect ? (
+                  <>
+                    Fill in your details and select your preferred tour package. Our travel expert will confirm your booking within 24 hours.
+                  </>
+                ) : (
+                  <>
+                    You are booking for{" "}
+                    <span className="font-semibold text-[#064e3b]">{packageName}</span>. Fill in your details and our travel expert will confirm your booking within 24 hours.
+                  </>
+                )}
               </DialogDescription>
             </DialogHeader>
 
@@ -314,6 +335,62 @@ export const BookingModal = ({
                     )}
                   />
                 </div>
+
+                {/* Package Dropdown (when showPackageSelect is enabled) */}
+                {showPackageSelect && (
+                  <FormField
+                    control={form.control}
+                    name="package"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-xs font-semibold uppercase text-muted-foreground">
+                          Tour Package
+                        </FormLabel>
+                        <div className="relative">
+                          <FaBoxOpen className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10" />
+                          <FormControl>
+                            <select
+                              {...field}
+                              className={`w-full h-12 pl-12 pr-10 rounded-sm border border-input bg-background text-sm focus-visible:outline-none focus:outline-none focus-visible:ring-0 shadow-none appearance-none cursor-pointer truncate ${
+                                !field.value ? "text-muted-foreground" : "text-foreground"
+                              }`}
+                            >
+                              <option value="" disabled className="text-muted-foreground bg-background">
+                                Select tour package
+                              </option>
+                              {packages?.map((pkg) => (
+                                <option
+                                  key={pkg.key}
+                                  value={pkg.name}
+                                  className="text-foreground bg-background"
+                                >
+                                  {pkg.name}
+                                </option>
+                              ))}
+                            </select>
+                          </FormControl>
+                          <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-muted-foreground">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="opacity-70"
+                            >
+                              <path d="m6 9 6 6 6-6" />
+                            </svg>
+                          </div>
+                        </div>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                )}
 
                 {/* Trust row */}
                 <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground pt-1">
