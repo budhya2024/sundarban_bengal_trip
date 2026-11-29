@@ -15,22 +15,12 @@ export const MobileCallbackBar = () => {
   return (
     <>
       <div className="fixed max-md:bottom-0 max-md:left-0 max-md:right-0 md:bottom-5 md:right-5 z-50">
-        <div className="relative bg-card/95 backdrop-blur-md border-t md:border border-border/80 shadow-elevated md:shadow-2xl px-3.5 py-2.5 md:px-5 md:py-3.5 flex items-center justify-between gap-3 md:gap-6 rounded-none md:rounded-2xl">
-          {/* Top-Middle Close Button */}
-          <button
-            type="button"
-            onClick={() => setIsDismissed(true)}
-            aria-label="Close bar"
-            className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-card border border-border shadow-md flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <X className="w-3.5 h-3.5" />
-          </button>
-
+        <div className="relative bg-[#064e3b] text-white   shadow-elevated md:shadow-sm px-3.5 py-2.5 md:px-5 md:py-3.5 flex items-center justify-between gap-3 md:gap-5 rounded-none md:rounded-2xl">
           <div className="min-w-0">
-            <p className="text-[11px] md:text-xs text-muted-foreground leading-tight">
-              Explore Sundarban Delta
+            <p className="text-[11px] md:text-xs text-emerald-100/80 leading-tight">
+              Explore Sundarban
             </p>
-            <p className="text-sm md:text-base font-bold text-foreground leading-tight mt-0.5 truncate">
+            <p className="text-sm md:text-base font-bold text-white leading-tight mt-0.5 truncate">
               Best Tour Packages
             </p>
             <span className="mt-1.5 inline-flex items-center gap-1 rounded-[4px] md:rounded-md bg-secondary px-2 py-0.5 text-[10px] md:text-[11px] font-semibold text-secondary-foreground">
@@ -39,17 +29,28 @@ export const MobileCallbackBar = () => {
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setIsModalOpen(true)}
-            className="relative overflow-hidden shrink-0 inline-flex items-center gap-2 rounded-[4px] md:rounded-xl bg-[#064e3b] hover:bg-[#003c2f] text-white px-4 py-2.5 md:px-5 md:py-3 text-xs md:text-sm font-semibold shadow-sm transition-colors"
-          >
-            <span className="shine" />
-            <span className="relative z-10 w-5 h-5 md:w-6 md:h-6 rounded-full bg-white/15 flex items-center justify-center shrink-0">
-              <CalendarCheck className="w-3 h-3 md:w-3.5 md:h-3.5" />
-            </span>
-            <span className="relative z-10">Book Your Trip</span>
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsModalOpen(true)}
+              className="relative overflow-hidden inline-flex items-center gap-2 rounded-[4px] md:rounded-xl bg-white hover:bg-emerald-50 text-[#064e3b] px-3.5 py-2.5 md:px-4 md:py-2.5 text-xs md:text-sm font-semibold shadow-sm transition-colors"
+            >
+              <span className="shine" />
+              <span className="relative z-10 w-5 h-5 md:w-6 md:h-6 rounded-full bg-[#064e3b]/10 flex items-center justify-center shrink-0">
+                <CalendarCheck className="w-3 h-3 md:w-3.5 md:h-3.5" />
+              </span>
+              <span className="relative z-10">Book Your Trip</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsDismissed(true)}
+              aria-label="Close bar"
+              className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors shrink-0"
+            >
+              <X className="w-3.5 h-3.5 md:w-4 md:h-4" />
+            </button>
+          </div>
         </div>
       </div>
 
