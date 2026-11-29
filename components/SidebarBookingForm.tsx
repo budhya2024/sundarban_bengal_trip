@@ -117,7 +117,7 @@ export const SidebarBookingForm = ({ packageName }: { packageName: string }) => 
           type="button"
           variant="outline"
           size="sm"
-          className="w-full rounded-[4px]"
+          className="w-full rounded-sm"
           onClick={() => setIsSuccess(false)}
         >
           Send Another Inquiry
@@ -144,7 +144,7 @@ export const SidebarBookingForm = ({ packageName }: { packageName: string }) => 
                   <Input
                     placeholder="Enter your full name"
                     {...field}
-                    className="pl-9 h-10 rounded-[4px] focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none shadow-none"
+                    className="pl-9 h-11 rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none shadow-none"
                   />
                 </div>
               </FormControl>
@@ -169,7 +169,7 @@ export const SidebarBookingForm = ({ packageName }: { packageName: string }) => 
                     type="tel"
                     placeholder="9876543210"
                     {...field}
-                    className="pl-9 h-10 rounded-[4px] focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none shadow-none"
+                    className="pl-9 h-11 rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none shadow-none"
                   />
                 </div>
               </FormControl>
@@ -194,7 +194,7 @@ export const SidebarBookingForm = ({ packageName }: { packageName: string }) => 
                     type="email"
                     placeholder="your.email@gmail.com"
                     {...field}
-                    className="pl-9 pr-9 h-10 rounded-[4px] focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none shadow-none"
+                    className="pl-9 pr-9 h-11 rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none shadow-none"
                   />
                   {isEmailValid && (
                     <CheckCircle2 className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-primary" />
@@ -223,18 +223,17 @@ export const SidebarBookingForm = ({ packageName }: { packageName: string }) => 
                     <button
                       type="button"
                       onClick={() => setCalOpen((o) => !o)}
-                      className={`w-full h-10 pl-8 pr-2.5 text-left border border-input rounded-[4px] bg-background text-sm focus:outline-none focus:ring-0 truncate ${
-                        field.value
-                          ? "text-foreground"
-                          : "text-muted-foreground"
-                      }`}
+                      className={`w-full h-11 pl-8 pr-2.5 text-left border border-input rounded-sm bg-background text-sm focus:outline-none focus:ring-0 truncate ${field.value
+                        ? "text-foreground"
+                        : "text-muted-foreground"
+                        }`}
                     >
                       {field.value
                         ? new Date(field.value).toLocaleDateString("en-IN", {
-                            day: "2-digit",
-                            month: "short",
-                            year: "numeric",
-                          })
+                          day: "2-digit",
+                          month: "short",
+                          year: "numeric",
+                        })
                         : "Select Date"}
                     </button>
 
@@ -286,7 +285,7 @@ export const SidebarBookingForm = ({ packageName }: { packageName: string }) => 
                       min="1"
                       placeholder="2"
                       {...field}
-                      className="pl-8 h-10 rounded-[4px] focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none shadow-none"
+                      className="pl-8 h-11 rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none shadow-none"
                     />
                   </div>
                 </FormControl>
@@ -300,7 +299,7 @@ export const SidebarBookingForm = ({ packageName }: { packageName: string }) => 
         <Button
           type="submit"
           disabled={isPending}
-          className="w-full h-11 rounded-[4px] text-sm text-white font-semibold bg-[#064e3b] hover:bg-[#003c2f] transition-all duration-300 mt-1"
+          className="w-full h-11 rounded-sm text-sm text-white font-semibold bg-[#064e3b] hover:bg-[#003c2f] transition-all duration-300 mt-1"
         >
           {isPending ? (
             <>
@@ -317,7 +316,7 @@ export const SidebarBookingForm = ({ packageName }: { packageName: string }) => 
 
         <Button
           variant="outline"
-          className="w-full h-10 text-sm font-medium rounded-[4px]"
+          className="w-full h-10 text-sm font-medium rounded-sm"
           asChild
         >
           <Link href="/contact">Need a Custom Tour?</Link>
