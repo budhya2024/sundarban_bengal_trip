@@ -11,7 +11,6 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { SocialSidebar } from "@/components/SocialSidebar";
 import { MobileCallbackBar } from "@/components/MobileCallbackBar";
-import { DesktopCustomTourButton } from "@/components/DesktopCustomTourButton";
 import TanstackProvider from "@/components/TanstackProvider";
 
 export const metadata: Metadata = {
@@ -442,8 +441,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <SocialSidebar />
 
             <MobileCallbackBar />
-
-            <DesktopCustomTourButton />
 
             {/* <GlobalBookingModal /> */}
 
