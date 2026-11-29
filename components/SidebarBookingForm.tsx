@@ -16,6 +16,7 @@ import {
   FaPhoneAlt,
   FaCheckCircle,
 } from "react-icons/fa";
+import { CheckCircle2 } from "lucide-react";
 
 import {
   Form,
@@ -60,11 +61,14 @@ export const SidebarBookingForm = ({ packageName }: { packageName: string }) => 
       email: "",
       phone: "",
       date: "",
-      guests: "1",
+      guests: "2",
       package: packageName,
       status: "pending",
     },
   });
+
+  const emailValue = form.watch("email");
+  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue || "");
 
   useEffect(() => {
     form.setValue("package", packageName);
@@ -81,7 +85,7 @@ export const SidebarBookingForm = ({ packageName }: { packageName: string }) => 
           email: "",
           phone: "",
           date: "",
-          guests: "1",
+          guests: "2",
           package: packageName,
           status: "pending",
         });
@@ -97,8 +101,8 @@ export const SidebarBookingForm = ({ packageName }: { packageName: string }) => 
 
   if (isSuccess) {
     return (
-      <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 dark:bg-emerald-950/30 dark:border-emerald-800 p-6 text-center space-y-3">
-        <div className="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mx-auto">
+      <div className="rounded-xl border border-primary/20 bg-primary/5 p-6 text-center space-y-3">
+        <div className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto">
           <FaCheckCircle className="w-6 h-6" />
         </div>
         <h4 className="font-display text-xl font-bold text-foreground">
@@ -106,16 +110,14 @@ export const SidebarBookingForm = ({ packageName }: { packageName: string }) => 
         </h4>
         <p className="text-sm text-muted-foreground leading-relaxed">
           Thank you for inquiring about{" "}
-          <span className="font-semibold text-[#064e3b] dark:text-emerald-400">
-            {packageName}
-          </span>
-          . Our travel expert will confirm your booking within 24 hours.
+          <span className="font-semibold text-primary">{packageName}</span>. Our
+          travel expert will confirm your booking within 24 hours.
         </p>
         <Button
           type="button"
           variant="outline"
           size="sm"
-          className="w-full"
+          className="w-full rounded-xl"
           onClick={() => setIsSuccess(false)}
         >
           Send Another Inquiry
@@ -125,41 +127,141 @@ export const SidebarBookingForm = ({ packageName }: { packageName: string }) => 
   }
 
   return (
-    <div className="border-t border-border/60 pt-5">
-      {/* Header matching BookingModal */}
-      <div className="space-y-1.5 mb-4">
-        <h3 className="font-display text-2xl font-semibold text-foreground">
-          Book Your Trip
-        </h3>
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          You are booking for{" "}
-          <span className="font-semibold text-[#064e3b] dark:text-emerald-400">
-            {packageName}
-          </span>
-          . Fill in your details and our travel expert will confirm your booking
-          within 24 hours.
-        </p>
-      </div>
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        {/* Your Name */}
+        <FormField
+          control={form.control}
+          name="name"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className="text-sm font-medium text-foreground">
+                Your Name <span className="text-destructive">*</span>
+              </FormLabel>
+              <FormControl>
+                <div className="relative">
+                  <FaUser className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    placeholder="Enter your full name"
+                    {...field}
+                    className="pl-10 h-11 rounded-xl focus-visible:ring-1 focus-visible:ring-primary shadow-none"
+                  />
+                </div>
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
 
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-          {/* Name */}
+        {/* Phone Number (without country code) */}
+        <FormField
+          control={form.control}
+          name="phone"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className="text-sm font-medium text-foreground">
+                Phone Number <span className="text-destructive">*</span>
+              </FormLabel>
+              <FormControl>
+                <div className="relative">
+                  <FaPhoneAlt className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    type="tel"
+                    placeholder="9876543210"
+                    {...field}
+                    className="pl-10 h-11 rounded-xl focus-visible:ring-1 focus-visible:ring-primary shadow-none"
+                  />
+                </div>
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        {/* Email Address */}
+        <FormField
+          control={form.control}
+          name="email"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className="text-sm font-medium text-foreground">
+                Email Address <span className="text-destructive">*</span>
+              </FormLabel>
+              <FormControl>
+                <div className="relative">
+                  <FaEnvelope className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    type="email"
+                    placeholder="your.email@gmail.com"
+                    {...field}
+                    className="pl-10 pr-10 h-11 rounded-xl focus-visible:ring-1 focus-visible:ring-primary shadow-none"
+                  />
+                  {isEmailValid && (
+                    <CheckCircle2 className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-primary" />
+                  )}
+                </div>
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        {/* Travel Date + Guests — side by side */}
+        <div className="grid grid-cols-2 gap-3">
+          {/* Travel Date */}
           <FormField
             control={form.control}
-            name="name"
+            name="date"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-xs font-semibold uppercase text-muted-foreground">
-                  Full Name
+                <FormLabel className="text-sm font-medium text-foreground">
+                  Travel Date <span className="text-destructive">*</span>
                 </FormLabel>
                 <FormControl>
-                  <div className="relative">
-                    <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input
-                      placeholder="Enter your full name"
-                      {...field}
-                      className="pl-12 h-11 rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0 shadow-none"
-                    />
+                  <div className="relative" ref={calRef}>
+                    <FaCalendarAlt className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-primary pointer-events-none z-10" />
+                    <button
+                      type="button"
+                      onClick={() => setCalOpen((o) => !o)}
+                      className={`w-full h-11 pl-10 pr-3 text-left border border-input rounded-xl bg-background text-sm focus:outline-none focus:ring-1 focus:ring-primary truncate ${
+                        field.value
+                          ? "text-foreground"
+                          : "text-muted-foreground"
+                      }`}
+                    >
+                      {field.value
+                        ? new Date(field.value).toLocaleDateString("en-IN", {
+                            day: "2-digit",
+                            month: "short",
+                            year: "numeric",
+                          })
+                        : "Select Date"}
+                    </button>
+
+                    {/* Calendar popover — opens upward */}
+                    {calOpen && (
+                      <div className="absolute z-50 bottom-full mb-2 left-0 shadow-xl rounded-xl overflow-hidden border border-border bg-card">
+                        <Calendar
+                          minDate={today}
+                          value={field.value ? new Date(field.value) : null}
+                          onChange={(val) => {
+                            if (val instanceof Date) {
+                              const yyyy = val.getFullYear();
+                              const mm = String(val.getMonth() + 1).padStart(
+                                2,
+                                "0"
+                              );
+                              const dd = String(val.getDate()).padStart(
+                                2,
+                                "0"
+                              );
+                              field.onChange(`${yyyy}-${mm}-${dd}`);
+                            }
+                            setCalOpen(false);
+                          }}
+                        />
+                      </div>
+                    )}
                   </div>
                 </FormControl>
                 <FormMessage />
@@ -167,23 +269,24 @@ export const SidebarBookingForm = ({ packageName }: { packageName: string }) => 
             )}
           />
 
-          {/* Email */}
+          {/* Guests */}
           <FormField
             control={form.control}
-            name="email"
+            name="guests"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-xs font-semibold uppercase text-muted-foreground">
-                  Email
+                <FormLabel className="text-sm font-medium text-foreground">
+                  Guests <span className="text-destructive">*</span>
                 </FormLabel>
                 <FormControl>
                   <div className="relative">
-                    <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <FaUsers className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
-                      type="email"
-                      placeholder="Your email"
+                      type="number"
+                      min="1"
+                      placeholder="2"
                       {...field}
-                      className="pl-12 h-11 rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0 shadow-none"
+                      className="pl-10 h-11 rounded-xl focus-visible:ring-1 focus-visible:ring-primary shadow-none"
                     />
                   </div>
                 </FormControl>
@@ -191,166 +294,35 @@ export const SidebarBookingForm = ({ packageName }: { packageName: string }) => 
               </FormItem>
             )}
           />
+        </div>
 
-          {/* Phone */}
-          <FormField
-            control={form.control}
-            name="phone"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="text-xs font-semibold uppercase text-muted-foreground">
-                  Phone Number
-                </FormLabel>
-                <FormControl>
-                  <div className="relative">
-                    <FaPhoneAlt className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input
-                      type="tel"
-                      placeholder="Your phone number"
-                      {...field}
-                      className="pl-12 h-11 rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0 shadow-none"
-                    />
-                  </div>
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+        {/* Submit Button */}
+        <Button
+          type="submit"
+          disabled={isPending}
+          className="w-full h-12 rounded-xl text-base text-white font-semibold bg-[#064e3b] hover:bg-[#003c2f] transition-all duration-300 mt-1"
+        >
+          {isPending ? (
+            <>
+              <FaSpinner className="w-4 h-4 mr-2 animate-spin" />
+              Confirming...
+            </>
+          ) : (
+            <>
+              <FaPaperPlane className="w-3.5 h-3.5 mr-2" />
+              Book Now
+            </>
+          )}
+        </Button>
 
-          {/* Date + Guests — side by side */}
-          <div className="grid grid-cols-2 gap-3">
-            {/* Travel Date — React Calendar */}
-            <FormField
-              control={form.control}
-              name="date"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-xs font-semibold uppercase text-muted-foreground">
-                    Travel Date
-                  </FormLabel>
-                  <FormControl>
-                    <div className="relative" ref={calRef}>
-                      <FaCalendarAlt className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10" />
-                      <button
-                        type="button"
-                        onClick={() => setCalOpen((o) => !o)}
-                        className={`w-full h-11 pl-10 pr-3 text-left border border-input rounded-[4px] bg-background text-sm focus:outline-none focus:ring-0 ${
-                          field.value
-                            ? "text-foreground"
-                            : "text-muted-foreground"
-                        }`}
-                      >
-                        {field.value
-                          ? new Date(field.value).toLocaleDateString("en-IN", {
-                              day: "2-digit",
-                              month: "short",
-                              year: "numeric",
-                            })
-                          : "Travel date"}
-                      </button>
-
-                      {/* Calendar popover — opens upward */}
-                      {calOpen && (
-                        <div className="absolute z-50 bottom-full mb-2 left-0 shadow-xl rounded-xl overflow-hidden border border-border bg-card">
-                          <Calendar
-                            minDate={today}
-                            value={field.value ? new Date(field.value) : null}
-                            onChange={(val) => {
-                              if (val instanceof Date) {
-                                const yyyy = val.getFullYear();
-                                const mm = String(val.getMonth() + 1).padStart(
-                                  2,
-                                  "0"
-                                );
-                                const dd = String(val.getDate()).padStart(
-                                  2,
-                                  "0"
-                                );
-                                field.onChange(`${yyyy}-${mm}-${dd}`);
-                              }
-                              setCalOpen(false);
-                            }}
-                          />
-                        </div>
-                      )}
-                    </div>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            {/* Guests */}
-            <FormField
-              control={form.control}
-              name="guests"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-xs font-semibold uppercase text-muted-foreground">
-                    Guests
-                  </FormLabel>
-                  <FormControl>
-                    <div className="relative">
-                      <FaUsers className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input
-                        type="number"
-                        min="1"
-                        placeholder="Guests"
-                        {...field}
-                        className="pl-10 h-11 rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0 shadow-none"
-                      />
-                    </div>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-          </div>
-
-          {/* Trust row */}
-          <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground pt-1">
-            <span className="flex items-center gap-1">
-              <FaCheckCircle className="text-emerald-600 w-3 h-3" />
-              No payment required
-            </span>
-            <span className="flex items-center gap-1">
-              <FaCheckCircle className="text-emerald-600 w-3 h-3" />
-              Callback within 24 hours
-            </span>
-            <span className="flex items-center gap-1">
-              <FaCheckCircle className="text-emerald-600 w-3 h-3" />
-              WhatsApp support
-            </span>
-          </div>
-
-          {/* Submit Button */}
-          <Button
-            type="submit"
-            disabled={isPending}
-            className="w-full h-12 rounded-sm text-base text-white font-semibold bg-[#064e3b] hover:bg-[#003c2f] transition-all duration-300"
-          >
-            {isPending ? (
-              <>
-                <FaSpinner className="w-4 h-4 mr-2 animate-spin" />
-                Confirming...
-              </>
-            ) : (
-              <>
-                <FaPaperPlane className="w-3.5 h-3.5 mr-2" />
-                Book Now
-              </>
-            )}
-          </Button>
-
-          <Button
-            variant="outline"
-            className="w-full h-10 text-sm font-medium rounded-sm"
-            asChild
-          >
-            <Link href="/contact">Need a Custom Tour?</Link>
-          </Button>
-        </form>
-      </Form>
-    </div>
+        <Button
+          variant="outline"
+          className="w-full h-10 text-sm font-medium rounded-xl"
+          asChild
+        >
+          <Link href="/contact">Need a Custom Tour?</Link>
+        </Button>
+      </form>
+    </Form>
   );
 };

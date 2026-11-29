@@ -22,6 +22,7 @@ import {
   Utensils,
   Info,
   ShieldCheck,
+  Tag,
 } from "lucide-react";
 import Link from "next/link";
 import { PackageValues } from "@/schemas/package.schema";
@@ -385,25 +386,72 @@ const PackageDetailsPage = ({
             {/* Sidebar - Booking Card */}
             <div className="lg:col-span-1">
               <div
-                className="bg-card rounded-2xl p-6 shadow-elevated sticky top-24"
+                className="bg-card rounded-2xl p-5 sm:p-6 shadow-elevated border border-border/60 sticky top-24"
                 data-aos="fade-left"
               >
-                {data.price && (
-                  <div className="text-center mb-6 pt-2">
-                    <span className="text-sm text-muted-foreground font-medium">Starting from</span>
-                    <div className="flex items-center justify-center gap-2 mt-1">
-                      {data.originalPrice && (
-                        <span className="text-base text-muted-foreground line-through">
-                          ₹{data.originalPrice}
-                        </span>
+                {(() => {
+                  const numericPrice = Number(
+                    String(data.price || "").replace(/[^\d]/g, "")
+                  );
+                  const numericOrig = Number(
+                    String(data.originalPrice || "").replace(/[^\d]/g, "")
+                  );
+                  const savings =
+                    numericOrig > numericPrice && numericPrice > 0
+                      ? numericOrig - numericPrice
+                      : 0;
+
+                  return (
+                    <>
+                      {(data.price || data.duration) && (
+                        <div className="rounded-xl border border-primary/20 bg-primary/5 p-4 mb-4 flex items-center justify-between gap-3">
+                          <div className="space-y-2">
+                            {data.duration && (
+                              <div className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                                <Clock className="w-4 h-4 text-primary shrink-0" />
+                                <span>{data.duration}</span>
+                              </div>
+                            )}
+                            {savings > 0 && (
+                              <div className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold text-secondary-foreground">
+                                <Tag className="w-3 h-3" />
+                                <span>
+                                  Save ₹{savings.toLocaleString("en-IN")}
+                                </span>
+                              </div>
+                            )}
+                          </div>
+
+                          {data.price && (
+                            <div className="text-right shrink-0">
+                              <div className="flex items-center justify-end gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                                <span>Starting from</span>
+                                {data.originalPrice && (
+                                  <span className="line-through font-normal">
+                                    ₹{data.originalPrice}
+                                  </span>
+                                )}
+                              </div>
+                              <div className="font-display text-2xl sm:text-3xl font-bold text-primary leading-tight">
+                                ₹{data.price}
+                              </div>
+                              <div className="text-xs text-muted-foreground">
+                                per person
+                              </div>
+                            </div>
+                          )}
+                        </div>
                       )}
-                      <div className="font-display text-3xl font-bold text-primary">
-                        ₹{data.price}
+
+                      <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-primary mb-4 pb-3 border-b border-border/60">
+                        <ShieldCheck className="w-4 h-4 shrink-0 text-primary" />
+                        <span>
+                          100% Verified Partners &amp; Best Price Guarantee
+                        </span>
                       </div>
-                      <span className="text-xs text-muted-foreground">/ person</span>
-                    </div>
-                  </div>
-                )}
+                    </>
+                  );
+                })()}
 
                 <SidebarBookingForm packageName={data.packageName} />
               </div>
