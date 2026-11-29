@@ -28,7 +28,6 @@ import { PackageValues } from "@/schemas/package.schema";
 import { SidebarBookingForm } from "../SidebarBookingForm";
 import { FaCarSide } from "react-icons/fa6";
 import { cn } from "@/lib/utils";
-import { TourGallerySlider } from "@/components/TourGallerySlider";
 
 const PackageDetailsPage = ({
   data,
@@ -389,7 +388,6 @@ const PackageDetailsPage = ({
                 className="bg-card rounded-2xl p-6 shadow-elevated sticky top-24"
                 data-aos="fade-left"
               >
-                <TourGallerySlider />
                 {data.price && (
                   <div className="text-center mb-6 pt-2">
                     <span className="text-sm text-muted-foreground font-medium">Starting from</span>
