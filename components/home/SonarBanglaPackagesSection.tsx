@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { BookingModal } from "@/components/BookingModal";
+import { PackagePriceDisplay } from "@/components/PackagePriceDisplay";
 
 import { FaClock, FaStar, FaCarSide, FaBed } from "react-icons/fa6";
 import { GiHotMeal } from "react-icons/gi";
@@ -198,23 +199,12 @@ export const SonarBanglaPackagesSection = () => {
 
                       {/* Price & Action Buttons */}
                       <div>
-                        {/* Price Display */}
-                        {pkg.price && (
-                          <div className="mb-4 flex items-baseline justify-between border-t border-border/50 pt-3">
-                            <span className="text-xs text-muted-foreground font-medium">Starting from</span>
-                            <div className="flex items-baseline gap-1.5">
-                              {pkg.originalPrice && (
-                                <span className="text-xs line-through text-muted-foreground">
-                                  ₹{pkg.originalPrice}
-                                </span>
-                              )}
-                              <span className="text-lg font-bold text-amber-600 dark:text-amber-400">
-                                ₹{pkg.price}
-                              </span>
-                              <span className="text-[11px] text-muted-foreground">/ person</span>
-                            </div>
-                          </div>
-                        )}
+                        <PackagePriceDisplay
+                          price={pkg.price}
+                          originalPrice={pkg.originalPrice}
+                          priceClassName="text-xl font-bold text-amber-600 dark:text-amber-400"
+                          className="mb-4 border-t border-border/50 pt-3"
+                        />
 
                         <div className="flex items-center gap-3 mt-auto">
                           <div className="w-full">

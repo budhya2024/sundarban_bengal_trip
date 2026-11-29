@@ -404,8 +404,8 @@ const PackageDetailsPage = ({
                   return (
                     <>
                       {(data.price || data.duration) && (
-                        <div className="rounded-xl border border-primary/20 bg-primary/5 p-4 mb-4 flex items-center justify-between gap-3">
-                          <div className="space-y-2">
+                        <div className="rounded-lg border border-primary/20 bg-primary/5 p-3.5 mb-3 flex items-center justify-between gap-3">
+                          <div className="space-y-1.5">
                             {data.duration && (
                               <div className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
                                 <Clock className="w-4 h-4 text-primary shrink-0" />
@@ -413,7 +413,7 @@ const PackageDetailsPage = ({
                               </div>
                             )}
                             {savings > 0 && (
-                              <div className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold text-secondary-foreground">
+                              <div className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-2.5 py-0.5 text-xs font-semibold text-secondary-foreground">
                                 <Tag className="w-3 h-3" />
                                 <span>
                                   Save ₹{savings.toLocaleString("en-IN")}
@@ -443,7 +443,7 @@ const PackageDetailsPage = ({
                         </div>
                       )}
 
-                      <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-primary mb-4 pb-3 border-b border-border/60">
+                      <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-primary mb-3 pb-2.5 border-b border-border/60">
                         <ShieldCheck className="w-4 h-4 shrink-0 text-primary" />
                         <span>
                           100% Verified Partners &amp; Best Price Guarantee
