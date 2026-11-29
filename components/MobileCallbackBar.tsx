@@ -28,7 +28,8 @@ export const MobileCallbackBar = () => {
   return (
     <>
       <div
-        className={`fixed max-md:bottom-0 max-md:left-0 max-md:right-0 md:bottom-4 md:right-4 z-50 transition-all duration-500 ease-out ${showBar
+        style={{ position: "fixed" }}
+        className={`fixed bottom-0 left-0 right-0 md:left-auto md:bottom-4 md:right-4 z-50 transition-all duration-500 ease-out ${showBar
           ? "translate-y-0 opacity-100 pointer-events-auto"
           : "translate-y-[150%] opacity-0 pointer-events-none"
           }`}
