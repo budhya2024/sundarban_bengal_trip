@@ -228,6 +228,8 @@ export async function upsertPackage(values: PackageValues, existingKey?: string)
     }
 
     // 4. Invalidate Caches
+    revalidatePath("/");
+    revalidatePath("/packages");
     revalidatePath("/admin/package");
     revalidatePath(`/packages/${packageKey}`);
     if (existingKey && existingKey !== packageKey) {
@@ -256,6 +258,8 @@ export async function deletePackage(key: string) {
     }
 
     // Clear the cache for the listing page and the specific public page
+    revalidatePath("/");
+    revalidatePath("/packages");
     revalidatePath("/admin/package");
     revalidatePath(`/packages/${key}`);
 

@@ -3,8 +3,7 @@
 import React, { useTransition, useState, useRef, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import Calendar from "react-calendar";
-import "react-calendar/dist/Calendar.css";
+import { LazyCalendar } from "@/components/LazyCalendar";
 import Link from "next/link";
 import {
   FaSpinner,
@@ -240,7 +239,7 @@ export const SidebarBookingForm = ({ packageName }: { packageName: string }) => 
                     {/* Calendar popover — opens upward */}
                     {calOpen && (
                       <div className="absolute z-50 bottom-full mb-2 left-0 shadow-xl rounded-lg overflow-hidden border border-border bg-card">
-                        <Calendar
+                        <LazyCalendar
                           minDate={today}
                           value={field.value ? new Date(field.value) : null}
                           onChange={(val) => {

@@ -15,11 +15,18 @@ const MASONRY_LAYOUT = [
   "col-span-1 row-span-1",
 ];
 
-export const GallerySection = () => {
-  const [galleryImages, setGalleryImages] = useState<GalleryType[]>([]);
-  const [loading, setLoading] = useState(true);
+export const GallerySection = ({
+  initialImages,
+}: {
+  initialImages?: GalleryType[];
+} = {}) => {
+  const [galleryImages, setGalleryImages] = useState<GalleryType[]>(
+    initialImages || [],
+  );
+  const [loading, setLoading] = useState(!initialImages);
 
   useEffect(() => {
+    if (initialImages) return;
     const fetchGalleryImages = async () => {
       const { success, data } = await getAllGalleryItems(5);
       if (success && data) {
@@ -28,7 +35,7 @@ export const GallerySection = () => {
       setLoading(false);
     };
     fetchGalleryImages();
-  }, []);
+  }, [initialImages]);
 
   return (
     <section className="py-10 md:py-16">
@@ -40,9 +47,9 @@ export const GallerySection = () => {
           <span className="text-secondary font-medium text-sm uppercase tracking-wider">
             Gallery
           </span>
-          <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground mt-2 mb-4">
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mt-2 mb-4">
             Sundarban Jungle Safari Moments
-          </h3>
+          </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
             Explore the stunning wildlife and breathtaking landscapes captured
             by our travelers.
@@ -81,7 +88,7 @@ export const GallerySection = () => {
                     alt={image.title || "Sundarban Gallery"}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
-                    quality={90}
+                    quality={75}
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />

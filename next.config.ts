@@ -7,8 +7,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
     formats: ["image/avif", "image/webp"],
-    deviceSizes: [360, 480, 640, 750, 828, 1080, 1200, 1920],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    deviceSizes: [384, 640, 828, 1200, 1920],
+    imageSizes: [32, 64, 96, 256, 384],
     minimumCacheTTL: 31536000,
     remotePatterns: [
       {
@@ -31,6 +31,9 @@ const nextConfig: NextConfig = {
       "react-icons",
       "date-fns",
       "framer-motion",
+      "swiper",
+      "react-hook-form",
+      "zod",
       "@radix-ui/react-accordion",
       "@radix-ui/react-dialog",
       "@radix-ui/react-alert-dialog",

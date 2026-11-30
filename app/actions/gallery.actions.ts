@@ -4,6 +4,7 @@ import { uploadImageFromBase64 } from "@/app/actions/imagekit.actions";
 import { db } from "@/db";
 import { gallery as Gallery } from "@/db/schema";
 import { desc, eq, notInArray } from "drizzle-orm";
+import { revalidatePath } from "next/cache";
 
 export async function fetchGallertyCategories() {
   try {
@@ -35,6 +36,8 @@ export const addGallery = async (data: any) => {
       .insert(Gallery)
       .values({ ...data })
       .returning();
+    revalidatePath("/");
+    revalidatePath("/gallery");
     return { success: true, data: result[0] };
   } catch (error) {
     console.error("Error adding gallery:", error);
@@ -66,6 +69,8 @@ export const getAllGalleryItems = async (limit?: number) => {
 export async function deleteGalleryItem(id: string) {
   try {
     await db.delete(Gallery).where(eq(Gallery.id, id));
+    revalidatePath("/");
+    revalidatePath("/gallery");
     return { success: true };
   } catch (error) {
     console.error("Error Gallery Item Delete ", error);

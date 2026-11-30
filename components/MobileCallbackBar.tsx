@@ -70,13 +70,15 @@ export const MobileCallbackBar = () => {
         </div>
       </div>
 
-      <BookingModal
-        packageName=""
-        showPackageSelect
-        isOpen={isModalOpen}
-        onOpenChange={setIsModalOpen}
-        hideTrigger
-      />
+      {isModalOpen && (
+        <BookingModal
+          packageName=""
+          showPackageSelect
+          isOpen={isModalOpen}
+          onOpenChange={setIsModalOpen}
+          hideTrigger
+        />
+      )}
     </>
   );
 };

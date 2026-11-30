@@ -3,8 +3,7 @@
 import { useEffect, useState, useTransition, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import Calendar from "react-calendar";
-import "react-calendar/dist/Calendar.css";
+import { LazyCalendar } from "@/components/LazyCalendar";
 import {
   FaLock,
   FaPhoneAlt,
@@ -52,10 +51,18 @@ const INPUT_CLS = `
   placeholder:text-muted-foreground
 `;
 
-export const BookingForm = ({ isModal = false }: { isModal?: boolean }) => {
+export const BookingForm = ({
+  isModal = false,
+  initialPackages,
+}: {
+  isModal?: boolean;
+  initialPackages?: { key: string; name: string }[];
+}) => {
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
-  const [packages, setPackages] = useState<{ key: string; name: string }[]>([]);
+  const [packages, setPackages] = useState<{ key: string; name: string }[]>(
+    initialPackages || [],
+  );
   const [calOpen, setCalOpen] = useState(false);
   const calRef = useRef<HTMLDivElement>(null);
 
@@ -73,11 +80,12 @@ export const BookingForm = ({ isModal = false }: { isModal?: boolean }) => {
   }, []);
 
   useEffect(() => {
+    if (initialPackages) return;
     (async () => {
       const { data, success } = await getPackageKeys();
       if (success) setPackages(data);
     })();
-  }, []);
+  }, [initialPackages]);
 
   const form = useForm<BookingValues>({
     resolver: zodResolver(BookingSchema),
@@ -230,7 +238,7 @@ export const BookingForm = ({ isModal = false }: { isModal?: boolean }) => {
                         {/* Calendar popover */}
                         {calOpen && (
                           <div className="absolute z-50 bottom-full mb-2 left-0 shadow-lg rounded-xl overflow-hidden border border-border bg-card">
-                            <Calendar
+                            <LazyCalendar
                               minDate={today}
                               value={
                                 field.value ? new Date(field.value) : null

@@ -3,7 +3,6 @@ import Script from "next/script";
 import { IBM_Plex_Sans, Hind_Siliguri } from "next/font/google";
 
 import "./globals.css";
-import "swiper/css";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toaster";
@@ -11,7 +10,6 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { SocialSidebar } from "@/components/SocialSidebar";
 import { MobileCallbackBar } from "@/components/MobileCallbackBar";
-import TanstackProvider from "@/components/TanstackProvider";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sundarbanbengaltrip.com"),
@@ -119,7 +117,7 @@ export const metadata: Metadata = {
 
 const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-ibm-plex-sans",
   display: "swap",
   preload: true,
@@ -127,9 +125,10 @@ const ibmPlexSans = IBM_Plex_Sans({
 
 const hindSiliguri = Hind_Siliguri({
   subsets: ["bengali"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
   variable: "--font-hind-siliguri",
   display: "swap",
+  preload: false,
 });
 
 export default function RootLayout({
@@ -432,23 +431,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           />
         </noscript>
 
-        <TanstackProvider>
-          <TooltipProvider>
-            <Sonner />
+        <TooltipProvider>
+          <Sonner />
 
-            <ScrollToTop />
+          <ScrollToTop />
 
-            <SocialSidebar />
+          <SocialSidebar />
 
-            {/* <GlobalBookingModal /> */}
+          {/* <GlobalBookingModal /> */}
 
-            {/* <CookieConsent /> */}
+          {/* <CookieConsent /> */}
 
-            {children}
+          {children}
 
-            <MobileCallbackBar />
-          </TooltipProvider>
-        </TanstackProvider>
+          <MobileCallbackBar />
+        </TooltipProvider>
 
         <Toaster />
 

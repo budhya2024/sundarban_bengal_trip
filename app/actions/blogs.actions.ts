@@ -4,7 +4,13 @@ import { db } from "@/db";
 import { blogs as BlogModel, NewBlogType } from "@/db/schema";
 import { desc, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
-import { uploadImageFromBase64 } from "./imagekit.actions";
+
+function revalidateBlogRoutes(slug?: string) {
+  revalidatePath("/");
+  revalidatePath("/blog");
+  revalidatePath("/admin/blogs");
+  if (slug) revalidatePath(`/blog/${slug}`);
+}
 
 export const getAllBlogs = async () => {
   try {
@@ -45,13 +51,25 @@ export const getBlogById = async (id: string) => {
 
 export const createBlog = async (newBlog: NewBlogType) => {
   try {
-    const slug = (newBlog.slug && newBlog.slug.trim())
-      ? newBlog.slug.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-")
-      : newBlog.title.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-");
+    const slug =
+      newBlog.slug && newBlog.slug.trim()
+        ? newBlog.slug
+            .toLowerCase()
+            .trim()
+            .replace(/[^\w\s-]/g, "")
+            .replace(/\s+/g, "-")
+            .replace(/-+/g, "-")
+        : newBlog.title
+            .toLowerCase()
+            .trim()
+            .replace(/[^\w\s-]/g, "")
+            .replace(/\s+/g, "-")
+            .replace(/-+/g, "-");
     const data = await db
       .insert(BlogModel)
       .values({ ...newBlog, slug })
       .returning();
+    revalidateBlogRoutes(slug);
     return { success: true, data };
   } catch (error: any) {
     console.log(error);
@@ -61,14 +79,26 @@ export const createBlog = async (newBlog: NewBlogType) => {
 
 export const updateBlog = async (id: string, newBlog: NewBlogType) => {
   try {
-    const slug = (newBlog.slug && newBlog.slug.trim())
-      ? newBlog.slug.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-")
-      : newBlog.title.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-");
+    const slug =
+      newBlog.slug && newBlog.slug.trim()
+        ? newBlog.slug
+            .toLowerCase()
+            .trim()
+            .replace(/[^\w\s-]/g, "")
+            .replace(/\s+/g, "-")
+            .replace(/-+/g, "-")
+        : newBlog.title
+            .toLowerCase()
+            .trim()
+            .replace(/[^\w\s-]/g, "")
+            .replace(/\s+/g, "-")
+            .replace(/-+/g, "-");
     const data = await db
       .update(BlogModel)
       .set({ ...newBlog, slug })
       .where(eq(BlogModel.id, id))
       .returning();
+    revalidateBlogRoutes(slug);
     return { success: true, data };
   } catch (error: any) {
     console.log(error);
@@ -83,7 +113,7 @@ export const toggleStatus = async (id: string, status: boolean) => {
       .set({ published: status })
       .where(eq(BlogModel.id, id))
       .returning();
-    revalidatePath("/admin/blogs");
+    revalidateBlogRoutes(data[0]?.slug);
     return { success: true, data };
   } catch (error: any) {
     console.log(error);
@@ -94,7 +124,7 @@ export const toggleStatus = async (id: string, status: boolean) => {
 export const deleteBlog = async (id: string) => {
   try {
     await db.delete(BlogModel).where(eq(BlogModel.id, id));
-    revalidatePath("/admin/blogs");
+    revalidateBlogRoutes();
     return { success: true };
   } catch (error: any) {
     console.log(error);
@@ -114,7 +144,7 @@ export const setFeaturedBlog = async (id: string, isFeatured: boolean) => {
         .set({ isFeatured: isFeatured })
         .where(eq(BlogModel.id, id));
     });
-    revalidatePath("/admin/blogs");
+    revalidateBlogRoutes();
     return { success: true };
   } catch (error: any) {
     console.log(error);

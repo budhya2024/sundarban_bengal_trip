@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -111,6 +112,15 @@ const loopRow1 = [...row1Hotels, ...row1Hotels];
 const loopRow2 = [...row2Hotels, ...row2Hotels];
 
 export default function HotelSwiper() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const row1 = mounted ? loopRow1 : row1Hotels;
+  const row2 = mounted ? loopRow2 : row2Hotels;
+
   return (
     <section className="py-10 md:py-16 bg-muted/60 overflow-hidden">
       <div className="container mb-8">
@@ -133,7 +143,7 @@ export default function HotelSwiper() {
         {/* Row 1: Left Scroll */}
         <div className="relative w-full overflow-hidden mask-fade">
           <div className="flex gap-4 md:gap-6 animate-scroll-left">
-            {loopRow1.map((hotel, index) => (
+            {row1.map((hotel, index) => (
               <Link
                 href="/packages"
                 key={`r1-${index}`}
@@ -145,6 +155,7 @@ export default function HotelSwiper() {
                     alt={hotel.alt}
                     fill
                     sizes="(max-width: 768px) 288px, 384px"
+                    quality={70}
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />
@@ -157,7 +168,7 @@ export default function HotelSwiper() {
         {/* Row 2: Right Scroll (Opposite Direction) */}
         <div className="relative w-full overflow-hidden mask-fade">
           <div className="flex gap-4 md:gap-6 animate-scroll-right">
-            {loopRow2.map((hotel, index) => (
+            {row2.map((hotel, index) => (
               <Link
                 href="/packages"
                 key={`r2-${index}`}
@@ -169,6 +180,7 @@ export default function HotelSwiper() {
                     alt={hotel.alt}
                     fill
                     sizes="(max-width: 768px) 288px, 384px"
+                    quality={70}
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />

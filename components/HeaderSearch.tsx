@@ -20,7 +20,6 @@ import {
   Building2,
   Waves,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import { getPackages } from "@/app/actions/package.actions";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
@@ -69,6 +68,7 @@ export const HeaderSearch = ({ isScrolled, isHome }: HeaderSearchProps = {}) => 
   const [activeKeyword, setActiveKeyword] = useState<string | null>(null);
   const [packages, setPackages] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
+  const [hasLoaded, setHasLoaded] = useState(false);
   const [placeholderIndex, setPlaceholderIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
@@ -81,8 +81,9 @@ export const HeaderSearch = ({ isScrolled, isHome }: HeaderSearchProps = {}) => 
     return () => clearInterval(interval);
   }, []);
 
-  // Fetch packages on mount
+  // Fetch packages only when search modal is opened (avoids eager DB query on every page load)
   useEffect(() => {
+    if (!isOpen || hasLoaded) return;
     let isMounted = true;
     const loadPackages = async () => {
       setLoading(true);
@@ -90,6 +91,7 @@ export const HeaderSearch = ({ isScrolled, isHome }: HeaderSearchProps = {}) => 
         const res = await getPackages();
         if (res.success && res.data && isMounted) {
           setPackages(res.data);
+          setHasLoaded(true);
         }
       } catch (err) {
         console.error("Failed to load packages for search:", err);
@@ -102,7 +104,7 @@ export const HeaderSearch = ({ isScrolled, isHome }: HeaderSearchProps = {}) => 
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [isOpen, hasLoaded]);
 
   // Keyboard shortcut Ctrl+K / Cmd+K
   useEffect(() => {
@@ -251,18 +253,12 @@ export const HeaderSearch = ({ isScrolled, isHome }: HeaderSearchProps = {}) => 
           <Search className="w-3.5 h-3.5 text-emerald-600 transition-transform group-hover:scale-110 shrink-0" />
 
           <div className="h-4 overflow-hidden relative flex items-center min-w-[200px] text-left">
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={placeholderIndex}
-                initial={{ y: 12, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -12, opacity: 0 }}
-                transition={{ duration: 0.35, ease: "easeInOut" }}
-                className="font-medium tracking-wide absolute whitespace-nowrap text-slate-600"
-              >
-                {ANIMATED_PLACEHOLDERS[placeholderIndex]}
-              </motion.span>
-            </AnimatePresence>
+            <span
+              key={placeholderIndex}
+              className="font-medium tracking-wide whitespace-nowrap text-slate-600 transition-opacity duration-300"
+            >
+              {ANIMATED_PLACEHOLDERS[placeholderIndex]}
+            </span>
           </div>
         </button>
 
@@ -276,8 +272,9 @@ export const HeaderSearch = ({ isScrolled, isHome }: HeaderSearchProps = {}) => 
         </button>
       </div>
 
-      {/* ULTRA-PROFESSIONAL SEARCH MODAL (4PX ROUNDED BOXES & PHOTOS) */}
-      <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      {/* ULTRA-PROFESSIONAL SEARCH MODAL (mounted only when opened) */}
+      {isOpen && (
+        <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent className="max-w-2xl w-[94vw] sm:w-full p-0 gap-0 overflow-hidden bg-white text-slate-900 border border-slate-200 shadow-2xl rounded-[4px] max-h-[82vh] sm:max-h-[88vh] flex flex-col">
           <DialogTitle className="sr-only">
             Search Tour Packages and Sonar Bangla Hotels
@@ -306,18 +303,12 @@ export const HeaderSearch = ({ isScrolled, isHome }: HeaderSearchProps = {}) => 
               {/* Animated Floating Placeholder when query is empty */}
               {!query && (
                 <div className="absolute inset-0 pointer-events-none flex items-center overflow-hidden">
-                  <AnimatePresence mode="wait">
-                    <motion.span
-                      key={placeholderIndex}
-                      initial={{ y: 14, opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      exit={{ y: -14, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: "easeInOut" }}
-                      className="text-sm sm:text-base text-slate-400 font-medium truncate"
-                    >
-                      {ANIMATED_PLACEHOLDERS[placeholderIndex]}
-                    </motion.span>
-                  </AnimatePresence>
+                  <span
+                    key={placeholderIndex}
+                    className="text-sm sm:text-base text-slate-400 font-medium truncate transition-opacity duration-300"
+                  >
+                    {ANIMATED_PLACEHOLDERS[placeholderIndex]}
+                  </span>
                 </div>
               )}
             </div>
@@ -695,6 +686,7 @@ export const HeaderSearch = ({ isScrolled, isHome }: HeaderSearchProps = {}) => 
           </div>
         </DialogContent>
       </Dialog>
+      )}
     </>
   );
 };
