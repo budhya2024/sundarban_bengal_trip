@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [55, 70, 72, 75, 85],
     deviceSizes: [384, 640, 828, 1200, 1920],
     imageSizes: [32, 64, 96, 256, 384],
     minimumCacheTTL: 31536000,
@@ -26,14 +27,12 @@ const nextConfig: NextConfig = {
     ],
   },
   experimental: {
+    turbopackMemoryLimit: 512 * 1024 * 1024,
     optimizePackageImports: [
       "lucide-react",
       "react-icons",
       "date-fns",
       "framer-motion",
-      "swiper",
-      "react-hook-form",
-      "zod",
       "@radix-ui/react-accordion",
       "@radix-ui/react-dialog",
       "@radix-ui/react-alert-dialog",
