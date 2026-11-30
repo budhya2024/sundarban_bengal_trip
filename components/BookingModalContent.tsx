@@ -56,6 +56,7 @@ export default function BookingModalContent({
 }: BookingModalContentProps) {
   const [isPending, startTransition] = useTransition();
   const [packages, setPackages] = useState<{ key: string; name: string }[]>([]);
+  const [loadingPackages, setLoadingPackages] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [calOpen, setCalOpen] = useState(false);
   const calRef = useRef<HTMLDivElement>(null);
@@ -78,10 +79,21 @@ export default function BookingModalContent({
   // Fetch packages when dropdown is enabled
   useEffect(() => {
     if (!showPackageSelect) return;
+    let active = true;
+    setLoadingPackages(true);
     (async () => {
-      const { data, success } = await getPackageKeys();
-      if (success && data) setPackages(data);
+      try {
+        const { data, success } = await getPackageKeys();
+        if (active && success && data) setPackages(data);
+      } catch (err) {
+        console.error("Failed to fetch packages for booking modal:", err);
+      } finally {
+        if (active) setLoadingPackages(false);
+      }
     })();
+    return () => {
+      active = false;
+    };
   }, [showPackageSelect]);
 
   const form = useForm<BookingValues>({
@@ -268,7 +280,7 @@ export default function BookingModalContent({
                               `}
                             >
                               {field.value
-                                ? new Date(field.value).toLocaleDateString(
+                                ? new Date(`${field.value}T00:00:00`).toLocaleDateString(
                                     "en-IN",
                                     {
                                       day: "2-digit",
@@ -284,7 +296,9 @@ export default function BookingModalContent({
                                 <LazyCalendar
                                   minDate={today}
                                   value={
-                                    field.value ? new Date(field.value) : null
+                                    field.value
+                                      ? new Date(`${field.value}T00:00:00`)
+                                      : null
                                   }
                                   onChange={(val) => {
                                     if (val instanceof Date) {
@@ -363,7 +377,9 @@ export default function BookingModalContent({
                                 disabled
                                 className="text-muted-foreground bg-background"
                               >
-                                Select tour package
+                                {loadingPackages
+                                  ? "Loading packages..."
+                                  : "Select tour package"}
                               </option>
                               {packages?.map((pkg) => (
                                 <option

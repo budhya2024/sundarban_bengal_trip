@@ -2,20 +2,35 @@
 
 import { db } from "@/db";
 import { travelPackages } from "@/db/schema";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, unstable_cache, updateTag } from "next/cache";
 import { PackageValues } from "@/schemas/package.schema";
 import { and, asc, desc, eq, ne, or, sql } from "drizzle-orm";
 
-export async function getPackageKeys() {
-  try {
-    const rawData = await db
+const fetchCachedPackageKeys = unstable_cache(
+  async (orderByField: "updatedAt" | "createdAt") => {
+    return db
       .select({
         key: travelPackages.key,
         name: sql<string>`${travelPackages.data}->>'packageName'`,
       })
       .from(travelPackages)
-      .orderBy(asc(travelPackages.updatedAt));
-    // .where(eq(travelPackages.isPopular, true));
+      .orderBy(
+        asc(
+          orderByField === "updatedAt"
+            ? travelPackages.updatedAt
+            : travelPackages.createdAt,
+        ),
+      );
+  },
+  ["package-keys"],
+  { revalidate: 300, tags: ["packages"] },
+);
+
+async function fetchPackageKeysResponse(
+  orderByField: "updatedAt" | "createdAt",
+) {
+  try {
+    const rawData = await fetchCachedPackageKeys(orderByField);
     return {
       success: true,
       data: rawData,
@@ -30,28 +45,12 @@ export async function getPackageKeys() {
   }
 }
 
+export async function getPackageKeys() {
+  return fetchPackageKeysResponse("updatedAt");
+}
+
 export async function getNavbarPackageKeys() {
-  try {
-    const rawData = await db
-      .select({
-        key: travelPackages.key,
-        name: sql<string>`${travelPackages.data}->>'packageName'`,
-      })
-      .from(travelPackages)
-      .orderBy(asc(travelPackages.createdAt));
-    // .where(eq(travelPackages.isPopular, true));
-    return {
-      success: true,
-      data: rawData,
-    };
-  } catch (error) {
-    console.error("GET_PACKAGE_KEYS_ERROR:", error);
-    return {
-      success: false,
-      data: [],
-      error: "Failed to fetch package keys",
-    };
-  }
+  return fetchPackageKeysResponse("createdAt");
 }
 
 export async function getPopularPackages(excludePackage?: string) {
@@ -228,6 +227,7 @@ export async function upsertPackage(values: PackageValues, existingKey?: string)
     }
 
     // 4. Invalidate Caches
+    updateTag("packages");
     revalidatePath("/");
     revalidatePath("/packages");
     revalidatePath("/admin/package");
@@ -258,6 +258,7 @@ export async function deletePackage(key: string) {
     }
 
     // Clear the cache for the listing page and the specific public page
+    updateTag("packages");
     revalidatePath("/");
     revalidatePath("/packages");
     revalidatePath("/admin/package");

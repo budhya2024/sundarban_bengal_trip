@@ -134,16 +134,16 @@ export const deleteBlog = async (id: string) => {
 
 export const setFeaturedBlog = async (id: string, isFeatured: boolean) => {
   try {
-    await db.transaction(async (tx) => {
-      await tx
+    await db.batch([
+      db
         .update(BlogModel)
         .set({ isFeatured: false })
-        .where(eq(BlogModel.isFeatured, true));
-      await tx
+        .where(eq(BlogModel.isFeatured, true)),
+      db
         .update(BlogModel)
         .set({ isFeatured: isFeatured })
-        .where(eq(BlogModel.id, id));
-    });
+        .where(eq(BlogModel.id, id)),
+    ]);
     revalidateBlogRoutes();
     return { success: true };
   } catch (error: any) {
