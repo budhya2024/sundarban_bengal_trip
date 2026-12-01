@@ -193,8 +193,10 @@ export const BookingForm = ({
                       <FormControl>
                         <DateInput
                           aria-label="Travel Date"
+                          placeholder="Select date"
+                          iconClassName="w-4 h-4 sm:w-5 sm:h-5"
+                          className="pl-10 sm:pl-12 pr-3 sm:pr-4 rounded-md text-sm sm:text-base"
                           {...field}
-                          className="h-12 text-sm sm:text-base focus-visible:ring-0 focus-visible:ring-offset-0 shadow-none"
                         />
                       </FormControl>
                       <FormMessage className="text-xs" />

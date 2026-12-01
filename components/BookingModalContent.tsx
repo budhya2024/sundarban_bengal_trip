@@ -268,8 +268,8 @@ export default function BookingModalContent({
                         </FormLabel>
                         <FormControl>
                           <DateInput
+                            placeholder="travel date"
                             {...field}
-                            className="h-12 rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0 shadow-none"
                           />
                         </FormControl>
                         <FormMessage />

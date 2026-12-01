@@ -201,8 +201,10 @@ export const SidebarBookingForm = ({ packageName }: { packageName: string }) => 
                 </FormLabel>
                 <FormControl>
                   <DateInput
+                    placeholder="Select Date"
+                    iconClassName="left-3 sm:left-3 h-3.5 w-3.5 text-primary"
+                    className="h-11 pl-8 sm:pl-8 pr-2.5 sm:pr-2.5 rounded-sm"
                     {...field}
-                    className="h-11 rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none shadow-none"
                   />
                 </FormControl>
                 <FormMessage className="text-xs" />
