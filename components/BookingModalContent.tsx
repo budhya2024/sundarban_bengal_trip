@@ -1,13 +1,12 @@
 "use client";
 
-import React, { useTransition, useState, useRef, useEffect, useCallback } from "react";
+import React, { useTransition, useState, useEffect, useCallback } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { LazyCalendar } from "@/components/LazyCalendar";
+import { DateInput } from "@/components/DateInput";
 import {
   FaSpinner,
   FaPaperPlane,
-  FaCalendarAlt,
   FaUsers,
   FaUser,
   FaEnvelope,
@@ -59,23 +58,7 @@ export default function BookingModalContent({
   const [loadingPackages, setLoadingPackages] = useState(false);
   const [packagesError, setPackagesError] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  const [calOpen, setCalOpen] = useState(false);
-  const calRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
-
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  // Close calendar when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (calRef.current && !calRef.current.contains(e.target as Node)) {
-        setCalOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
 
   const loadPackages = useCallback(async (isMounted?: () => boolean) => {
     setLoadingPackages(true);
@@ -127,7 +110,6 @@ export default function BookingModalContent({
     onOpenChange(nextOpen);
     if (!nextOpen) {
       setIsSuccess(false);
-      setCalOpen(false);
       form.reset();
     }
   };
@@ -275,7 +257,7 @@ export default function BookingModalContent({
 
                 {/* Date + Guests — always side by side */}
                 <div className="grid grid-cols-2 gap-3">
-                  {/* Travel Date — React Calendar */}
+                  {/* Travel Date — Native Date Input */}
                   <FormField
                     control={form.control}
                     name="date"
@@ -285,64 +267,10 @@ export default function BookingModalContent({
                           Travel Date
                         </FormLabel>
                         <FormControl>
-                          <div className="relative" ref={calRef}>
-                            <FaCalendarAlt className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10" />
-
-                            <button
-                              type="button"
-                              onClick={() => setCalOpen((o) => !o)}
-                              className={`
-                                w-full h-12 pl-10 sm:pl-12 pr-2.5 sm:pr-4 text-left
-                                border border-input rounded-[4px] bg-background
-                                text-sm focus:outline-none focus:ring-0
-                                ${
-                                  field.value
-                                    ? "text-foreground"
-                                    : "text-muted-foreground"
-                                }
-                              `}
-                            >
-                              <span className="block truncate">
-                                {field.value
-                                  ? new Date(`${field.value}T00:00:00`).toLocaleDateString(
-                                      "en-IN",
-                                      {
-                                        day: "2-digit",
-                                        month: "short",
-                                        year: "numeric",
-                                      }
-                                    )
-                                  : "travel date"}
-                              </span>
-                            </button>
-
-                            {calOpen && (
-                              <div className="absolute z-50 top-full mt-2 left-0 max-w-[calc(100vw-3rem)] shadow-xl rounded-xl overflow-hidden border border-border bg-card">
-                                <LazyCalendar
-                                  minDate={today}
-                                  value={
-                                    field.value
-                                      ? new Date(`${field.value}T00:00:00`)
-                                      : null
-                                  }
-                                  onChange={(val) => {
-                                    if (val instanceof Date) {
-                                      const yyyy = val.getFullYear();
-                                      const mm = String(
-                                        val.getMonth() + 1
-                                      ).padStart(2, "0");
-                                      const dd = String(val.getDate()).padStart(
-                                        2,
-                                        "0"
-                                      );
-                                      field.onChange(`${yyyy}-${mm}-${dd}`);
-                                    }
-                                    setCalOpen(false);
-                                  }}
-                                />
-                              </div>
-                            )}
-                          </div>
+                          <DateInput
+                            {...field}
+                            className="h-12 rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0 shadow-none"
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>

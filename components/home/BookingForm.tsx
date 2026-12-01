@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState, useTransition, useRef } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { LazyCalendar } from "@/components/LazyCalendar";
+import { DateInput } from "@/components/DateInput";
 import {
   FaLock,
   FaPhoneAlt,
@@ -14,7 +14,6 @@ import {
   FaUsers,
   FaUser,
   FaEnvelope,
-  FaCalendarAlt,
   FaBoxOpen,
   FaCheckCircle,
 } from "react-icons/fa";
@@ -63,21 +62,8 @@ export const BookingForm = ({
   const [packages, setPackages] = useState<{ key: string; name: string }[]>(
     initialPackages || [],
   );
-  const [calOpen, setCalOpen] = useState(false);
-  const calRef = useRef<HTMLDivElement>(null);
 
   const { toast } = useToast();
-
-  // Close calendar when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (calRef.current && !calRef.current.contains(e.target as Node)) {
-        setCalOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
 
   useEffect(() => {
     if (initialPackages) return;
@@ -110,9 +96,6 @@ export const BookingForm = ({
       }
     });
   };
-
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
 
   const FormContent = (
     <>
@@ -201,67 +184,19 @@ export const BookingForm = ({
                 */}
             <div className="col-span-1 md:contents">
               <div className="grid grid-cols-2 gap-2 sm:gap-4 md:contents">
-                {/* Travel Date — React Calendar */}
+                {/* Travel Date — Native Date Input */}
                 <FormField
                   control={form.control}
                   name="date"
                   render={({ field }) => (
-                    <FormItem className="md:col-auto">
-                      <div className="relative" ref={calRef}>
-                        <FaCalendarAlt className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground pointer-events-none z-10" />
-
-                        {/* Trigger button — shows placeholder or selected date */}
-                        <button
-                          type="button"
-                          onClick={() => setCalOpen((o) => !o)}
-                          className={`
-                              w-full h-12 pl-10 sm:pl-12 pr-3 sm:pr-4 text-left
-                              border border-input rounded-md bg-background
-                              text-sm sm:text-base focus:outline-none focus:ring-0 truncate
-                              ${field.value ? "text-foreground" : "text-muted-foreground"}
-                            `}
-                        >
-                          <span className="truncate block">
-                            {field.value
-                              ? new Date(field.value).toLocaleDateString(
-                                "en-IN",
-                                {
-                                  day: "2-digit",
-                                  month: "short",
-                                  year: "numeric",
-                                },
-                              )
-                              : "Select date"}
-                          </span>
-                        </button>
-
-                        {/* Calendar popover */}
-                        {calOpen && (
-                          <div className="absolute z-50 bottom-full mb-2 left-0 shadow-lg rounded-xl overflow-hidden border border-border bg-card">
-                            <LazyCalendar
-                              minDate={today}
-                              value={
-                                field.value ? new Date(field.value) : null
-                              }
-                              onChange={(val) => {
-                                if (val instanceof Date) {
-                                  // Store as YYYY-MM-DD string (matches BookingSchema)
-                                  const yyyy = val.getFullYear();
-                                  const mm = String(
-                                    val.getMonth() + 1,
-                                  ).padStart(2, "0");
-                                  const dd = String(val.getDate()).padStart(
-                                    2,
-                                    "0",
-                                  );
-                                  field.onChange(`${yyyy}-${mm}-${dd}`);
-                                }
-                                setCalOpen(false);
-                              }}
-                            />
-                          </div>
-                        )}
-                      </div>
+                    <FormItem className="md:col-auto min-w-0">
+                      <FormControl>
+                        <DateInput
+                          aria-label="Travel Date"
+                          {...field}
+                          className="h-12 text-sm sm:text-base focus-visible:ring-0 focus-visible:ring-offset-0 shadow-none"
+                        />
+                      </FormControl>
                       <FormMessage className="text-xs" />
                     </FormItem>
                   )}
@@ -272,7 +207,7 @@ export const BookingForm = ({
                   control={form.control}
                   name="guests"
                   render={({ field }) => (
-                    <FormItem className="md:col-auto">
+                    <FormItem className="md:col-auto min-w-0">
                       <div className="relative">
                         <FaUsers className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground pointer-events-none z-10" />
                         <FormControl>
