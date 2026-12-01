@@ -27,8 +27,8 @@ import {
   FormItem,
   FormLabel,
 } from "@/components/ui/form";
-import { Save, Clock, Phone, Mail, Package, Calendar, Users } from "lucide-react";
-import { format, parseISO } from "date-fns";
+import { Save, Clock, Phone, Package } from "lucide-react";
+import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import { updateBookingStatus } from "@/app/actions/home.actions";
 
@@ -115,7 +115,7 @@ export function InquiryDrawer({ isOpen, onClose, inquiry }: any) {
             {/* Content Area */}
             <div className="flex-1 overflow-y-auto p-6 space-y-8">
               {/* Quick Contact Info */}
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-4">
                 <div className="p-3 rounded-xl border bg-white space-y-1">
                   <span className="text-[10px] font-bold text-slate-400 uppercase flex items-center gap-1">
                     <Phone size={10} /> Phone
@@ -129,47 +129,9 @@ export function InquiryDrawer({ isOpen, onClose, inquiry }: any) {
                 </div>
                 <div className="p-3 rounded-xl border bg-white space-y-1">
                   <span className="text-[10px] font-bold text-slate-400 uppercase flex items-center gap-1">
-                    <Users size={10} /> Guests
-                  </span>
-                  <span className="text-sm font-bold text-slate-700 block">
-                    {inquiry.guests || "1"} Guest(s)
-                  </span>
-                </div>
-                <div className="p-3 rounded-xl border bg-white space-y-1 col-span-2">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase flex items-center gap-1">
-                    <Mail size={10} /> Email
-                  </span>
-                  <a
-                    href={`mailto:${inquiry.email}`}
-                    className="text-sm font-bold text-emerald-700 block hover:underline break-all"
-                  >
-                    {inquiry.email || "N/A"}
-                  </a>
-                </div>
-                <div className="p-3 rounded-xl border bg-white space-y-1">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase flex items-center gap-1">
-                    <Calendar size={10} /> Travel Date
-                  </span>
-                  <span className="text-sm font-bold text-slate-700 block">
-                    {(() => {
-                      if (!inquiry.date) return "N/A";
-                      try {
-                        const parsed = parseISO(inquiry.date);
-                        if (!isNaN(parsed.getTime())) {
-                          return format(parsed, "MMM dd, yyyy");
-                        }
-                        return inquiry.date;
-                      } catch {
-                        return inquiry.date;
-                      }
-                    })()}
-                  </span>
-                </div>
-                <div className="p-3 rounded-xl border bg-white space-y-1">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase flex items-center gap-1">
                     <Package size={10} /> Package
                   </span>
-                  <span className="text-sm font-bold text-slate-700 block">
+                  <span className="text-sm font-bold text-slate-700 block line-clamp-1">
                     {inquiry.package}
                   </span>
                 </div>
@@ -186,7 +148,7 @@ export function InquiryDrawer({ isOpen, onClose, inquiry }: any) {
                     </FormLabel>
                     <Select
                       onValueChange={field.onChange}
-                      value={field.value}
+                      defaultValue={field.value}
                     >
                       <FormControl>
                         <SelectTrigger className="w-full h-11 rounded-xl bg-white">

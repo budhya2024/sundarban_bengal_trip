@@ -3,7 +3,7 @@ import { getContactSettings } from "@/app/actions/contact-settings.actions";
 import ContactPage from "@/components/pages/ContactPage";
 import { ContactPageValues } from "@/schemas/adminContact.schema";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 const Page = async () => {
   const { data } = (await getContactSettings()) as {

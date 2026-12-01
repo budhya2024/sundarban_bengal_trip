@@ -1,10 +1,19 @@
 "use client";
 
 import { TableCell, TableRow } from "@/components/ui/table";
-import { User, Phone, Calendar, Users, MoreVertical } from "lucide-react";
+import {
+  User,
+  Phone,
+  Calendar,
+  Package,
+  MoreVertical,
+  MessageSquare,
+  Clock,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useState } from "react";
 import { InquiryDrawer } from "@/components/admin/InquiryDrawer";
+import { BookingValues } from "@/schemas/booking.schema";
 import { format, parseISO } from "date-fns";
 
 export interface InquiryItem {
@@ -84,17 +93,12 @@ export default function InquiryRow({ inquiry }: { inquiry: InquiryItem }) {
         </TableCell>
 
         <TableCell>
-          <div className="flex flex-col gap-0.5">
+          <div className="flex flex-col">
             <span className="text-[11px] font-black uppercase text-emerald-600 tracking-tighter">
               {inquiry.package}
             </span>
-            <span className="text-xs text-slate-500 flex items-center gap-2">
-              <span className="inline-flex items-center gap-1">
-                <Calendar size={12} /> {formattedDate}
-              </span>
-              <span className="inline-flex items-center gap-1 text-slate-600 font-medium">
-                <Users size={12} /> {inquiry.guests || "1"} Guest(s)
-              </span>
+            <span className="text-xs text-slate-500 flex items-center gap-1">
+              <Calendar size={12} /> {formattedDate}
             </span>
           </div>
         </TableCell>

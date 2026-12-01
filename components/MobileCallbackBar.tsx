@@ -2,26 +2,20 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { CalendarCheck, Tag } from "lucide-react";
+import { CalendarCheck, Tag, X } from "lucide-react";
 import { BookingModal } from "@/components/BookingModal";
 
 export const MobileCallbackBar = () => {
   const pathname = usePathname();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [isDismissed, setIsDismissed] = useState(false);
 
   const isHiddenRoute =
     pathname?.includes("admin") || pathname?.startsWith("/packages/");
 
   useEffect(() => {
-    setIsModalOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    if (isHiddenRoute) {
-      setIsVisible(false);
-      return;
-    }
+    if (isHiddenRoute) return;
 
     const timer = setTimeout(() => {
       setIsVisible(true);
@@ -32,13 +26,13 @@ export const MobileCallbackBar = () => {
 
   if (isHiddenRoute) return null;
 
-  const showBar = isVisible && !isModalOpen;
+  const showBar = isVisible && !isDismissed;
 
   return (
     <>
       <div
         style={{ position: "fixed" }}
-        className={`fixed bottom-0 left-0 right-0 md:left-auto md:bottom-4 md:right-4 z-40 transition-all duration-500 ease-out ${showBar
+        className={`fixed bottom-0 left-0 right-0 md:left-auto md:bottom-4 md:right-4 z-50 transition-all duration-500 ease-out ${showBar
           ? "translate-y-0 opacity-100 pointer-events-auto"
           : "translate-y-[150%] opacity-0 pointer-events-none"
           }`}

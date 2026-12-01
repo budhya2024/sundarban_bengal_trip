@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Phone, ArrowRight } from "lucide-react";
 
 interface AnnouncementSlide {
@@ -109,35 +110,44 @@ export const AnnouncementBar = ({
     >
       <div className="container text-xs sm:text-sm text-center">
 
-        <div className="overflow-hidden text-center">
-          <div key={current.id} className="w-full text-center transition-opacity duration-300">
-            <LinkWrapper>
-              {/* Badge Indicator (Inline) */}
-              <span className="font-bold tracking-wide inline text-[11px] sm:text-xs md:text-sm text-amber-300 mr-1.5">
-                {current.isPhone ? (
-                  <Phone className="w-3 h-3 inline-block align-baseline mr-1 mt-1" />
-                ) : (
-                  <Sparkles className="w-3 h-3 inline-block align-baseline mr-1 mt-1" />
-                )}
-                <span>{current.badge}:</span>
-              </span>
-
-              {/* Text showing in full on mobile (Inline) */}
-              <span className="text-[11px] sm:text-xs md:text-sm font-medium text-white/95 leading-tight inline">
-                {current.text}
-              </span>
-
-              {/* Highlight (Inline) */}
-              {current.highlightText && (
-                <span className="text-[11px] sm:text-xs md:text-sm font-bold text-amber-300 inline ml-1">
-                  {current.highlightText}
+        <div className="overflow-hidden  text-center ">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current.id}
+              initial={{ y: 10, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: -10, opacity: 0 }}
+              transition={{ duration: 0.35, ease: "easeInOut" }}
+              className="w-full text-center"
+            >
+              <LinkWrapper>
+                {/* Badge Indicator (Inline) */}
+                <span className="font-bold tracking-wide inline text-[11px] sm:text-xs md:text-sm text-amber-300 mr-1.5">
+                  {current.isPhone ? (
+                    <Phone className="w-3 h-3 inline-block align-baseline mr-1 mt-1" />
+                  ) : (
+                    <Sparkles className="w-3 h-3 inline-block align-baseline mr-1 mt-1" />
+                  )}
+                  <span>{current.badge}:</span>
                 </span>
-              )}
 
-              {/* Subtle arrow indicator (Inline) */}
-              <ArrowRight className="w-3 h-3 text-white/80 transition-transform group-hover:translate-x-0.5 inline-block align-middle ml-1.5" />
-            </LinkWrapper>
-          </div>
+                {/* Text showing in full on mobile (Inline) */}
+                <span className="text-[11px] sm:text-xs md:text-sm font-medium text-white/95 leading-tight inline">
+                  {current.text}
+                </span>
+
+                {/* Highlight (Inline) */}
+                {current.highlightText && (
+                  <span className="text-[11px] sm:text-xs md:text-sm font-bold text-amber-300 inline ml-1">
+                    {current.highlightText}
+                  </span>
+                )}
+
+                {/* Subtle arrow indicator (Inline) */}
+                <ArrowRight className="w-3 h-3 text-white/80 transition-transform group-hover:translate-x-0.5 inline-block align-middle ml-1.5" />
+              </LinkWrapper>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </div>

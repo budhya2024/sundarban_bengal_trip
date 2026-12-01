@@ -4,13 +4,7 @@ import { db } from "@/db";
 import { blogs as BlogModel, NewBlogType } from "@/db/schema";
 import { desc, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
-
-function revalidateBlogRoutes(slug?: string) {
-  revalidatePath("/");
-  revalidatePath("/blog");
-  revalidatePath("/admin/blogs");
-  if (slug) revalidatePath(`/blog/${slug}`);
-}
+import { uploadImageFromBase64 } from "./imagekit.actions";
 
 export const getAllBlogs = async () => {
   try {
@@ -51,25 +45,13 @@ export const getBlogById = async (id: string) => {
 
 export const createBlog = async (newBlog: NewBlogType) => {
   try {
-    const slug =
-      newBlog.slug && newBlog.slug.trim()
-        ? newBlog.slug
-            .toLowerCase()
-            .trim()
-            .replace(/[^\w\s-]/g, "")
-            .replace(/\s+/g, "-")
-            .replace(/-+/g, "-")
-        : newBlog.title
-            .toLowerCase()
-            .trim()
-            .replace(/[^\w\s-]/g, "")
-            .replace(/\s+/g, "-")
-            .replace(/-+/g, "-");
+    const slug = (newBlog.slug && newBlog.slug.trim())
+      ? newBlog.slug.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-")
+      : newBlog.title.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-");
     const data = await db
       .insert(BlogModel)
       .values({ ...newBlog, slug })
       .returning();
-    revalidateBlogRoutes(slug);
     return { success: true, data };
   } catch (error: any) {
     console.log(error);
@@ -79,26 +61,14 @@ export const createBlog = async (newBlog: NewBlogType) => {
 
 export const updateBlog = async (id: string, newBlog: NewBlogType) => {
   try {
-    const slug =
-      newBlog.slug && newBlog.slug.trim()
-        ? newBlog.slug
-            .toLowerCase()
-            .trim()
-            .replace(/[^\w\s-]/g, "")
-            .replace(/\s+/g, "-")
-            .replace(/-+/g, "-")
-        : newBlog.title
-            .toLowerCase()
-            .trim()
-            .replace(/[^\w\s-]/g, "")
-            .replace(/\s+/g, "-")
-            .replace(/-+/g, "-");
+    const slug = (newBlog.slug && newBlog.slug.trim())
+      ? newBlog.slug.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-")
+      : newBlog.title.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-");
     const data = await db
       .update(BlogModel)
       .set({ ...newBlog, slug })
       .where(eq(BlogModel.id, id))
       .returning();
-    revalidateBlogRoutes(slug);
     return { success: true, data };
   } catch (error: any) {
     console.log(error);
@@ -113,7 +83,7 @@ export const toggleStatus = async (id: string, status: boolean) => {
       .set({ published: status })
       .where(eq(BlogModel.id, id))
       .returning();
-    revalidateBlogRoutes(data[0]?.slug);
+    revalidatePath("/admin/blogs");
     return { success: true, data };
   } catch (error: any) {
     console.log(error);
@@ -124,7 +94,7 @@ export const toggleStatus = async (id: string, status: boolean) => {
 export const deleteBlog = async (id: string) => {
   try {
     await db.delete(BlogModel).where(eq(BlogModel.id, id));
-    revalidateBlogRoutes();
+    revalidatePath("/admin/blogs");
     return { success: true };
   } catch (error: any) {
     console.log(error);
@@ -134,17 +104,17 @@ export const deleteBlog = async (id: string) => {
 
 export const setFeaturedBlog = async (id: string, isFeatured: boolean) => {
   try {
-    await db.batch([
-      db
+    await db.transaction(async (tx) => {
+      await tx
         .update(BlogModel)
         .set({ isFeatured: false })
-        .where(eq(BlogModel.isFeatured, true)),
-      db
+        .where(eq(BlogModel.isFeatured, true));
+      await tx
         .update(BlogModel)
         .set({ isFeatured: isFeatured })
-        .where(eq(BlogModel.id, id)),
-    ]);
-    revalidateBlogRoutes();
+        .where(eq(BlogModel.id, id));
+    });
+    revalidatePath("/admin/blogs");
     return { success: true };
   } catch (error: any) {
     console.log(error);

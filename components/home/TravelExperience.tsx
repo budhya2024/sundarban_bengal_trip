@@ -55,7 +55,6 @@ export default function TravelExperience() {
                   src={item.image}
                   alt={item.alt || item.title}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover"
                 />
               </div>

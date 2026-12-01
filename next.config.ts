@@ -7,9 +7,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [55, 70, 72, 75, 85],
-    deviceSizes: [384, 640, 828, 1200, 1920],
-    imageSizes: [32, 64, 96, 256, 384],
+    deviceSizes: [360, 480, 640, 750, 828, 1080, 1200, 1920],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 31536000,
     remotePatterns: [
       {
@@ -27,7 +26,6 @@ const nextConfig: NextConfig = {
     ],
   },
   experimental: {
-    turbopackMemoryLimit: 512 * 1024 * 1024,
     optimizePackageImports: [
       "lucide-react",
       "react-icons",

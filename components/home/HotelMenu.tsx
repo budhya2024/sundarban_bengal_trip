@@ -83,18 +83,16 @@ export default function HotelMenu() {
       setTranslateX(-progress * maxTranslate);
     };
 
-    const handleResize = () => {
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", () => {
       updateDimensions();
       handleScroll();
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleResize, { passive: true });
+    }, { passive: true });
     handleScroll();
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("resize", updateDimensions);
     };
   }, []);
 
@@ -141,8 +139,6 @@ export default function HotelMenu() {
                         alt={item.name}
                         fill
                         sizes="360px"
-                        quality={75}
-                        loading="lazy"
                         className="object-cover group-hover:scale-105 transition duration-700"
                       />
 
@@ -193,8 +189,6 @@ export default function HotelMenu() {
                     alt={item.name}
                     fill
                     sizes="240px"
-                    quality={75}
-                    loading="lazy"
                     className="object-cover group-hover:scale-105 transition duration-500"
                   />
 

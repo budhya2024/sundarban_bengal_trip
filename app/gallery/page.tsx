@@ -3,7 +3,7 @@ import React from "react";
 import { getAllGalleryItems } from "../actions/gallery.actions";
 import GalleryPage from "@/components/pages/GalleryPage";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 const page = async () => {
   const { data: galleryItems } = await getAllGalleryItems();

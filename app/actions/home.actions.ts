@@ -16,23 +16,12 @@ import { sendBookingInquiry } from "./sendmail.action";
 export const createBooking = async (booking: BookingValues) => {
   try {
     await db.insert(bookings).values(booking);
-    revalidatePath("/admin/inquiry");
-    revalidatePath("/admin/dashboard");
-
     // Await so both admin + client confirmation emails are sent before returning
-    const emailResult = await sendBookingInquiry(booking);
-    if (!emailResult.success) {
-      console.error("Booking saved, but email notification failed:", emailResult);
-    }
-
-    return {
-      success: true,
-      message: "Booking created successfully",
-      emailSent: emailResult.success,
-    };
+    await sendBookingInquiry(booking);
+    return { success: true, message: "Booking created successfully" };
   } catch (error) {
     console.error("Error creating booking:", error);
-    return { success: false, message: "Failed to create booking", emailSent: false };
+    return { success: false, message: "Failed to create booking" };
   }
 };
 
