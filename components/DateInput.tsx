@@ -74,7 +74,7 @@ export const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
         <div
           aria-hidden="true"
           className={cn(
-            "w-full h-12 pl-11 sm:pl-12 pr-2.5 sm:pr-4 flex items-center text-left border border-input rounded-[4px] bg-background text-sm peer-focus:border-[#f59e0b] transition-colors",
+            "w-full h-12 pl-11 pl-12 pr-2.5 sm:pr-4 flex items-center text-left border border-input rounded-[4px] bg-background text-sm peer-focus:border-[#f59e0b] transition-colors",
             formattedDate ? "text-foreground" : "text-muted-foreground",
             className,
           )}

@@ -142,11 +142,10 @@ export default function BookingModalContent({
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
-        className={`w-[95%] sm:max-w-[540px] sm:w-full max-h-[90vh] overflow-y-auto rounded-3xl transition-all duration-300 ${
-          isSuccess
-            ? "pt-10 px-0 pb-0 overflow-hidden shadow-2xl"
-            : "p-6 md:p-8"
-        }`}
+        className={`w-[95%] sm:max-w-[540px] sm:w-full max-h-[90vh] overflow-y-auto rounded-3xl transition-all duration-300 ${isSuccess
+          ? " px-0 pb-0 overflow-hidden shadow-2xl"
+          : ""
+          }`}
       >
         {!isSuccess ? (
           <>
@@ -319,11 +318,10 @@ export default function BookingModalContent({
                           <FormControl>
                             <select
                               {...field}
-                              className={`w-full h-12 pl-12 pr-10 rounded-sm border border-input bg-background text-sm focus-visible:outline-none focus:outline-none focus-visible:ring-0 shadow-none appearance-none cursor-pointer truncate ${
-                                !field.value
-                                  ? "text-muted-foreground"
-                                  : "text-foreground"
-                              }`}
+                              className={`w-full h-12 pl-12 pr-10 rounded-sm border border-input bg-background text-sm focus-visible:outline-none focus:outline-none focus-visible:ring-0 shadow-none appearance-none cursor-pointer truncate ${!field.value
+                                ? "text-muted-foreground"
+                                : "text-foreground"
+                                }`}
                             >
                               <option
                                 value=""
@@ -438,12 +436,7 @@ export default function BookingModalContent({
             </div>
 
             <div className="relative -mt-8 mx-4 mb-6 bg-white rounded-2xl shadow-lg px-6 py-6 space-y-4">
-              <div className="flex items-center justify-center gap-2">
-                <span className="inline-block bg-[#f0fdf4] text-[#064e3b] text-xs font-semibold px-3 py-1 rounded-full border border-emerald-200">
-                  <FaBoxOpen className="inline-block mr-1 mb-0.5" />{" "}
-                  {packageName || form.getValues("package")}
-                </span>
-              </div>
+
 
               <div className="space-y-3 text-sm">
                 <div className="flex items-start gap-2.5 text-slate-600">

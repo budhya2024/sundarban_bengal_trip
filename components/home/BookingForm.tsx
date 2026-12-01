@@ -195,7 +195,7 @@ export const BookingForm = ({
                           aria-label="Travel Date"
                           placeholder="Select date"
                           iconClassName="w-4 h-4 sm:w-5 sm:h-5"
-                          className="pl-10 sm:pl-12 pr-3 sm:pr-4 rounded-md text-sm sm:text-base"
+                          className="pl-10 pl-12 pr-3 sm:pr-4 rounded-md text-sm sm:text-base"
                           {...field}
                         />
                       </FormControl>
@@ -358,12 +358,6 @@ export const BookingForm = ({
               </div>
             </div>
 
-            {/* <div className="mx-auto flex w-fit items-center gap-2 md:gap-3 rounded-xl bg-[#003c2f] px-3 md:px-6 py-3 text-white">
-              <FaUsers />
-              <span className="text-xs md:text-sm font-medium">
-                Trusted by Families, Couples &amp; Groups Across India
-              </span>
-            </div> */}
           </div>
         </form>
       </Form>
