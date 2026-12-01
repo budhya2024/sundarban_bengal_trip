@@ -28,7 +28,7 @@ export const BookingContact = () => {
           <div className="overflow-hidden border border-border/50 bg-card shadow-2xl">
             <div className="relative h-auto w-full">
               <Image
-                src="/assets/sundarban-tiger.jpeg"
+                src="/assets/sundarban-tiger.webp"
                 alt="sundarban tiger photo"
                 height={400}
                 width={600}

@@ -13,7 +13,7 @@ const PrivacyPolicy = () => {
       <PageHeader
         title="Privacy Policy"
         subtitle="Learn how Sundarban Bengal Trip collects, handles, and protects your personal data."
-        backgroundImage="/assets/hero-sundarban.jpg"
+        backgroundImage="/assets/hero-sundarban.webp"
       />
 
       <section className="py-12 md:py-16 bg-background">

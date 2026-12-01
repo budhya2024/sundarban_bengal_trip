@@ -121,7 +121,7 @@ export const NationalParkContent: React.FC = () => {
 
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-muted group mt-4">
                 <Image
-                  src="/assets/sundarban-mangrove-forest.jpg"
+                  src="/assets/sundarban-mangrove-forest.webp"
                   alt="Sundarban Jungle Safari"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"

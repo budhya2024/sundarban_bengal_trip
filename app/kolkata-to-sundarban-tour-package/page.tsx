@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     siteName: "Sundarban Bengal Trip",
     images: [
       {
-        url: "/assets/sundarban-tour.jpg",
+        url: "/assets/sundarban-tour.webp",
         width: 1200,
         height: 630,
         alt: "Kolkata to Sundarban Tour",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
       "Kolkata to Sundarban Tour Package | Best Sundarban Tour from Kolkata",
     description:
       "Book the best Kolkata to Sundarban Tour Package with comfortable travel, sightseeing, wildlife experiences, boat safari, accommodation, and expert guides.",
-    images: ["/assets/sundarban-tour.jpg"],
+    images: ["/assets/sundarban-tour.webp"],
   },
 };
 
@@ -211,7 +211,7 @@ export default function Page() {
         <PageHeader
           title="Kolkata to Sundarban Tour Package"
           subtitle="Going to the worlds mangrove forest is very exciting. Our Kolkata to Sundarban Tour Package is made to make your trip easy and fun from the start. We pick you up from Science City, Howrah or Sealdah wherever you want. The Kolkata to Sundarban Tour Package takes care of everything."
-          backgroundImage="/assets/house-boat.jpeg"
+          backgroundImage="/assets/house-boat.webp"
         />
 
         <PackageHero />

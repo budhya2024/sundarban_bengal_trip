@@ -8,7 +8,7 @@ export const CTASection = () => {
       {/* Background */}
       <div className="absolute inset-0">
         <Image
-          src="/assets/gallery-sunset.jpg"
+          src="/assets/gallery-sunset.webp"
           alt="Sundarban Sunset"
           fill
           sizes="100vw"

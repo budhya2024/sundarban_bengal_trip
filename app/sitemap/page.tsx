@@ -17,7 +17,7 @@ const SitemapPage = () => {
       <PageHeader
         title="Website Sitemap"
         subtitle="Explore all pages, Sundarban tour packages, travel guides, gallery, and important information from Sundarban Bengal Trip."
-        backgroundImage="/assets/hero-sundarban.jpg"
+        backgroundImage="/assets/hero-sundarban.webp"
       />
 
       <section className="bg-muted py-10 md:py-16 px-4 flex-grow">

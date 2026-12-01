@@ -11,7 +11,7 @@ export const DurgaPujaBottomCTA = () => {
       {/* Background Image: Mangrove Sunset Boat */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/assets/durga-puja-hero-bg.jpg"
+          src="/assets/durga-puja-hero-bg.webp"
           alt="Sundarban Sunset Cruise"
           fill
           className="object-cover object-center"

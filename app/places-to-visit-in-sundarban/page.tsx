@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     siteName: "Sundarban Bengal Trip",
     images: [
       {
-        url: "/assets/sundarban-river-boating-with-mangrove-forest-.jpg",
+        url: "/assets/sundarban-river-boating-with-mangrove-forest-.webp",
         width: 1200,
         height: 630,
         alt: "Places to Visit in Sundarban",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     title: "Places to Visit in Sundarban – Explore Beautiful Tourist Attractions & Watchtowers",
     description:
       "Discover the best places to visit in Sundarban: mangrove estuaries, Bhagabatpur, Netidhopani, Dobanki canopy walk, and wildlife watchtowers.",
-    images: ["/assets/sundarban-river-boating-with-mangrove-forest-.jpg"],
+    images: ["/assets/sundarban-river-boating-with-mangrove-forest-.webp"],
   },
 };
 
@@ -108,7 +108,7 @@ export default function PlacesToVisitPage() {
         <PageHeader
           title="Places to Visit in Sundarban"
           subtitle="Explore the most beautiful tourist attractions, watchtowers, and wildlife spots in the Sundarbans with Sundarban Bengal Trip."
-          backgroundImage="/assets/house-boat.jpeg"
+          backgroundImage="/assets/house-boat.webp"
         />
 
         <PlacesContent />

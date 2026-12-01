@@ -30,7 +30,7 @@ const CheapPackageContent: React.FC = () => {
 
             <div className=" overflow-hidden border border-border bg-card shadow-lg">
               <Image
-                src="/assets/sundarbantourphoto.jpeg"
+                src="/assets/sundarbantourphoto.webp"
                 alt="Sundarban tour"
                 width={900}
                 height={700}
@@ -62,7 +62,7 @@ const CheapPackageContent: React.FC = () => {
 
             <div className=" overflow-hidden border border-border bg-card shadow-lg">
               <Image
-                src="/assets/sundarban-tour-food.jpeg"
+                src="/assets/sundarban-tour-food.webp"
                 alt="Sundarban tour food"
                 width={900}
                 height={700}
@@ -98,7 +98,7 @@ const CheapPackageContent: React.FC = () => {
 
             <div className=" overflow-hidden border border-border bg-card shadow-lg">
               <Image
-                src="/assets/houseboat.jpeg"
+                src="/assets/houseboat.webp"
                 alt="Houseboat in Sundarban"
                 width={900}
                 height={700}

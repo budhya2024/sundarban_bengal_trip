@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 
     images: [
       {
-        url: "/assets/sundarban-tour.jpg",
+        url: "/assets/sundarban-tour.webp",
         width: 1200,
         height: 630,
         alt: "Sundarban Tour Package",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     description:
       "Book a relaxing Sundarban wildlife tour from Kolkata with scenic stays and boat rides.",
 
-    images: ["/assets/sundarban-tour.jpg"],
+    images: ["/assets/sundarban-tour.webp"],
   },
 };
 

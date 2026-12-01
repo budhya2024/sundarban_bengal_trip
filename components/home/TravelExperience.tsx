@@ -15,14 +15,14 @@ const features = [
     title: "Comfortable Stay",
     description:
       "Pre-booked cozy resorts or hotels close to nature so you can relax after the day’s adventures.",
-    image: "/assets/sonarbanglahotel.jpg",
+    image: "/assets/sonarbanglahotel.webp",
     alt: "Hotel stay",
   },
   {
     title: "Boat Safari & Wildlife",
     description:
       "Explore the mangrove creeks on guided boat safaris and experience Sundarban’s unique estuarine wildlife.",
-    image: "/assets/houseboat.jpeg",
+    image: "/assets/houseboat.webp",
     alt: "Boat safari",
   },
 ];

@@ -72,7 +72,7 @@ const BlogDetails = ({
       <PageHeader
         title="Travel Blog"
         subtitle="Stories, tips, and insights from our Sundarban adventures"
-        backgroundImage="/assets/tiger-photo.jpg"
+        backgroundImage="/assets/tiger-photo.webp"
       />
 
       {/* Article Content with Sidebar */}

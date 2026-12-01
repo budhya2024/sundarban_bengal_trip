@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 const slides = [
   {
     id: 1,
-    image: "/assets/house-boat.jpeg",
+    image: "/assets/house-boat.webp",
     title: "2N/3D Sundarban Tour Package",
     rating: "4.9",
     reviews: "900+ Google Reviews",
@@ -24,7 +24,7 @@ const slides = [
   },
   {
     id: 2,
-    image: "/assets/sonarbanglahotel.jpg",
+    image: "/assets/sonarbanglahotel.webp",
     title: "1 Day  Sundarban Tour Package",
     rating: "4.8",
     reviews: "700+ Google Reviews",
@@ -34,7 +34,7 @@ const slides = [
   },
   {
     id: 3,
-    image: "/assets/tiger-photo.jpg",
+    image: "/assets/tiger-photo.webp",
     title: "1N/2D Weekend Sundarban Tour",
     rating: "4.9",
     reviews: "500+ Google Reviews",

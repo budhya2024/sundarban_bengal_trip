@@ -19,7 +19,7 @@ const DEFAULT_CONTACT_DATA = {
   heroTitle: "Contact Us",
   heroSubtitle:
     "Have questions about our tours? We're here to help you plan the perfect Sundarban adventure.",
-  heroImage: "/assets/hero-sundarban.jpg",
+  heroImage: "/assets/hero-sundarban.webp",
   phones: [{ value: "7586889519" }],
   emails: [{ value: "sundarbanbengaltrip@gmail.com" }],
   address: "5R82+296, Nath Para, Gosaba, Arampur, West Bengal 743370",

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     siteName: "sundarbanbengaltrip",
     images: [
       {
-        url: "/assets/sonarbanglahotel.jpg",
+        url: "/assets/sonarbanglahotel.webp",
         width: 1200,
         height: 630,
         alt: "Sundarban Luxury Hotel Tour Package in West Bengal",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     title: "Sundarban Luxury Hotel Tour Package in West Bengal | sundarbanbengaltrip",
     description:
       "Experience the ultimate wilderness with our Sundarban luxury hotel tour package in West Bengal. Enjoy 5-star hospitality, VIP safaris & stay at Hotel Sonar Bangla with sundarbanbengaltrip.",
-    images: ["/assets/sonarbanglahotel.jpg"],
+    images: ["/assets/sonarbanglahotel.webp"],
   },
 };
 
@@ -56,7 +56,7 @@ export default function SundarbanLuxuryHotelTourPackagePage() {
         "name": "sundarbanbengaltrip",
         "url": "https://sundarbanbengaltrip.com/",
         "logo": "https://sundarbanbengaltrip.com/assets/logo.png",
-        "image": "https://sundarbanbengaltrip.com/assets/sonarbanglahotel.jpg",
+        "image": "https://sundarbanbengaltrip.com/assets/sonarbanglahotel.webp",
         "description":
           "Leading tour operator in West Bengal offering exclusive Sundarban luxury hotel tour packages, VIP safaris, and premium stays.",
         "address": {
@@ -78,7 +78,7 @@ export default function SundarbanLuxuryHotelTourPackagePage() {
           "@id": "https://sundarbanbengaltrip.com/#organization",
         },
         "touristType": ["Couple", "Family", "Luxury Travelers"],
-        "image": "https://sundarbanbengaltrip.com/assets/sonarbanglahotel.jpg",
+        "image": "https://sundarbanbengaltrip.com/assets/sonarbanglahotel.webp",
         "offers": {
           "@type": "AggregateOffer",
           "priceCurrency": "INR",
@@ -137,7 +137,7 @@ export default function SundarbanLuxuryHotelTourPackagePage() {
         <PageHeader
           title="Sundarban Luxury Hotel Tour Package in West Bengal"
           subtitle="Ultimate Comfort & Nature — 5-star hospitality, luxury river suites at Hotel Sonar Bangla, and exclusive VIP boat safaris with sundarbanbengaltrip."
-          backgroundImage="/assets/sonarbanglahotel.jpg"
+          backgroundImage="/assets/sonarbanglahotel.webp"
         />
 
         <LuxuryTourContent />

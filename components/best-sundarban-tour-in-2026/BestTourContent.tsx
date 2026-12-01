@@ -52,7 +52,7 @@ export const BestTourContent: React.FC = () => {
 
             <div className="overflow-hidden border border-border shadow-md group rounded-sm">
               <Image
-                src="/assets/bestsundarbantourpackage.jpeg"
+                src="/assets/bestsundarbantourpackage.webp"
                 alt="Best Sundarban Tour in 2026 - Premium Wildlife Holiday"
                 width={600}
                 height={400}
@@ -141,7 +141,7 @@ export const BestTourContent: React.FC = () => {
 
             <div className="overflow-hidden border border-border shadow-md group rounded-sm bg-card">
               <Image
-                src="/assets/pickup.jpeg"
+                src="/assets/pickup.webp"
                 alt="Comfortable Kolkata to Sundarban Pick-up and Transfers"
                 width={600}
                 height={400}
@@ -187,7 +187,7 @@ export const BestTourContent: React.FC = () => {
 
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-muted group mt-4">
                 <Image
-                  src="/assets/sonar-bangla-hotel-deluxe.jpg"
+                  src="/assets/sonar-bangla-hotel-deluxe.webp"
                   alt="Sundarban Resort Stay and Baul Music"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
@@ -217,7 +217,7 @@ export const BestTourContent: React.FC = () => {
 
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-muted group mt-4">
                 <Image
-                  src="/assets/sundarban-river-boating-with-mangrove-forest-.jpg"
+                  src="/assets/sundarban-river-boating-with-mangrove-forest-.webp"
                   alt="Deep Forest Safari in Sundarban"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
@@ -247,7 +247,7 @@ export const BestTourContent: React.FC = () => {
 
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-muted group mt-4">
                 <Image
-                  src="/assets/house-boat.jpeg"
+                  src="/assets/house-boat.webp"
                   alt="Heritage Tour and River Boat Return"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
@@ -287,7 +287,7 @@ export const BestTourContent: React.FC = () => {
               </div>
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-muted group mt-2">
                 <Image
-                  src="/assets/hotel-bedroom.jpeg"
+                  src="/assets/hotel-bedroom.webp"
                   alt="Deluxe AC Rooms in Sundarban Eco Resort"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
@@ -311,7 +311,7 @@ export const BestTourContent: React.FC = () => {
               </div>
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-muted group mt-2">
                 <Image
-                  src="/assets/sundarban-tour-food.jpeg"
+                  src="/assets/sundarban-tour-food.webp"
                   alt="Fresh River Fish, Prawns & Crab Bengali Cuisine"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"

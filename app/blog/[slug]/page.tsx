@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         : undefined,
       images: [
         {
-          url: post.image || "/assets/hero-sundarban.jpg",
+          url: post.image || "/assets/hero-sundarban.webp",
           width: 1200,
           height: 630,
           alt: post.title,
@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title,
       description,
-      images: [post.image || "/assets/hero-sundarban.jpg"],
+      images: [post.image || "/assets/hero-sundarban.webp"],
     },
   };
 }

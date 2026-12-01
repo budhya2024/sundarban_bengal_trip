@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     siteName: "Sundarban Bengal Trip",
     images: [
       {
-        url: "/assets/sundarban-river-boating-with-mangrove-forest-.jpg",
+        url: "/assets/sundarban-river-boating-with-mangrove-forest-.webp",
         width: 1200,
         height: 630,
         alt: "Sundarban Winter Season Tour from Kolkata",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
       "Sundarban Winter Season Tour from Kolkata | Best Winter Safari Packages",
     description:
       "Book your Sundarban Winter Season Tour from Kolkata. Witness Royal Bengal Tigers basking in the sun, spot migratory birds, enjoy campfires, and secure safe boat safaris with Sundarban Bengal Trip.",
-    images: ["/assets/sundarban-river-boating-with-mangrove-forest-.jpg"],
+    images: ["/assets/sundarban-river-boating-with-mangrove-forest-.webp"],
   },
 };
 
@@ -57,7 +57,7 @@ export default function SundarbanWinterSeasonTourFromKolkataPage() {
     "description":
       "Experience the best winter wildlife safari in Sundarbans. Spot Royal Bengal Tigers, crocodiles, and migratory birds with warm hospitality and safe transport from Kolkata.",
     "image":
-      "https://sundarbanbengaltrip.com/assets/sundarban-river-boating-with-mangrove-forest-.jpg",
+      "https://sundarbanbengaltrip.com/assets/sundarban-river-boating-with-mangrove-forest-.webp",
     "provider": {
       "@type": "TravelAgency",
       "name": "Sundarban Bengal Trip",
@@ -90,7 +90,7 @@ export default function SundarbanWinterSeasonTourFromKolkataPage() {
         <PageHeader
           title="Sundarban Winter Season Tour from Kolkata"
           subtitle="Witness the Wild in Cold Breeze — basking Royal Bengal Tigers, sunbathing crocodiles, migratory birds, and cozy winter campfires."
-          backgroundImage="/assets/sundarban-river-boating-with-mangrove-forest-.jpg"
+          backgroundImage="/assets/sundarban-river-boating-with-mangrove-forest-.webp"
         />
 
         <WinterTourContent />

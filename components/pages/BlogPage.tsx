@@ -65,7 +65,7 @@ const Blog = ({
       <PageHeader
         title="Travel Blog"
         subtitle="Stories, tips, and insights from our expert guides and fellow travelers to help you make the most of your Sundarban adventure."
-        backgroundImage="/assets/tiger-photo.jpg"
+        backgroundImage="/assets/tiger-photo.webp"
       />
 
       {/* Blog Posts */}
@@ -83,7 +83,7 @@ const Blog = ({
                 >
                   <div className="relative h-64 lg:h-auto overflow-hidden">
                     <img
-                      src={featureBlog.image || "/assets/hero-sundarban.jpg"}
+                      src={featureBlog.image || "/assets/hero-sundarban.webp"}
                       alt={featureBlog.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -138,7 +138,7 @@ const Blog = ({
                   >
                     <div className="relative h-48 overflow-hidden shrink-0">
                       <img
-                        src={post.image || "/assets/hero-sundarban.jpg"}
+                        src={post.image || "/assets/hero-sundarban.webp"}
                         alt={post.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />

@@ -81,7 +81,7 @@ export const DurgaPujaHero = () => {
       {/* Background Image: River sunset with safari boat & mangrove forest */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/assets/durgpuja-banner.png"
+          src="/assets/durgpuja-banner.webp"
           alt="Sundarban Durga Puja River Sunset"
           fill
           priority

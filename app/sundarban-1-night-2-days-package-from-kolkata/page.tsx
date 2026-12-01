@@ -158,7 +158,7 @@ export default function Page() {
 				<PageHeader
 					title="Sundarban 1 Night 2 Days Package from Kolkata"
 					subtitle="Perfect weekend getaway — boat safari, resort stay, meals, and guided excursions"
-					backgroundImage="/assets/hero-sundarban.jpg"
+					backgroundImage="/assets/hero-sundarban.webp"
 				/>
 				<Sundarban1Night />
 				<Footer />

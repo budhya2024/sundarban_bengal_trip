@@ -19,7 +19,7 @@ const slides = [
     highlight: "Royal Bengal Tiger",
     description:
       "Witness the awe-inspiring Royal Bengal Tiger in its natural habitat. The Sundarbans is home to the largest population of these magnificent creatures.",
-    image: "/assets/tiger-photo.jpg",
+    image: "/assets/tiger-photo.webp",
     stats: { count: "400+", label: "Tigers in Wild" },
   },
   {
@@ -29,7 +29,7 @@ const slides = [
     highlight: "Sundarban Delta",
     description:
       "Cruise through the world's largest mangrove delta, exploring mysterious creeks, winding rivers, and rich wild ecosystems.",
-    image: "/assets/mangrove.jpeg",
+    image: "/assets/mangrove.webp",
     stats: { count: "10,000+", label: "Sq Km Area" },
   },
   {
@@ -49,7 +49,7 @@ const slides = [
     highlight: "Exotic Birds",
     description:
       "The Sundarbans hosts over 300 species of birds. From kingfishers to white-bellied sea eagles, every turn reveals a new winged wonder.",
-    image: "/assets/gallery-bird.jpg",
+    image: "/assets/gallery-bird.webp",
     stats: { count: "300+", label: "Bird Species" },
   },
 ];

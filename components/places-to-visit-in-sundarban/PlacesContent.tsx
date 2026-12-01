@@ -25,14 +25,14 @@ export const PlacesContent: React.FC = () => {
       title: "Bhagabatpur Crocodile Sanctuary",
       description:
         "Bhagabatpur Crocodile Sanctuary is a great place to watch estuarine crocodiles and their young, as well as saltwater ones.",
-      image: "/assets/Bhagabatpur-Crocodile-Sanctuary.jpeg",
+      image: "/assets/Bhagabatpur-Crocodile-Sanctuary.webp",
       icon: ShieldAlert,
     },
     {
       title: "Netidhopani (Temple Ruins)",
       description:
         "Netidhopani is a historic place with excavated temple ruins deeply ingrained in local folklore.",
-      image: "/assets/Netidhopani-(Temple Ruins).avif",
+      image: "/assets/Netidhopani-(Temple Ruins).webp",
       icon: Landmark,
     },
     {
@@ -56,13 +56,13 @@ export const PlacesContent: React.FC = () => {
       title: "Sudhanyakhali Watch Tower",
       description:
         "Sudhanyakhali Watch Tower is the best place to catch a glimpse of the Royal Bengal Tiger. It also offers good opportunities to sight axis deer, wild pigs, and monitor lizards that congregate around the fresh water lake.",
-      image: "/assets/Sudhanyakhali-Watch-Tower.jpeg",
+      image: "/assets/Sudhanyakhali-Watch-Tower.webp",
     },
     {
       title: "Sajnekhali Watch Tower",
       description:
         "The Sajnekhali Watch Tower is the central attraction of this place to visit in Sundarban as it allows visitors to get an overview of the mangroves and rivers.",
-      image: "/assets/Sajnekhali-Watch-Tower.jpeg",
+      image: "/assets/Sajnekhali-Watch-Tower.webp",
     },
     {
       title: "Dobanki Watch Tower",
@@ -89,7 +89,7 @@ export const PlacesContent: React.FC = () => {
             </div>
             <div className="overflow-hidden border border-border shadow-md group">
               <Image
-                src="/assets/sundarban-beaury.avif"
+                src="/assets/sundarban-beaury.webp"
                 alt="Places to Visit in Sundarban"
                 width={600}
                 height={400}
@@ -273,7 +273,7 @@ export const PlacesContent: React.FC = () => {
             <div className="lg:col-span-6">
               <div className="relative aspect-[16/9] w-full overflow-hidden shadow-xl border border-border bg-card group">
                 <Image
-                  src="/assets/sundarbantourphoto.jpeg"
+                  src="/assets/sundarbantourphoto.webp"
                   alt="Sajnekhali Wildlife Sanctuary"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"

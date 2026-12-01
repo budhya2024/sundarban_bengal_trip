@@ -10,7 +10,7 @@ export const ExploreKolkataToursContent: React.FC = () => {
       title: "Scenic River Tours",
       description:
         "Tour the narrow creeks, dense estuaries, and serene estuaries by traditional yet completely safe safari boats complete with all the safety equipment.",
-      image: "/assets/sundarban-river-boating-with-mangrove-forest-.jpg",
+      image: "/assets/sundarban-river-boating-with-mangrove-forest-.webp",
     },
     {
       title: "Wildlife Encounters",
@@ -22,13 +22,13 @@ export const ExploreKolkataToursContent: React.FC = () => {
       title: "Authentic Bengali Culinary Experience",
       description:
         "Enjoy the freshly cooked meals onboard and at forest resorts with varieties of river fishes, local veggies, and desserts.",
-      image: "/assets/Prawn-Malai-Curry.jpg",
+      image: "/assets/Prawn-Malai-Curry.webp",
     },
     {
       title: "Cultural Evening Shows",
       description:
         "Relax and enjoy evening performances of Baul folk music and tribal dances after your safari tours.",
-      image: "/assets/couples-and-groups.jpeg",
+      image: "/assets/couples-and-groups.webp",
     },
   ];
 
@@ -37,13 +37,13 @@ export const ExploreKolkataToursContent: React.FC = () => {
       title: "Customized Tours",
       description:
         "Regardless of whether you want a 1-day trip, a 2-day / 1-night escape, or even a more adventurous 3-day / 2-night tour, we design packages keeping in mind your family, individual or business requirements.",
-      image: "/assets/group-tour-sundarban.jpeg",
+      image: "/assets/group-tour-sundarban.webp",
     },
     {
       title: "Safe Stay",
       description:
         "Experience our safe, hygienic, and environment-friendly stay at our partner resorts that feature all modern facilities and well-designed rooms.",
-      image: "/assets/hotel-garden.jpeg",
+      image: "/assets/hotel-garden.webp",
     },
   ];
 
@@ -77,7 +77,7 @@ export const ExploreKolkataToursContent: React.FC = () => {
 
           <div className="overflow-hidden border border-border shadow-md rounded-lg">
             <Image
-              src="/assets/pickup.jpeg"
+              src="/assets/pickup.webp"
               alt="Explore Sundarban Tours with sundarbanbengaltrip from Kolkata"
               width={600}
               height={400}

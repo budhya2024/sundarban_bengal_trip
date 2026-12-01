@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     siteName: "Sundarban Bengal Trip",
     images: [
       {
-        url: "/assets/howrah-bridge-howrah-west-bengal-city-1-hero.jpeg",
+        url: "/assets/howrah-bridge-howrah-west-bengal-city-1-hero.webp",
         width: 1200,
         height: 630,
         alt: "Sundarban Tour Cost from Kolkata",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
       "Sundarban Tour Cost from Kolkata | Affordable Packages & Price Guide",
     description:
       "Discover the latest Sundarban Tour Cost from Kolkata with budget, standard, and luxury package options. Compare prices, inclusions, travel plans, accommodation, boat safari, and booking details for a memorable Sundarban trip.",
-    images: ["/assets/howrah-bridge-howrah-west-bengal-city-1-hero.jpeg"],
+    images: ["/assets/howrah-bridge-howrah-west-bengal-city-1-hero.webp"],
   },
 };
 
@@ -165,7 +165,7 @@ export default function Page() {
         <PageHeader
           title="Sundarban Tour Cost from Kolkata"
           subtitle="Complete package price guide for budget, family and luxury travelers with hotel, food, boat safari, and season-based pricing."
-          backgroundImage="/assets/howrah-bridge-howrah-west-bengal-city-1-hero.jpeg"
+          backgroundImage="/assets/howrah-bridge-howrah-west-bengal-city-1-hero.webp"
         />
         <CostBody />
 

@@ -12,7 +12,7 @@ export const DurgaPujaHotel = () => {
       {/* Background Image: Sundar Sonar Bangla Hotel Resort Dusk View */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/assets/sonarbanglahotel.jpg"
+          src="/assets/sonarbanglahotel.webp"
           alt="Sundar Sonar Bangla Hotel Resort"
           fill
           priority
@@ -54,7 +54,7 @@ export const DurgaPujaHotel = () => {
                 {/* Deluxe Bedroom */}
                 <div className="relative h-36 sm:h-44 rounded-sm overflow-hidden border-4 border-white shadow-xl group">
                   <Image
-                    src="/assets/hotel-bedroom.jpeg"
+                    src="/assets/hotel-bedroom.webp"
                     alt="Sundar Sonar Bangla Hotel Room"
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -64,7 +64,7 @@ export const DurgaPujaHotel = () => {
                 {/* Dining Hall */}
                 <div className="relative h-36 sm:h-44 rounded-sm overflow-hidden border-4 border-white shadow-xl group">
                   <Image
-                    src="/assets/sonar-bangla-hotel-dining.jpeg"
+                    src="/assets/sonar-bangla-hotel-dining.webp"
                     alt="Sundar Sonar Bangla Hotel Restaurant"
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -75,7 +75,7 @@ export const DurgaPujaHotel = () => {
               {/* Bottom Row: Jetty / Pool Image */}
               <div className="relative h-40 sm:h-52 rounded-sm overflow-hidden border-4 border-white shadow-2xl group">
                 <Image
-                  src="/assets/sonar-bangla-hotel-pool.jpg"
+                  src="/assets/sonar-bangla-hotel-pool.webp"
                   alt="Sundar Sonar Bangla Hotel Resort Riverside Deck"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-500"

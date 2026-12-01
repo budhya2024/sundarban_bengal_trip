@@ -30,8 +30,15 @@ const MASONRY_ASPECTS = [
   "aspect-[3/4]",
 ];
 
-const sanitizeUrl = (url?: string | null) =>
-  (url || "").replace(/['"]+/g, "").trim();
+const sanitizeUrl = (url?: string | null, width?: number) => {
+  const clean = (url || "").replace(/['"]+/g, "").trim();
+  if (!clean) return "";
+  if (clean.includes("ik.imagekit.io") && !clean.includes("tr=")) {
+    const tr = width ? `f-webp,q-80,w-${width}` : "f-webp,q-80";
+    return clean.includes("?") ? `${clean}&tr=${tr}` : `${clean}?tr=${tr}`;
+  }
+  return clean;
+};
 
 const GalleryPage = ({
   galleryItems,
@@ -124,7 +131,7 @@ const GalleryPage = ({
       <PageHeader
         title="Sundarban Photo Gallery"
         subtitle="Explore breathtaking moments from the Sundarban delta: majestic wildlife, dense mangroves, traditional boat cruises, and golden river sunsets."
-        backgroundImage="/assets/house-boat.jpeg"
+        backgroundImage="/assets/house-boat.webp"
       />
 
       <section className="py-8 md:py-16">
@@ -136,7 +143,7 @@ const GalleryPage = ({
                 {visibleImages.map((image, index) => {
                   const aspectClass =
                     MASONRY_ASPECTS[index % MASONRY_ASPECTS.length];
-                  const imgSrc = sanitizeUrl(image.url);
+                  const imgSrc = sanitizeUrl(image.url, 600);
                   if (!imgSrc) return null;
 
                   return (
@@ -243,7 +250,7 @@ const GalleryPage = ({
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={sanitizeUrl(currentLightboxItem.url)}
+              src={sanitizeUrl(currentLightboxItem.url, 1600)}
               alt={currentLightboxItem.title || "Sundarban Photo"}
               className="max-w-full max-h-[80vh] object-contain rounded-xl shadow-2xl"
             />

@@ -7,19 +7,19 @@ export const DurgaPujaMoments = () => {
   const gallery = [
     {
       title: "রয়্যাল বেঙ্গল টাইগার",
-      image: "/assets/gallery-tiger.jpg",
+      image: "/assets/gallery-tiger.webp",
     },
     {
       title: "বোট সাফারি",
-      image: "/assets/sundarban-river-boating-with-mangrove-forest-.jpg",
+      image: "/assets/sundarban-river-boating-with-mangrove-forest-.webp",
     },
     {
       title: "সুন্দরবনের পাখি",
-      image: "/assets/gallery-bird.jpg",
+      image: "/assets/gallery-bird.webp",
     },
     {
       title: "নদীর সূর্যাস্ত",
-      image: "/assets/gallery-sunset.jpg",
+      image: "/assets/gallery-sunset.webp",
     },
     {
       title: "শারদীয় পুজো",

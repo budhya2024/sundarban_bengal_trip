@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     siteName: "Sundarban Bengal Trip",
     images: [
       {
-        url: "/assets/durgpuja-banner.png",
+        url: "/assets/durgpuja-banner.webp",
         width: 1200,
         height: 630,
         alt: "Sundarban Durga Puja Special Packages",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title: "Sundarban Durga Puja Special Packages 2026 – ৩ দিন ২ রাত পুজো স্পেশাল ট্যুর",
     description:
       "এই দুর্গাপূজায় সুন্দরবন ভ্রমণের বিশেষ প্যাকেজ। ৩ দিন ২ রাত অল-ইনক্লুসিভ প্যাকেজ, কলকাতা থেকে পিক-আপ, এসি রিসোর্ট, খাঁটি বাঙালি খাবার ও বোট সাফারি।",
-    images: ["/assets/durgpuja-banner.png"],
+    images: ["/assets/durgpuja-banner.webp"],
   },
 };
 

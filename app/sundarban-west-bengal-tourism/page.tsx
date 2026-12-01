@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     siteName: "Sundarban Bengal Trip",
     images: [
       {
-        url: "/assets/house-boat.jpeg",
+        url: "/assets/house-boat.webp",
         width: 1200,
         height: 630,
         alt: "Sundarban West Bengal Tourism",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title: "Sundarban West Bengal Tourism – Discover Wild Beauty & Mangrove Forests",
     description:
       "Explore Sundarban West Bengal Tourism. Discover the wild beauty of mangrove forests, Royal Bengal Tigers, wildlife tours, and tour packages.",
-    images: ["/assets/house-boat.jpeg"],
+    images: ["/assets/house-boat.webp"],
   },
 };
 
@@ -118,7 +118,7 @@ export default function Page() {
         <PageHeader
           title="Sundarban West Bengal Tourism"
           subtitle="Explore the world’s largest mangrove delta, Royal Bengal Tiger safaris, and comfortable jungle tour packages with Sundarban Bengal Trip."
-          backgroundImage="/assets/sundarban-beaury.avif"
+          backgroundImage="/assets/sundarban-beaury.webp"
         />
 
         <TourismContent />

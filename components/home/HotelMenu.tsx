@@ -7,7 +7,7 @@ const menus = [
   {
     id: 1,
     name: "Mutton Curry",
-    image: "/assets/Punjabi-Mutton-Curry-5.jpg",
+    image: "/assets/Punjabi-Mutton-Curry-5.webp",
   },
   {
     id: 2,
@@ -17,27 +17,27 @@ const menus = [
   {
     id: 3,
     name: "Bhetki Curry",
-    image: "/assets/Bhetki-Curry.jpeg",
+    image: "/assets/Bhetki-Curry.webp",
   },
   {
     id: 4,
     name: "Prawn Malai Curry",
-    image: "/assets/Prawn-Malai-Curry.jpg",
+    image: "/assets/Prawn-Malai-Curry.webp",
   },
   {
     id: 5,
     name: "Crab Kalia",
-    image: "/assets/Crab-Kalia.jpeg",
+    image: "/assets/Crab-Kalia.webp",
   },
   {
     id: 6,
     name: "Ilish Sorshe",
-    image: "/assets/Ilish-Sorshe.jpg",
+    image: "/assets/Ilish-Sorshe.webp",
   },
   {
     id: 7,
     name: "Doi Ilish",
-    image: "/assets/DoiIlish.JPG",
+    image: "/assets/DoiIlish.webp",
   },
   {
     id: 8,

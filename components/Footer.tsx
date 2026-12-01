@@ -344,7 +344,7 @@ export const Footer = () => {
               {/* Partner Logo */}
               <div className="bg-white/95 p-2 sm:p-2.5 border border-white/20 shrink-0 flex items-center justify-center shadow-sm">
                 <Image
-                  src="/assets/sundarban-bengal-tourism-logo.png"
+                  src="/assets/sundarban-bengal-tourism-logo.webp"
                   alt="Sundarban Bengal Tourism Logo"
                   width={150}
                   height={50}

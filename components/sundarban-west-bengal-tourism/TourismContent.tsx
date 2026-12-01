@@ -17,7 +17,7 @@ export const TourismContent = () => {
           </div>
           <div className="">
             <Image
-              src="/assets/sundarban-mangrove-forest.jpg"
+              src="/assets/sundarban-mangrove-forest.webp"
               alt="Sundarban mangrove forests and wild beauty"
               width={600}
               height={600}
@@ -42,7 +42,7 @@ export const TourismContent = () => {
           </div>
           <div className="">
             <Image
-              src="/assets/sundarban-river-boating-with-mangrove-forest-.jpg"
+              src="/assets/sundarban-river-boating-with-mangrove-forest-.webp"
               alt="Sundarban river boating with mangrove forest"
               width={600}
               height={600}
@@ -81,7 +81,7 @@ export const TourismContent = () => {
           </div>
           <div className="">
             <Image
-              src="/assets/sundarbantourphoto.jpeg"
+              src="/assets/sundarbantourphoto.webp"
               alt="Sundarban Bengal Trip packages"
               width={600}
               height={600}

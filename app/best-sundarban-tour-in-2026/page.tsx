@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     siteName: "Sundarban Bengal Trip",
     images: [
       {
-        url: "/assets/bestsundarbantourpackage.jpeg",
+        url: "/assets/bestsundarbantourpackage.webp",
         width: 1200,
         height: 630,
         alt: "Best Sundarban Tour in 2026",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     title: "Best Sundarban Tour in 2026 – Premium Stay, Food & Jungle Safari",
     description:
       "Plan your wilderness holiday with the best Sundarban tour in 2026. Luxury eco-resorts, Bengali delicacies, Kolkata pickup, and private boat safaris.",
-    images: ["/assets/bestsundarbantourpackage.jpeg"],
+    images: ["/assets/bestsundarbantourpackage.webp"],
   },
 };
 
@@ -118,7 +118,7 @@ export default function BestSundarbanTourIn2026Page() {
         <PageHeader
           title="Best Sundarban Tour in 2026"
           subtitle="Plan an unforgettable wildlife holiday with premium stay, food & jungle safari with Sundarban Bengal Trip."
-          backgroundImage="/assets/bestsundarbantourpackage.jpeg"
+          backgroundImage="/assets/bestsundarbantourpackage.webp"
         />
 
         <BestTourContent />

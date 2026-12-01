@@ -44,7 +44,7 @@ export const PackageHero = () => {
           <div className="overflow-hidden border border-border/50 bg-card shadow-2xl">
             <div className="relative h-full w-full">
               <Image
-                src="/assets/mangrove.jpeg"
+                src="/assets/mangrove.webp"
                 alt="Sundarban mangrove tour"
                 width={900}
                 height={700}

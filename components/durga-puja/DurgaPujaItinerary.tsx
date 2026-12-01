@@ -9,7 +9,7 @@ export const DurgaPujaItinerary = () => {
     {
       day: "Day 1",
       title: "কলকাতা থেকে সুন্দরবন যাত্রা ও প্রথম দিন",
-      image: "/assets/pickup.jpeg",
+      image: "/assets/pickup.webp",
       points: [
         "কলকাতা থেকে আরামদায়ক যাত্রা (পিক-আপ পয়েন্ট থেকে শুরু)",
         "সুন্দরবনে স্বাগতম ও প্রিমিয়াম রিসোর্টে চেক-ইন",
@@ -22,7 +22,7 @@ export const DurgaPujaItinerary = () => {
     {
       day: "Day 2",
       title: "আসল রোমাঞ্চ ও গভীর জঙ্গল অভিযান",
-      image: "/assets/sundarban-river-boating-with-mangrove-forest-.jpg",
+      image: "/assets/sundarban-river-boating-with-mangrove-forest-.webp",
       points: [
         "সকালের পুষ্টিকর প্রাতরাশ (Breakfast)",
         "সারাদিনের রোমাঞ্চকর বোট সাফারি",
@@ -35,7 +35,7 @@ export const DurgaPujaItinerary = () => {
     {
       day: "Day 3",
       title: "মধুর স্মৃতি নিয়ে ঘরের পথে রওনা",
-      image: "/assets/sundarban-beaury.avif",
+      image: "/assets/sundarban-beaury.webp",
       points: [
         "সকালের প্রাতরাশ ও রিফ্রেশমেন্ট",
         "সকালের শেষ মুহূর্তের সাইটসিয়িং ও কেনাকাটা",

@@ -13,7 +13,7 @@ const TermsAndConditions = () => {
       <PageHeader
         title="Terms & Conditions"
         subtitle="Please review our terms of service, booking rules, and forest safari regulations."
-        backgroundImage="/assets/hero-sundarban.jpg"
+        backgroundImage="/assets/hero-sundarban.webp"
       />
 
       <section className="py-12 md:py-16 bg-background">

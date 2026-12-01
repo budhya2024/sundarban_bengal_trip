@@ -5,7 +5,7 @@ export const CostHero = () => {
     <section className="relative min-h-[260px] sm:min-h-[320px] md:min-h-[440px] flex items-center pt-28 sm:pt-32 md:pt-44 pb-10 sm:pb-14 md:pb-24 overflow-hidden">
       <div className="absolute inset-0">
         <Image
-          src="/assets/howrah-bridge-howrah-west-bengal-city-1-hero.jpeg"
+          src="/assets/howrah-bridge-howrah-west-bengal-city-1-hero.webp"
           alt="Sundarban Tour Cost from Kolkata"
           fill
           className="object-cover"

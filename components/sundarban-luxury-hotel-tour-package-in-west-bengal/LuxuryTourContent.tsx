@@ -10,7 +10,7 @@ export const LuxuryTourContent: React.FC = () => {
       title: "Luxury Boat Tours",
       description:
         "Exclusive tours by luxury boats along the exclusive creeks like Pirkhali, Dobaki and Gazikhali.",
-      image: "/assets/sundarban-river-boating-with-mangrove-forest-.jpg",
+      image: "/assets/sundarban-river-boating-with-mangrove-forest-.webp",
     },
     {
       title: "Luxury Watchtower Tours",
@@ -28,7 +28,7 @@ export const LuxuryTourContent: React.FC = () => {
       title: "Culture Nights",
       description:
         "Get to see the traditional Jhumar dance along with the Baul music at evening high tea.",
-      image: "/assets/couples-and-groups.jpeg",
+      image: "/assets/couples-and-groups.webp",
     },
   ];
 
@@ -37,25 +37,25 @@ export const LuxuryTourContent: React.FC = () => {
       title: "Superb Accommodation",
       description:
         "Get accommodated in superb lodging facilities at top hotels facing the river like Hotel Sonar Bangla Sundarban, along with luxury air-conditioned rooms having balconies and green surroundings.",
-      image: "/assets/sonar-bangla-hotel-deluxe.jpg",
+      image: "/assets/sonar-bangla-hotel-deluxe.webp",
     },
     {
       title: "Prestigious Food Menu",
       description:
         "Indulge yourself into the buffet menu which is multilingual with a variety of seafood along with other types of food menus.",
-      image: "/assets/Prawn-Malai-Curry.jpg",
+      image: "/assets/Prawn-Malai-Curry.webp",
     },
     {
       title: "Superb Transfers By AC Cars",
       description:
         "Luxury transfers from Kolkata/airport to ferry terminal in AC cars.",
-      image: "/assets/pickup.jpeg",
+      image: "/assets/pickup.webp",
     },
     {
       title: "VIP Facilities",
       description:
         "Forest permit and naturalist services available on request.",
-      image: "/assets/Sajnekhali-Watch-Tower.jpeg",
+      image: "/assets/Sajnekhali-Watch-Tower.webp",
     },
   ];
 
@@ -101,7 +101,7 @@ export const LuxuryTourContent: React.FC = () => {
 
           <div className="overflow-hidden border border-border shadow-md rounded-lg">
             <Image
-              src="/assets/sonarbanglahotel.jpg"
+              src="/assets/sonarbanglahotel.webp"
               alt="Sundarban luxury hotel tour package in West Bengal - Ultimate Comfort & Nature"
               width={600}
               height={400}

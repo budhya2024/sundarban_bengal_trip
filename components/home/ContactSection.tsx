@@ -39,7 +39,7 @@ export const ContactSection = () => {
           {/* RIGHT IMAGE */}
           <div className="relative">
             <Image
-              src="/assets/tourman.avif"
+              src="/assets/tourman.webp"
               alt="Sundarban Tour"
               width={600}
               height={600}

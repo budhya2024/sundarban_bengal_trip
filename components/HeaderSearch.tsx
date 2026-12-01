@@ -50,7 +50,7 @@ const SONAR_BANGLA_HOTEL_INFO = {
   location: "Gosaba, Sundarban, West Bengal",
   rating: "4.9",
   reviews: "1,200+ Reviews",
-  image: "/assets/sonarbanglahotel.jpg",
+  image: "/assets/sonarbanglahotel.webp",
   features: [
     "Luxury AC Rooms & Cottages",
     "Riverfront Balcony View",
@@ -475,7 +475,7 @@ export const HeaderSearch = ({ isScrolled, isHome }: HeaderSearchProps = {}) => 
                             src={
                               pkg.packageImage ||
                               pkg.heroImage ||
-                              "/assets/bestsundarbantourpackage.jpeg"
+                              "/assets/bestsundarbantourpackage.webp"
                             }
                             alt={pkg.packageName}
                             fill
@@ -643,7 +643,7 @@ export const HeaderSearch = ({ isScrolled, isHome }: HeaderSearchProps = {}) => 
                             src={
                               pkg.packageImage ||
                               pkg.heroImage ||
-                              "/assets/bestsundarbantourpackage.jpeg"
+                              "/assets/bestsundarbantourpackage.webp"
                             }
                             alt={pkg.packageName}
                             fill

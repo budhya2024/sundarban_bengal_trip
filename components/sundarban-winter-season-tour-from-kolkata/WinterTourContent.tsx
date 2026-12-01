@@ -16,19 +16,19 @@ export const WinterTourContent: React.FC = () => {
       title: "Reptile and Mammals",
       description:
         "Saltwater crocodiles can often be seen sunbathing along the banks, and you can also observe spotted deer, wild boar, and rhesus macaque moving close to the banks.",
-      image: "/assets/Bhagabatpur-Crocodile-Sanctuary.jpeg",
+      image: "/assets/Bhagabatpur-Crocodile-Sanctuary.webp",
     },
     {
       title: "Migratory Birds",
       description:
         "Many migratory birds join with native birds such as kingfisher, eagle, and heron to make this delta home.",
-      image: "/assets/gallery-bird.jpg",
+      image: "/assets/gallery-bird.webp",
     },
     {
       title: "Tour to Watch Towers",
       description:
         "You get to explore famous watch towers of Sundarbans like Sajnekhali, Sudhanyakhali, and Do Banki.",
-      image: "/assets/Sudhanyakhali-Watch-Tower.jpeg",
+      image: "/assets/Sudhanyakhali-Watch-Tower.webp",
     },
   ];
 
@@ -37,25 +37,25 @@ export const WinterTourContent: React.FC = () => {
       title: "Transportation Facility",
       description:
         "Hassle free transportation facility from Kolkata to Godkhali point from where you start your tour of Sundarbans.",
-      image: "/assets/pickup.jpeg",
+      image: "/assets/pickup.webp",
     },
     {
       title: "Safety & Permits",
       description:
         "Well equipped boats with the necessary permit for the tourists to move around in the Sundarbans, navigated by the well trained naturalists of the area.",
-      image: "/assets/Sajnekhali-Watch-Tower.jpeg",
+      image: "/assets/Sajnekhali-Watch-Tower.webp",
     },
     {
       title: "Comfortable Stay & Hot Meals",
       description:
         "Stay comfortably along with having hot authentic Bengali cuisine and hot drinks on board as well as in the resort.",
-      image: "/assets/Prawn-Malai-Curry.jpg",
+      image: "/assets/Prawn-Malai-Curry.webp",
     },
     {
       title: "Campfires in Winter",
       description:
         "After an adventurous trip on the boat, relax around campfires with hot food and performances of baul songs and dances in winter.",
-      image: "/assets/couples-and-groups.jpeg",
+      image: "/assets/couples-and-groups.webp",
     },
   ];
 
@@ -89,7 +89,7 @@ export const WinterTourContent: React.FC = () => {
 
           <div className="overflow-hidden border border-border shadow-md rounded-lg">
             <Image
-              src="/assets/sundarban-river-boating-with-mangrove-forest-.jpg"
+              src="/assets/sundarban-river-boating-with-mangrove-forest-.webp"
               alt="Sundarban Winter Season Tour from Kolkata - Witness the Wild in Cold Breeze"
               width={600}
               height={400}

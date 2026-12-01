@@ -117,7 +117,7 @@ export default function SundarbanNationalParkTourPage() {
         <PageHeader
           title="Sundarban National Park Tour"
           subtitle="Experience wildlife, mangrove forests, boat safaris & the wild side of Bengal with Sundarban Bengal Trip."
-          backgroundImage="/assets/group-tour-sundarban copy.jpeg"
+          backgroundImage="/assets/group-tour-sundarban copy.webp"
         />
 
         <NationalParkContent />

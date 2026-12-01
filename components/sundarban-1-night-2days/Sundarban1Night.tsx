@@ -29,7 +29,7 @@ export default function Sundarban1Night() {
 
             <div>
               <img
-                src="/assets/bestsundarbantourpackage.jpeg"
+                src="/assets/bestsundarbantourpackage.webp"
                 alt="Sundarban overview"
                 className="w-full h-72 object-cover shadow-lg"
               />
@@ -228,7 +228,7 @@ export default function Sundarban1Night() {
 
             <div>
               <img
-                src="/assets/sundarban-lunch-menu.jpeg"
+                src="/assets/sundarban-lunch-menu.webp"
                 alt="Houseboat"
                 className="w-full h-auto object-cover shadow"
               />
@@ -271,7 +271,7 @@ export default function Sundarban1Night() {
 
             <div>
               <img
-                src="/assets/sundarban-tour-cost.jpeg"
+                src="/assets/sundarban-tour-cost.webp"
                 alt="Mangrove"
                 className="w-full h-80 md:h-[400px] object-cover  shadow"
               />

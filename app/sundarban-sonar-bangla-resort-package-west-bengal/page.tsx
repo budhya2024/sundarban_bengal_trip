@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     siteName: "Sundarban Bengal Trip",
     images: [
       {
-        url: "/assets/sonarbanglahotel.jpg",
+        url: "/assets/sonarbanglahotel.webp",
         width: 1200,
         height: 630,
         alt: "Sundarban Sonar Bangla Resort Package in West Bengal",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     title: "Sundarban Sonar Bangla Resort Package | Best Luxury Stay",
     description:
       "Book Sundarban Sonar Bangla Resort Package in West Bengal with Sundarban Bengal Trip. Enjoy 5-star comfort, luxury stay, river view rooms & exclusive safari.",
-    images: ["/assets/sonarbanglahotel.jpg"],
+    images: ["/assets/sonarbanglahotel.webp"],
   },
 };
 
@@ -51,7 +51,7 @@ export default function SundarbanSonarBanglaResortPackagePage() {
     "@context": "https://schema.org/",
     "@type": "Product",
     "name": "Sundarban Sonar Bangla Resort Package in West Bengal",
-    "image": "https://sundarbanbengaltrip.com/assets/sonarbanglahotel.jpg",
+    "image": "https://sundarbanbengaltrip.com/assets/sonarbanglahotel.webp",
     "description":
       "Experience luxury stay, 5-star comfort, and exclusive boat safari with the Sundarban Sonar Bangla Resort Package in West Bengal by Sundarban Bengal Trip.",
     "brand": {
@@ -90,7 +90,7 @@ export default function SundarbanSonarBanglaResortPackagePage() {
         <PageHeader
           title="Sundarban Sonar Bangla Resort Package in West Bengal"
           subtitle="Your Dream Holiday — 5-star comforts, luxury river view suites, swimming pool, and mangrove safaris with sundarbanbengaltrip."
-          backgroundImage="/assets/sonarbanglahotel.jpg"
+          backgroundImage="/assets/sonarbanglahotel.webp"
         />
 
         <SonarBanglaResortContent />

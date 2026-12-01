@@ -9,7 +9,7 @@ export const TravelServices = () => {
           <div className="overflow-hidden border border-border/50 bg-card shadow-2xl order-2 lg:order-1">
             <div className="relative h-full w-full">
               <Image
-                src="/assets/houseboat.jpeg"
+                src="/assets/houseboat.webp"
                 alt="Sundarban houseboat stay and boat safari"
                 width={900}
                 height={700}

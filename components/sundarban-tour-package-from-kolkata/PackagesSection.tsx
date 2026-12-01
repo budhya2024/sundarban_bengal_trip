@@ -25,7 +25,7 @@ export const PackagesSection = () => {
           >
             <div className="relative rounded-2xl overflow-hidden h-full min-h-[300px] md:min-h-[500px] shadow-xl">
               <Image
-                src="/assets/gallery-bird.jpg"
+                src="/assets/gallery-bird.webp"
                 alt="Sundarban Tour"
                 fill
                 className="object-cover"

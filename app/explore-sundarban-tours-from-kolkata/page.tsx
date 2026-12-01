@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     siteName: "Sundarban Bengal Trip",
     images: [
       {
-        url: "/assets/sundarban-river-boating-with-mangrove-forest-.jpg",
+        url: "/assets/sundarban-river-boating-with-mangrove-forest-.webp",
         width: 1200,
         height: 630,
         alt: "Explore Sundarban Tours with sundarbanbengaltrip from Kolkata",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     title: "Explore Sundarban Tours with sundarbanbengaltrip from Kolkata",
     description:
       "Book the best Sundarban tours from Kolkata with sundarbanbengaltrip. Enjoy safe boat safaris, expert local guides, custom itineraries, and authentic Bengali food.",
-    images: ["/assets/sundarban-river-boating-with-mangrove-forest-.jpg"],
+    images: ["/assets/sundarban-river-boating-with-mangrove-forest-.webp"],
   },
 };
 
@@ -53,7 +53,7 @@ export default function ExploreSundarbanToursFromKolkataPage() {
     "name": "Sundarban Bengal Trip",
     "url": "https://sundarbanbengaltrip.com/",
     "image":
-      "https://sundarbanbengaltrip.com/assets/sundarban-river-boating-with-mangrove-forest-.jpg",
+      "https://sundarbanbengaltrip.com/assets/sundarban-river-boating-with-mangrove-forest-.webp",
     "description":
       "Explore Sundarban Tours with sundarbanbengaltrip from Kolkata. Experience safe river safaris, expert local guides, and customized holiday packages.",
     "address": {
@@ -81,7 +81,7 @@ export default function ExploreSundarbanToursFromKolkataPage() {
         <PageHeader
           title="Explore Sundarban Tours with sundarbanbengaltrip from Kolkata"
           subtitle="Your Trusted Guide — safe river boat safaris, expert naturalist guides, customized itineraries, and authentic Bengali dining."
-          backgroundImage="/assets/sundarban-river-boating-with-mangrove-forest-.jpg"
+          backgroundImage="/assets/sundarban-river-boating-with-mangrove-forest-.webp"
         />
 
         <ExploreKolkataToursContent />

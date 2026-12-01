@@ -26,7 +26,7 @@ export const TestimonialsSection = ({
     <section
       className="relative py-10 md:py-16 bg-fixed bg-center bg-cover"
       style={{
-        backgroundImage: "url('/assets/tiger-photo.jpg')",
+        backgroundImage: "url('/assets/tiger-photo.webp')",
       }}
     >
       {/* Dark overlay */}

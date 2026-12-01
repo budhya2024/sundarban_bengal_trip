@@ -23,7 +23,7 @@ const galleryImages = [
       "Explore Dobanki, Sajnekhali, Sudhanyakhali, and hidden river routes with experienced local guides and premium hospitality.",
   },
   {
-    image: "/assets/tiger-photo.jpg",
+    image: "/assets/tiger-photo.webp",
     tag: "Wildlife Adventure",
     title: "Royal Bengal Tiger",
     subtitle: "Witness The King Of Sundarban",

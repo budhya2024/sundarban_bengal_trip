@@ -11,20 +11,20 @@ import "swiper/css/effect-fade";
 
 
 const GALLERY_IMAGES = [
-  { src: "/assets/sundarbantourphoto.jpeg", caption: "Sundarban Tour — Real Moments" },
-  { src: "/assets/group-tour-sundarban.jpeg", caption: "Group Tour in Sundarban" },
-  { src: "/assets/houseboat.jpeg", caption: "Houseboat Cruise on the River" },
-  { src: "/assets/house-boat.jpeg", caption: "Overnight Stay on Houseboat" },
-  { src: "/assets/mangrove.jpeg", caption: "Deep Mangrove Waterways" },
-  { src: "/assets/pickup.jpeg", caption: "Pickup & Drop Service" },
-  { src: "/assets/Sundarban-tour-booking.jpeg", caption: "Book Your Sundarban Adventure" },
-  { src: "/assets/sundarban-tour-cost.jpeg", caption: "Affordable Sundarban Packages" },
-  { src: "/assets/bestsundarbantourpackage.jpeg", caption: "Best Sundarban Tour Package" },
-  { src: "/assets/hotel-room-1.jpeg", caption: "Resort Accommodation" },
-  { src: "/assets/hotel-bedroom.jpeg", caption: "Comfortable Stay at the Resort" },
+  { src: "/assets/sundarbantourphoto.webp", caption: "Sundarban Tour — Real Moments" },
+  { src: "/assets/group-tour-sundarban.webp", caption: "Group Tour in Sundarban" },
+  { src: "/assets/houseboat.webp", caption: "Houseboat Cruise on the River" },
+  { src: "/assets/house-boat.webp", caption: "Overnight Stay on Houseboat" },
+  { src: "/assets/mangrove.webp", caption: "Deep Mangrove Waterways" },
+  { src: "/assets/pickup.webp", caption: "Pickup & Drop Service" },
+  { src: "/assets/Sundarban-tour-booking.webp", caption: "Book Your Sundarban Adventure" },
+  { src: "/assets/sundarban-tour-cost.webp", caption: "Affordable Sundarban Packages" },
+  { src: "/assets/bestsundarbantourpackage.webp", caption: "Best Sundarban Tour Package" },
+  { src: "/assets/hotel-room-1.webp", caption: "Resort Accommodation" },
+  { src: "/assets/hotel-bedroom.webp", caption: "Comfortable Stay at the Resort" },
   { src: "/assets/sonar-bangla-hotel-cottage.webp", caption: "Beautiful Resort View" },
-  { src: "/assets/sundarban-lunch-menu.jpeg", caption: "Freshly Prepared Tour Meals" },
-  { src: "/assets/couples-and-groups.jpeg", caption: "Couples & Group Tours Available" },
+  { src: "/assets/sundarban-lunch-menu.webp", caption: "Freshly Prepared Tour Meals" },
+  { src: "/assets/couples-and-groups.webp", caption: "Couples & Group Tours Available" },
 ];
 
 export const TourGallerySlider = () => {

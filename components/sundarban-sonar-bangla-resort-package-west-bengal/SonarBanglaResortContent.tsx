@@ -10,25 +10,25 @@ export const SonarBanglaResortContent: React.FC = () => {
       title: "First Class Accommodations",
       description:
         "Experience the comfort in first class accommodations such as air conditioned Deluxe rooms and River View suites with private balcony and garden.",
-      image: "/assets/sonar-bangla-hotel-deluxe.jpg",
+      image: "/assets/sonar-bangla-hotel-deluxe.webp",
     },
     {
       title: "Facilities at the Location",
       description:
         "Unwind at the swimming pool after completing your safari adventure or get amazed by the lush green gardens.",
-      image: "/assets/sonar-bangla-hotel-pool.jpg",
+      image: "/assets/sonar-bangla-hotel-pool.webp",
     },
     {
       title: "Safari Packages",
       description:
         "Take a silent journey along the Pirkhali and Dobaki channels and visit the renowned watch towers such as Sajnekhali, Sudhanyakhali, and Do Banki Canopy Walk.",
-      image: "/assets/sundarban-river-boating-with-mangrove-forest-.jpg",
+      image: "/assets/sundarban-river-boating-with-mangrove-forest-.webp",
     },
     {
       title: "Dining",
       description:
         "Enjoy multiple cuisines with different buffets such as Bengali seafood cuisine, snacks, and special dishes.",
-      image: "/assets/sonar-bangla-hotel-dining.jpeg",
+      image: "/assets/sonar-bangla-hotel-dining.webp",
     },
   ];
 
@@ -37,7 +37,7 @@ export const SonarBanglaResortContent: React.FC = () => {
       title: "Hassle-Free Pick-Up & Drop",
       description:
         "Exclusive AC car services directly from Calcutta or the airport to boat departure point.",
-      image: "/assets/pickup.jpeg",
+      image: "/assets/pickup.webp",
     },
     {
       title: "Priority Room Reservation",
@@ -49,7 +49,7 @@ export const SonarBanglaResortContent: React.FC = () => {
       title: "All Permits & Guides",
       description:
         "Arrange forest entry permits, safety gears, and local naturalists.",
-      image: "/assets/Sajnekhali-Watch-Tower.jpeg",
+      image: "/assets/Sajnekhali-Watch-Tower.webp",
     },
   ];
 
@@ -83,7 +83,7 @@ export const SonarBanglaResortContent: React.FC = () => {
 
           <div className="overflow-hidden border border-border shadow-md rounded-lg">
             <Image
-              src="/assets/sonarbanglahotel.jpg"
+              src="/assets/sonarbanglahotel.webp"
               alt="Sundarban Sonar Bangla Resort Package in West Bengal - Your Dream Holiday"
               width={600}
               height={400}

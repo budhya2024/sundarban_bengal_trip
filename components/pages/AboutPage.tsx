@@ -62,7 +62,7 @@ const AboutPage = ({ data }: { data: AboutValues }) => {
           data.heroSubtitle ||
           "For over 15 years, we've been the trusted gateway to the magnificent Sundarbans, helping thousands of travelers experience the magic of the world's largest mangrove forest."
         }
-        backgroundImage={data.heroImage || "/assets/hero-sundarban.jpg"}
+        backgroundImage={data.heroImage || "/assets/hero-sundarban.webp"}
       />
 
       {/* Story Section */}
@@ -106,7 +106,7 @@ const AboutPage = ({ data }: { data: AboutValues }) => {
 
             <div data-aos="fade-left" className="relative">
               <img
-                src={data.storyImage || "/assets/gallery-tiger.jpg"}
+                src={data.storyImage || "/assets/gallery-tiger.webp"}
                 alt="Royal Bengal Tiger"
                 className="rounded-2xl shadow-elevated w-full h-[400px] object-cover"
               />

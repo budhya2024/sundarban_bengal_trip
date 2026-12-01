@@ -13,7 +13,7 @@ const PaymentPolicy = () => {
       <PageHeader
         title="Payment Policy"
         subtitle="Understand our transparent payment terms, deposit requirements, and cancellation slabs."
-        backgroundImage="/assets/hero-sundarban.jpg"
+        backgroundImage="/assets/hero-sundarban.webp"
       />
 
       <section className="py-12 md:py-16 bg-background">

@@ -28,7 +28,7 @@ const Packages = ({
       <PageHeader
         title="Tour Packages"
         subtitle="Choose from our carefully curated packages designed to give you the best Sundarban experience within your budget and timeline."
-        backgroundImage="/assets/pickup.jpeg"
+        backgroundImage="/assets/pickup.webp"
       />
 
       {/* Packages */}

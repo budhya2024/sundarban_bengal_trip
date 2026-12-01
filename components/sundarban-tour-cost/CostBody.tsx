@@ -31,7 +31,7 @@ export const CostBody = () => {
           </div>
           <div className="">
             <Image
-              src="/assets/sundarban-lunch-menu.jpeg"
+              src="/assets/sundarban-lunch-menu.webp"
               alt="Sundarban tour food"
               width={600}
               height={600}
@@ -60,7 +60,7 @@ export const CostBody = () => {
           </div>
           <div className="">
             <Image
-              src="/assets/sundarbantourphoto.jpeg"
+              src="/assets/sundarbantourphoto.webp"
               alt="Sundarban mangroves"
               width={600}
               height={600}
@@ -92,7 +92,7 @@ export const CostBody = () => {
           </div>
           <div className="">
             <Image
-              src="/assets/houseboat.jpeg"
+              src="/assets/houseboat.webp"
               alt="Sundarban mangroves"
               width={600}
               height={600}

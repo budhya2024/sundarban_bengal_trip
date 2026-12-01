@@ -80,7 +80,7 @@ export const BlogSection = () => {
                   {/* Image */}
                   <div className="relative h-48 overflow-hidden shrink-0">
                     <Image
-                      src={post.image || "/assets/sundarban-tiger.jpeg"}
+                      src={post.image || "/assets/sundarban-tiger.webp"}
                       alt={post.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"

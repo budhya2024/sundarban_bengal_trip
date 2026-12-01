@@ -11,19 +11,19 @@ import Image from "next/image";
 const durgaPujaSlides = [
   {
     id: 1,
-    image: "/assets/2N3D.png",
+    image: "/assets/2N3D.webp",
     alt: "2N/3D Sundarban Durga Puja Tour Package",
     link: "/packages/sundarban-2-night-3-days-tour",
   },
   {
     id: 2,
-    image: "/assets/1N2D.png",
+    image: "/assets/1N2D.webp",
     alt: "1N/2D Sundarban Durga Puja Tour Package",
     link: "/packages/sundarban-1-night-2-days-tour",
   },
   {
     id: 3,
-    image: "/assets/1DAY.png",
+    image: "/assets/1DAY.webp",
     alt: "1-Day Sundarban Durga Puja Tour Package",
     link: "/packages/1-day-in-sundarban",
   },

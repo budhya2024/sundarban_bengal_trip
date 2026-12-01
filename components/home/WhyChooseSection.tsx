@@ -64,7 +64,7 @@ export const AboutSection = () => {
           >
             <div className="relative overflow-hidden rounded-xl h-[280px] md:h-[360px]">
               <Image
-                src="/assets/Sundarban-tour-booking.jpeg"
+                src="/assets/Sundarban-tour-booking.webp"
                 alt="sundarban tour booking"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"

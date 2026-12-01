@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     siteName: "Sundarban Bengal Trip",
     images: [
       {
-        url: "/assets/house-boat.jpeg",
+        url: "/assets/house-boat.webp",
         width: 1200,
         height: 630,
         alt: "Sundarban Tour from Kolkata",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "Sundarban Tour From Kolkata for an Unforgettable Journey",
     description:
       "Plan your Sundarban tour from Kolkata and experience wildlife, river cruises, mangrove forests, and a refreshing nature-filled escape.",
-    images: ["/assets/house-boat.jpeg"],
+    images: ["/assets/house-boat.webp"],
   },
 };
 
@@ -203,7 +203,7 @@ export default function Page() {
         <PageHeader
           title="Sundarban Tour from Kolkata"
           subtitle="Are you looking for the most affordable and best Sundarban tour package from Kolkata? Then you had already visited the most professional and right place - Sundarban Bengal Trip. We will professionally and neatly plan your whole Sundarban trip from Kolkata."
-          backgroundImage="/assets/house-boat.jpeg"
+          backgroundImage="/assets/house-boat.webp"
         />
 
         <PackageHero />
