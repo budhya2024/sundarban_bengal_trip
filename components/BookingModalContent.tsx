@@ -143,7 +143,7 @@ export default function BookingModalContent({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
         className={`w-[95%] sm:max-w-[540px] sm:w-full max-h-[90vh] overflow-y-auto rounded-3xl transition-all duration-300 ${isSuccess
-          ? " px-0 pb-0 overflow-hidden shadow-2xl"
+          ? "p-0 border-none overflow-hidden shadow-2xl"
           : ""
           }`}
       >
@@ -436,8 +436,6 @@ export default function BookingModalContent({
             </div>
 
             <div className="relative -mt-8 mx-4 mb-6 bg-white rounded-2xl shadow-lg px-6 py-6 space-y-4">
-
-
               <div className="space-y-3 text-sm">
                 <div className="flex items-start gap-2.5 text-slate-600">
                   <span className="mt-0.5 text-[#064e3b]">
