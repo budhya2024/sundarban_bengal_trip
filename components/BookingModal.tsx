@@ -6,6 +6,20 @@ import { Button, ButtonProps } from "@/components/ui/button";
 
 const BookingModalContent = dynamic(() => import("./BookingModalContent"), {
   ssr: false,
+  loading: () => (
+    <div
+      role="status"
+      aria-live="polite"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+    >
+      <div className="w-[95%] max-w-[420px] rounded-3xl bg-background p-6 shadow-lg border text-center space-y-2">
+        <div className="mx-auto h-6 w-6 animate-spin rounded-full border-2 border-[#064e3b] border-t-transparent" />
+        <p className="text-sm font-medium text-foreground">
+          Opening booking form...
+        </p>
+      </div>
+    </div>
+  ),
 });
 
 interface BookingModalProps {

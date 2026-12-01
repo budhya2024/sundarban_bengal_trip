@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useTransition, useState, useRef, useEffect } from "react";
+import React, { useTransition, useState, useRef, useEffect, useCallback } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LazyCalendar } from "@/components/LazyCalendar";
@@ -57,6 +57,7 @@ export default function BookingModalContent({
   const [isPending, startTransition] = useTransition();
   const [packages, setPackages] = useState<{ key: string; name: string }[]>([]);
   const [loadingPackages, setLoadingPackages] = useState(false);
+  const [packagesError, setPackagesError] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [calOpen, setCalOpen] = useState(false);
   const calRef = useRef<HTMLDivElement>(null);
@@ -76,25 +77,38 @@ export default function BookingModalContent({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  const loadPackages = useCallback(async (isMounted?: () => boolean) => {
+    setLoadingPackages(true);
+    setPackagesError(false);
+    try {
+      const { data, success } = await getPackageKeys();
+      if (isMounted && !isMounted()) return;
+      if (success && data) {
+        setPackages(data);
+      } else {
+        setPackagesError(true);
+      }
+    } catch (err) {
+      console.error("Failed to fetch packages for booking modal:", err);
+      if (!isMounted || isMounted()) {
+        setPackagesError(true);
+      }
+    } finally {
+      if (!isMounted || isMounted()) {
+        setLoadingPackages(false);
+      }
+    }
+  }, []);
+
   // Fetch packages when dropdown is enabled
   useEffect(() => {
     if (!showPackageSelect) return;
     let active = true;
-    setLoadingPackages(true);
-    (async () => {
-      try {
-        const { data, success } = await getPackageKeys();
-        if (active && success && data) setPackages(data);
-      } catch (err) {
-        console.error("Failed to fetch packages for booking modal:", err);
-      } finally {
-        if (active) setLoadingPackages(false);
-      }
-    })();
+    loadPackages(() => active);
     return () => {
       active = false;
     };
-  }, [showPackageSelect]);
+  }, [showPackageSelect, loadPackages]);
 
   const form = useForm<BookingValues>({
     resolver: zodResolver(BookingSchema),
@@ -120,14 +134,23 @@ export default function BookingModalContent({
 
   const onSubmit = (values: BookingValues) => {
     startTransition(async () => {
-      const res = await createBooking(values);
+      try {
+        const res = await createBooking(values);
 
-      if (res.success) {
-        setIsSuccess(true);
-      } else {
+        if (res.success) {
+          setIsSuccess(true);
+        } else {
+          toast({
+            title: "Error",
+            description: res.message,
+            variant: "destructive",
+          });
+        }
+      } catch (err) {
+        console.error("Booking submission failed:", err);
         toast({
           title: "Error",
-          description: res.message,
+          description: "Unable to submit booking right now. Please try again.",
           variant: "destructive",
         });
       }
@@ -257,19 +280,19 @@ export default function BookingModalContent({
                     control={form.control}
                     name="date"
                     render={({ field }) => (
-                      <FormItem>
+                      <FormItem className="min-w-0">
                         <FormLabel className="text-xs font-semibold uppercase text-muted-foreground">
                           Travel Date
                         </FormLabel>
                         <FormControl>
                           <div className="relative" ref={calRef}>
-                            <FaCalendarAlt className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10" />
+                            <FaCalendarAlt className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10" />
 
                             <button
                               type="button"
                               onClick={() => setCalOpen((o) => !o)}
                               className={`
-                                w-full h-12 pl-12 pr-4 text-left
+                                w-full h-12 pl-10 sm:pl-12 pr-2.5 sm:pr-4 text-left
                                 border border-input rounded-[4px] bg-background
                                 text-sm focus:outline-none focus:ring-0
                                 ${
@@ -279,20 +302,22 @@ export default function BookingModalContent({
                                 }
                               `}
                             >
-                              {field.value
-                                ? new Date(`${field.value}T00:00:00`).toLocaleDateString(
-                                    "en-IN",
-                                    {
-                                      day: "2-digit",
-                                      month: "short",
-                                      year: "numeric",
-                                    }
-                                  )
-                                : "travel date"}
+                              <span className="block truncate">
+                                {field.value
+                                  ? new Date(`${field.value}T00:00:00`).toLocaleDateString(
+                                      "en-IN",
+                                      {
+                                        day: "2-digit",
+                                        month: "short",
+                                        year: "numeric",
+                                      }
+                                    )
+                                  : "travel date"}
+                              </span>
                             </button>
 
                             {calOpen && (
-                              <div className="absolute z-50 bottom-full mb-2 left-0 shadow-xl rounded-xl overflow-hidden border border-border bg-card">
+                              <div className="absolute z-50 top-full mt-2 left-0 max-w-[calc(100vw-3rem)] shadow-xl rounded-xl overflow-hidden border border-border bg-card">
                                 <LazyCalendar
                                   minDate={today}
                                   value={
@@ -329,19 +354,19 @@ export default function BookingModalContent({
                     control={form.control}
                     name="guests"
                     render={({ field }) => (
-                      <FormItem>
+                      <FormItem className="min-w-0">
                         <FormLabel className="text-xs font-semibold uppercase text-muted-foreground">
                           Guests
                         </FormLabel>
                         <FormControl>
                           <div className="relative">
-                            <FaUsers className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                            <FaUsers className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                             <Input
                               type="number"
                               min="1"
-                              placeholder="Number of guests"
+                              placeholder="Guests"
                               {...field}
-                              className="pl-12 h-12 rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0 shadow-none"
+                              className="pl-10 sm:pl-12 h-12 rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0 shadow-none"
                             />
                           </div>
                         </FormControl>
@@ -409,6 +434,18 @@ export default function BookingModalContent({
                             </svg>
                           </div>
                         </div>
+                        {packagesError && (
+                          <div className="flex items-center justify-between text-xs text-destructive pt-1">
+                            <span>Unable to load tour packages.</span>
+                            <button
+                              type="button"
+                              onClick={() => loadPackages()}
+                              className="font-semibold underline hover:opacity-80"
+                            >
+                              Retry
+                            </button>
+                          </div>
+                        )}
                         <FormMessage />
                       </FormItem>
                     )}
