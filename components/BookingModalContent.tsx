@@ -106,6 +106,12 @@ export default function BookingModalContent({
     },
   });
 
+  useEffect(() => {
+    if (!showPackageSelect && packageName) {
+      form.setValue("package", packageName);
+    }
+  }, [packageName, showPackageSelect, form]);
+
   const handleOpenChange = (nextOpen: boolean) => {
     onOpenChange(nextOpen);
     if (!nextOpen) {

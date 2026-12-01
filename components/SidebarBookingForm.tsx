@@ -58,23 +58,32 @@ export const SidebarBookingForm = ({ packageName }: { packageName: string }) => 
 
   const onSubmit = (values: BookingValues) => {
     startTransition(async () => {
-      const res = await createBooking({ ...values, package: packageName });
+      try {
+        const res = await createBooking({ ...values, package: packageName });
 
-      if (res.success) {
-        setIsSuccess(true);
-        form.reset({
-          name: "",
-          email: "",
-          phone: "",
-          date: "",
-          guests: "2",
-          package: packageName,
-          status: "pending",
-        });
-      } else {
+        if (res.success) {
+          setIsSuccess(true);
+          form.reset({
+            name: "",
+            email: "",
+            phone: "",
+            date: "",
+            guests: "2",
+            package: packageName,
+            status: "pending",
+          });
+        } else {
+          toast({
+            title: "Error",
+            description: res.message || "Failed to submit booking request.",
+            variant: "destructive",
+          });
+        }
+      } catch (err) {
+        console.error("Sidebar booking failed:", err);
         toast({
           title: "Error",
-          description: res.message || "Failed to submit booking request.",
+          description: "Unable to submit booking right now. Please try again.",
           variant: "destructive",
         });
       }

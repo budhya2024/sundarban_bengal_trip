@@ -71,22 +71,32 @@ const ContactUsForm = () => {
 
   const onSubmit = async (data: ContactFormValues) => {
     setIsSubmitting(true);
-    const response = await sendContactInquiry(data);
+    try {
+      const response = await sendContactInquiry(data);
 
-    if (response.success) {
-      toast({
-        title: "Message Sent Successfully!",
-        description: "Our team will get back to you within 24 hours.",
-      });
-      reset();
-    } else {
+      if (response.success) {
+        toast({
+          title: "Message Sent Successfully!",
+          description: "Our team will get back to you within 24 hours.",
+        });
+        reset();
+      } else {
+        toast({
+          variant: "destructive",
+          title: "Submission failed",
+          description: "Please try again later.",
+        });
+      }
+    } catch (error) {
+      console.error("Contact form error:", error);
       toast({
         variant: "destructive",
         title: "Submission failed",
         description: "Please try again later.",
       });
+    } finally {
+      setIsSubmitting(false);
     }
-    setIsSubmitting(false);
   };
 
   return (

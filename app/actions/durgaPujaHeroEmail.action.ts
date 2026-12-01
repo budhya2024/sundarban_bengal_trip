@@ -2,24 +2,8 @@
 
 import { db } from "@/db";
 import { bookings } from "@/db/schema";
-import "dotenv/config";
-import nodemailer from "nodemailer";
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Nodemailer Transporter Setup (Using Gmail App Password from Environment)
-// ─────────────────────────────────────────────────────────────────────────────
-const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,
-  port: Number(process.env.SMTP_PORT) || 587,
-  secure: process.env.SMTP_PORT === "465", // 465 = SSL, 587 = STARTTLS
-  pool: true,
-  maxConnections: 3,
-  maxMessages: 100,
-  auth: {
-    user: process.env.NODEMAILER_USER,
-    pass: process.env.NODEMAILER_PASS,
-  },
-});
+import { revalidatePath } from "next/cache";
+import { escapeHtml, getOwnerEmail, sendEmailMessage } from "@/lib/mailer";
 
 export interface DurgaPujaHeroBookingData {
   name: string;
@@ -30,38 +14,6 @@ export interface DurgaPujaHeroBookingData {
   package?: string;
   offer?: string;
 }
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Shared Email Sending Helper
-// ─────────────────────────────────────────────────────────────────────────────
-const sendBaseEmail = async ({
-  to,
-  subject,
-  html,
-  replyTo,
-  name,
-}: {
-  to: string;
-  subject: string;
-  html: string;
-  replyTo?: string;
-  name?: string;
-}) => {
-  try {
-    const info = await transporter.sendMail({
-      from: `"${name || "Sundarban Bengal Trip"}" <${process.env.SMTP_FROM}>`,
-      to: to,
-      replyTo: replyTo,
-      subject: subject,
-      html: html,
-      connectionTimeout: 10000,
-    });
-    return { success: true, messageId: info.messageId };
-  } catch (error) {
-    console.error("📧 Durga Puja Email Error:", error);
-    return { success: false, error };
-  }
-};
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Main Action: Submit Durga Puja Hero Booking & Send Emails
@@ -83,6 +35,8 @@ export const sendDurgaPujaHeroEmail = async (data: DurgaPujaHeroBookingData) => 
       status: "pending",
       adminNotes: "Submitted via Durga Puja Hero Section Form (20% Flat Discount Offer)",
     });
+    revalidatePath("/admin/inquiry");
+    revalidatePath("/admin/dashboard");
   } catch (dbErr) {
     console.error("Database insert error (Durga Puja booking):", dbErr);
   }
@@ -96,12 +50,9 @@ export const sendDurgaPujaHeroEmail = async (data: DurgaPujaHeroBookingData) => 
     guests: guestCount,
   });
 
-  const recipientEmail =
-    process.env.SITE_OWNER_EMAIL ||
-    process.env.SMTP_FROM ||
-    "sundarbanbengaltrip@gmail.com";
+  const recipientEmail = getOwnerEmail();
 
-  const adminEmailResult = await sendBaseEmail({
+  const adminEmailResult = await sendEmailMessage({
     to: recipientEmail,
     subject: adminSubject,
     html: adminHtml,
@@ -120,7 +71,7 @@ export const sendDurgaPujaHeroEmail = async (data: DurgaPujaHeroBookingData) => 
       guests: guestCount,
     });
 
-    clientEmailResult = await sendBaseEmail({
+    clientEmailResult = await sendEmailMessage({
       to: data.email,
       subject: clientSubject,
       html: clientHtml,
@@ -130,8 +81,11 @@ export const sendDurgaPujaHeroEmail = async (data: DurgaPujaHeroBookingData) => 
   }
 
   return {
-    success: true,
-    message: "Booking submitted and email notifications sent successfully",
+    success: adminEmailResult.success && clientEmailResult.success,
+    message:
+      adminEmailResult.success && clientEmailResult.success
+        ? "Booking submitted and email notifications sent successfully"
+        : "Booking saved; email delivery failed",
     adminSent: adminEmailResult.success,
     clientSent: clientEmailResult.success,
   };
@@ -154,11 +108,13 @@ const emailHeader = (title: string, subtitle?: string) => `
   </div>
 `;
 
-const emailFooter = () => `
+const emailFooter = () => {
+  const supportEmail = escapeHtml(getOwnerEmail());
+  return `
   <div style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; padding: 26px 28px; text-align: center;">
     <p style="margin: 0 0 6px 0; color: #64748b; font-size: 13px;">
       যেকোনো প্রয়োজনে যোগাযোগ করুন:
-      <a href="mailto:${process.env.SITE_OWNER_EMAIL || process.env.SMTP_FROM}" style="color: #b91c1c; text-decoration: none; font-weight: 700;">${process.env.SITE_OWNER_EMAIL || process.env.SMTP_FROM}</a>
+      <a href="mailto:${supportEmail}" style="color: #b91c1c; text-decoration: none; font-weight: 700;">${supportEmail}</a>
     </p>
     <p style="margin: 0 0 12px 0; color: #475569; font-size: 13px; font-weight: 600;">
       📞 হেল্পলাইন: <a href="tel:+917586889519" style="color: #064e3b; text-decoration: none;">+91 75868 89519</a>
@@ -173,6 +129,7 @@ const emailFooter = () => `
     </div>
   </div>
 `;
+};
 
 const emailWrapper = (content: string) => `
   <!DOCTYPE html>

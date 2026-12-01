@@ -87,12 +87,21 @@ export const BookingForm = ({
 
   const onSubmit = async (values: BookingValues) => {
     startTransition(async () => {
-      const { message, success } = await createBooking(values);
-      if (success) {
-        form.reset();
-        setIsSuccessModalOpen(true);
-      } else {
-        toast({ title: "Error", description: message, variant: "destructive" });
+      try {
+        const { message, success } = await createBooking(values);
+        if (success) {
+          form.reset();
+          setIsSuccessModalOpen(true);
+        } else {
+          toast({ title: "Error", description: message, variant: "destructive" });
+        }
+      } catch (err) {
+        console.error("Booking submission failed:", err);
+        toast({
+          title: "Error",
+          description: "Unable to submit booking right now. Please try again.",
+          variant: "destructive",
+        });
       }
     });
   };

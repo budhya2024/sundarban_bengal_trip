@@ -1,58 +1,17 @@
 "use server";
 
 import { BookingValues } from "@/schemas/booking.schema";
-import "dotenv/config";
-import nodemailer from "nodemailer";
-
-const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,
-  port: Number(process.env.SMTP_PORT) || 587,
-  secure: process.env.SMTP_PORT === "465", // 465 = SSL, 587 = STARTTLS
-  pool: true,
-  maxConnections: 3,
-  maxMessages: 100,
-  auth: {
-    user: process.env.NODEMAILER_USER,
-    pass: process.env.NODEMAILER_PASS,
-  },
-});
-
-const sendBaseEmail = async ({
-  to,
-  subject,
-  html,
-  replyTo,
-  name,
-}: {
-  to: string;
-  subject: string;
-  html: string;
-  replyTo?: string;
-  name?: string;
-}) => {
-  try {
-    const info = await transporter.sendMail({
-      from: `"${name || "Sundarban Bengal Trip"}" <${process.env.SMTP_FROM}>`,
-      to: to,
-      replyTo: replyTo,
-      subject: subject,
-      html: html,
-      connectionTimeout: 10000,
-    });
-    return { success: true, messageId: info.messageId };
-  } catch (error) {
-    console.error("📧 Email Error:", error);
-    return { success: false };
-  }
-};
+import { escapeHtml, getOwnerEmail, sendEmailMessage } from "@/lib/mailer";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Function 1: Contact Form — notify admin + send client confirmation
 // ─────────────────────────────────────────────────────────────────────────────
 export const sendContactInquiry = async (data: any) => {
+  const ownerEmail = getOwnerEmail();
+
   // 1️⃣ Email to admin
-  await sendBaseEmail({
-    to: process.env.SITE_OWNER_EMAIL || process.env.SMTP_FROM!,
+  const adminRes = await sendEmailMessage({
+    to: ownerEmail,
     subject: `[Website Inquiry] ${data.subject}`,
     html: getContactEmailTemplate(data),
     replyTo: data.email,
@@ -60,13 +19,19 @@ export const sendContactInquiry = async (data: any) => {
   });
 
   // 2️⃣ Confirmation email to client
-  return await sendBaseEmail({
+  const clientRes = await sendEmailMessage({
     to: data.email,
     subject: `We've Received Your Message — Sundarban Bengal Trip`,
     html: getContactClientConfirmationTemplate(data),
-    replyTo: process.env.SITE_OWNER_EMAIL || process.env.SMTP_FROM!,
+    replyTo: ownerEmail,
     name: "Sundarban Bengal Trip",
   });
+
+  return {
+    success: adminRes.success && clientRes.success,
+    adminSent: adminRes.success,
+    clientSent: clientRes.success,
+  };
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -74,10 +39,10 @@ export const sendContactInquiry = async (data: any) => {
 // ─────────────────────────────────────────────────────────────────────────────
 export const sendOtpMail = async (email: string, otp: string) => {
   const html = getOtpEmailTemplate(otp);
-  return await sendBaseEmail({
+  return await sendEmailMessage({
     to: email,
     subject: `[Verification Code] Password Reset`,
-    html: html,
+    html,
     name: "Sundarban Security",
   });
 };
@@ -86,9 +51,11 @@ export const sendOtpMail = async (email: string, otp: string) => {
 // Function 3: Booking Inquiry — notify admin + send client confirmation
 // ─────────────────────────────────────────────────────────────────────────────
 export const sendBookingInquiry = async (data: BookingValues) => {
+  const ownerEmail = getOwnerEmail();
+
   // 1️⃣ Email to admin
-  await sendBaseEmail({
-    to: process.env.SITE_OWNER_EMAIL || process.env.SMTP_FROM!,
+  const adminRes = await sendEmailMessage({
+    to: ownerEmail,
     subject: `[New Booking] ${data.package} - ${data.name}`,
     html: getBookingEmailTemplate(data),
     replyTo: data.email,
@@ -96,24 +63,32 @@ export const sendBookingInquiry = async (data: BookingValues) => {
   });
 
   // 2️⃣ Confirmation email to client
-  return await sendBaseEmail({
+  const clientRes = await sendEmailMessage({
     to: data.email,
     subject: `Booking Request Received — Sundarban Bengal Trip 🎉`,
     html: getBookingClientConfirmationTemplate(data),
-    replyTo: process.env.SITE_OWNER_EMAIL || process.env.SMTP_FROM!,
+    replyTo: ownerEmail,
     name: "Sundarban Bengal Trip",
   });
+
+  return {
+    success: adminRes.success && clientRes.success,
+    adminSent: adminRes.success,
+    clientSent: clientRes.success,
+  };
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Function 4: Newsletter Welcome Email
 // ─────────────────────────────────────────────────────────────────────────────
 export const sendNewsletterWelcome = async (email: string) => {
-  return await sendBaseEmail({
+  const ownerEmail = getOwnerEmail();
+
+  return await sendEmailMessage({
     to: email,
     subject: `Welcome to Sundarban Bengal Trip — You're In! 🌿`,
     html: getNewsletterWelcomeTemplate(email),
-    replyTo: process.env.SITE_OWNER_EMAIL || process.env.SMTP_FROM!,
+    replyTo: ownerEmail,
     name: "Sundarban Bengal Trip",
   });
 };
@@ -135,11 +110,13 @@ const emailHeader = (title: string, subtitle?: string) => `
   </div>
 `;
 
-const emailFooter = () => `
+const emailFooter = () => {
+  const supportEmail = escapeHtml(getOwnerEmail());
+  return `
   <div style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; padding: 28px 32px; text-align: center;">
     <p style="margin: 0 0 8px 0; color: #64748b; font-size: 13px;">
       Questions? Reach us at
-      <a href="mailto:${process.env.SITE_OWNER_EMAIL || process.env.SMTP_FROM}" style="color: #064e3b; text-decoration: none; font-weight: 600;">${process.env.SITE_OWNER_EMAIL || process.env.SMTP_FROM}</a>
+      <a href="mailto:${supportEmail}" style="color: #064e3b; text-decoration: none; font-weight: 600;">${supportEmail}</a>
     </p>
     <p style="margin: 0 0 16px 0; color: #94a3b8; font-size: 12px;">
       Sundarban Bengal Trip · West Bengal, India
@@ -151,6 +128,7 @@ const emailFooter = () => `
     </div>
   </div>
 `;
+};
 
 const emailWrapper = (content: string) => `
   <!DOCTYPE html>
@@ -319,6 +297,13 @@ function getBookingEmailTemplate(data: {
   package: string;
   status?: string;
 }) {
+  const safePkg = escapeHtml(data.package);
+  const safeDate = escapeHtml(data.date);
+  const safeGuests = escapeHtml(data.guests);
+  const safeName = escapeHtml(data.name);
+  const safePhone = escapeHtml(data.phone);
+  const safeEmail = escapeHtml(data.email);
+
   return `
     <!DOCTYPE html>
     <html lang="en">
@@ -353,15 +338,15 @@ function getBookingEmailTemplate(data: {
             <table style="width: 100%; border-collapse: collapse;">
               <tr>
                 <td style="padding: 16px 0; font-size: 13px; color: #64748b; border-bottom: 1px solid #e2e8f0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">Selected Package</td>
-                <td style="padding: 16px 0; font-size: 14px; font-weight: 700; color: #064e3b; text-align: right; border-bottom: 1px solid #e2e8f0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">${data.package}</td>
+                <td style="padding: 16px 0; font-size: 14px; font-weight: 700; color: #064e3b; text-align: right; border-bottom: 1px solid #e2e8f0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">${safePkg}</td>
               </tr>
               <tr>
                 <td style="padding: 16px 0; font-size: 13px; color: #64748b; border-bottom: 1px solid #e2e8f0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">Travel Date</td>
-                <td style="padding: 16px 0; font-size: 14px; font-weight: 700; color: #1e293b; text-align: right; border-bottom: 1px solid #e2e8f0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">${data.date}</td>
+                <td style="padding: 16px 0; font-size: 14px; font-weight: 700; color: #1e293b; text-align: right; border-bottom: 1px solid #e2e8f0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">${safeDate}</td>
               </tr>
               <tr>
                 <td style="padding: 16px 0; font-size: 13px; color: #64748b; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">Number of Guests</td>
-                <td style="padding: 16px 0; font-size: 14px; font-weight: 700; color: #1e293b; text-align: right; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">${data.guests} Person(s)</td>
+                <td style="padding: 16px 0; font-size: 14px; font-weight: 700; color: #1e293b; text-align: right; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">${safeGuests} Person(s)</td>
               </tr>
             </table>
           </div>
@@ -372,18 +357,18 @@ function getBookingEmailTemplate(data: {
             <table style="width: 100%; border-collapse: collapse;">
               <tr>
                 <td style="padding: 10px 0; font-size: 14px; color: #64748b; width: 80px; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">Name:</td>
-                <td style="padding: 10px 0; font-size: 14px; font-weight: 600; color: #1e293b; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">${data.name}</td>
+                <td style="padding: 10px 0; font-size: 14px; font-weight: 600; color: #1e293b; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">${safeName}</td>
               </tr>
               <tr>
                 <td style="padding: 10px 0; font-size: 14px; color: #64748b; width: 80px; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">Phone:</td>
                 <td style="padding: 10px 0; font-size: 14px; font-weight: 600; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-                  <a href="tel:${data.phone}" style="color: #064e3b; text-decoration: none;">${data.phone}</a>
+                  <a href="tel:${safePhone}" style="color: #064e3b; text-decoration: none;">${safePhone}</a>
                 </td>
               </tr>
               <tr>
                 <td style="padding: 10px 0; font-size: 14px; color: #64748b; width: 80px; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">Email:</td>
                 <td style="padding: 10px 0; font-size: 14px; font-weight: 600; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-                  <a href="mailto:${data.email}" style="color: #064e3b; text-decoration: none;">${data.email}</a>
+                  <a href="mailto:${safeEmail}" style="color: #064e3b; text-decoration: none;">${safeEmail}</a>
                 </td>
               </tr>
             </table>
@@ -423,10 +408,16 @@ function getBookingClientConfirmationTemplate(data: {
   package: string;
   status?: string;
 }) {
+  const safePkg = escapeHtml(data.package);
+  const safeDate = escapeHtml(data.date);
+  const safeGuests = escapeHtml(data.guests);
+  const safeName = escapeHtml(data.name);
+  const safePhone = escapeHtml(data.phone);
+
   return emailWrapper(`
     ${emailHeader("Booking Request Received!", "Your adventure to the Sundarbans is just a step away")}
     <div style="padding: 32px;">
-      <p style="color: #1e293b; font-size: 16px; margin: 0 0 16px 0; font-weight: 600;">Dear ${data.name},</p>
+      <p style="color: #1e293b; font-size: 16px; margin: 0 0 16px 0; font-weight: 600;">Dear ${safeName},</p>
       <p style="color: #475569; font-size: 15px; line-height: 1.7; margin: 0 0 24px 0;">
         We're thrilled to receive your booking inquiry! Our team at <strong style="color: #064e3b;">Sundarban Bengal Trip</strong> will review your request and contact you within <strong>24 hours</strong> to confirm your booking and discuss further details.
       </p>
@@ -436,15 +427,19 @@ function getBookingClientConfirmationTemplate(data: {
         <table style="width: 100%; border-collapse: collapse;">
           <tr>
             <td style="padding: 9px 0; color: #64748b; font-size: 13px; width: 130px; font-weight: 600; border-bottom: 1px solid #bbf7d0;">Package</td>
-            <td style="padding: 9px 0; color: #064e3b; font-size: 14px; font-weight: 700; border-bottom: 1px solid #bbf7d0;">${data.package}</td>
+            <td style="padding: 9px 0; color: #064e3b; font-size: 14px; font-weight: 700; border-bottom: 1px solid #bbf7d0;">${safePkg}</td>
           </tr>
           <tr>
             <td style="padding: 9px 0; color: #64748b; font-size: 13px; font-weight: 600; border-bottom: 1px solid #bbf7d0;">Travel Date</td>
-            <td style="padding: 9px 0; color: #1e293b; font-size: 14px; font-weight: 600; border-bottom: 1px solid #bbf7d0;"> ${data.date}</td>
+            <td style="padding: 9px 0; color: #1e293b; font-size: 14px; font-weight: 600; border-bottom: 1px solid #bbf7d0;">${safeDate}</td>
           </tr>
           <tr>
             <td style="padding: 9px 0; color: #64748b; font-size: 13px; font-weight: 600; border-bottom: 1px solid #bbf7d0;">Guests</td>
-            <td style="padding: 9px 0; color: #1e293b; font-size: 14px; font-weight: 600; border-bottom: 1px solid #bbf7d0;"> ${data.guests} Person(s)</td>
+            <td style="padding: 9px 0; color: #1e293b; font-size: 14px; font-weight: 600; border-bottom: 1px solid #bbf7d0;">${safeGuests} Person(s)</td>
+          </tr>
+          <tr>
+            <td style="padding: 9px 0; color: #64748b; font-size: 13px; font-weight: 600; border-bottom: 1px solid #bbf7d0;">Phone</td>
+            <td style="padding: 9px 0; color: #1e293b; font-size: 14px; font-weight: 600; border-bottom: 1px solid #bbf7d0;">${safePhone}</td>
           </tr>
           <tr>
             <td style="padding: 9px 0; color: #64748b; font-size: 13px; font-weight: 600;">Status</td>
