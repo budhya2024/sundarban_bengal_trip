@@ -23,6 +23,7 @@ export const Footer = () => {
                 alt="logo"
                 height={200}
                 width={200}
+                style={{ height: "auto" }}
                 className="w-28 md:w-36 h-auto"
               />
             </Link>

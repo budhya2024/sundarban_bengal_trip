@@ -121,6 +121,7 @@ export const Navbar = () => {
               height={50}
               alt="Logo"
               priority
+              style={{ height: "auto" }}
               className="w-[120px] md:w-40 h-auto"
             />
           </Link>
