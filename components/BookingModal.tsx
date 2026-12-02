@@ -1,10 +1,8 @@
 "use client";
 
-import React, { useTransition, useState, useRef, useEffect } from "react";
+import React, { useTransition, useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import Calendar from "react-calendar";
-import "react-calendar/dist/Calendar.css";
 import {
   FaSpinner,
   FaPaperPlane,
@@ -70,23 +68,9 @@ export const BookingModal = ({
 
   const bookingOpen = isOpen !== undefined ? isOpen : internalBookingOpen;
   const [isSuccess, setIsSuccess] = useState(false);
-  const [calOpen, setCalOpen] = useState(false);
-  const calRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  // Close calendar when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (calRef.current && !calRef.current.contains(e.target as Node)) {
-        setCalOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  const todayStr = new Date().toISOString().split("T")[0];
 
   // Fetch packages when dropdown is enabled
   useEffect(() => {
@@ -115,7 +99,6 @@ export const BookingModal = ({
     if (isOpen === undefined) setInternalBookingOpen(open);
     if (!open) {
       setIsSuccess(false);
-      setCalOpen(false);
       form.reset();
     }
   };
@@ -251,7 +234,7 @@ export const BookingModal = ({
 
                 {/* Date + Guests — always side by side */}
                 <div className="grid grid-cols-2 gap-3">
-                  {/* Travel Date — React Calendar */}
+                  {/* Travel Date — Native Date Picker */}
                   <FormField
                     control={form.control}
                     name="date"
@@ -261,46 +244,31 @@ export const BookingModal = ({
                           Travel Date
                         </FormLabel>
                         <FormControl>
-                          <div className="relative" ref={calRef}>
+                          <div className="relative">
                             <FaCalendarAlt className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10" />
-
-                            {/* Trigger button */}
-                            <button
-                              type="button"
-                              onClick={() => setCalOpen((o) => !o)}
+                            <input
+                              type="date"
+                              min={todayStr}
+                              value={field.value || ""}
+                              onChange={(e) => field.onChange(e.target.value)}
+                              onClick={(e) => {
+                                try {
+                                  e.currentTarget.showPicker?.();
+                                } catch {}
+                              }}
+                              aria-label="Travel Date"
                               className={`
-                                w-full h-12 pl-12 pr-4 text-left
+                                w-full h-12 pl-12 pr-4
                                 border border-input rounded-[4px] bg-background
                                 text-sm focus:outline-none focus:ring-0
-                                ${field.value ? "text-foreground" : "text-muted-foreground"}
+                                [&::-webkit-calendar-picker-indicator]:opacity-0 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:cursor-pointer
+                                ${field.value ? "text-foreground" : "text-transparent"}
                               `}
-                            >
-                              {field.value
-                                ? new Date(field.value).toLocaleDateString("en-IN", {
-                                  day: "2-digit",
-                                  month: "short",
-                                  year: "numeric",
-                                })
-                                : "travel date"}
-                            </button>
-
-                            {/* Calendar popover — opens upward */}
-                            {calOpen && (
-                              <div className="absolute z-50 bottom-full mb-2 left-0 shadow-xl rounded-xl overflow-hidden border border-border bg-card">
-                                <Calendar
-                                  minDate={today}
-                                  value={field.value ? new Date(field.value) : null}
-                                  onChange={(val) => {
-                                    if (val instanceof Date) {
-                                      const yyyy = val.getFullYear();
-                                      const mm = String(val.getMonth() + 1).padStart(2, "0");
-                                      const dd = String(val.getDate()).padStart(2, "0");
-                                      field.onChange(`${yyyy}-${mm}-${dd}`);
-                                    }
-                                    setCalOpen(false);
-                                  }}
-                                />
-                              </div>
+                            />
+                            {!field.value && (
+                              <span className="absolute left-12 right-4 top-1/2 -translate-y-1/2 text-sm text-muted-foreground pointer-events-none truncate">
+                                travel date
+                              </span>
                             )}
                           </div>
                         </FormControl>

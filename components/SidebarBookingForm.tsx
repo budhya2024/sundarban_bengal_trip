@@ -1,10 +1,8 @@
 "use client";
 
-import React, { useTransition, useState, useRef, useEffect } from "react";
+import React, { useTransition, useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import Calendar from "react-calendar";
-import "react-calendar/dist/Calendar.css";
 import Link from "next/link";
 import {
   FaSpinner,
@@ -36,23 +34,9 @@ import { createBooking } from "@/app/actions/home.actions";
 export const SidebarBookingForm = ({ packageName }: { packageName: string }) => {
   const [isPending, startTransition] = useTransition();
   const [isSuccess, setIsSuccess] = useState(false);
-  const [calOpen, setCalOpen] = useState(false);
-  const calRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  // Close calendar when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (calRef.current && !calRef.current.contains(e.target as Node)) {
-        setCalOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  const todayStr = new Date().toISOString().split("T")[0];
 
   const form = useForm<BookingValues>({
     resolver: zodResolver(BookingSchema),
@@ -218,48 +202,27 @@ export const SidebarBookingForm = ({ packageName }: { packageName: string }) => 
                   Travel Date <span className="text-destructive">*</span>
                 </FormLabel>
                 <FormControl>
-                  <div className="relative" ref={calRef}>
+                  <div className="relative">
                     <FaCalendarAlt className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-primary pointer-events-none z-10" />
-                    <button
-                      type="button"
-                      onClick={() => setCalOpen((o) => !o)}
-                      className={`w-full h-11 pl-8 pr-2.5 text-left border border-input rounded-sm bg-background text-sm focus:outline-none focus:ring-0 truncate ${field.value
-                        ? "text-foreground"
-                        : "text-muted-foreground"
-                        }`}
-                    >
-                      {field.value
-                        ? new Date(field.value).toLocaleDateString("en-IN", {
-                          day: "2-digit",
-                          month: "short",
-                          year: "numeric",
-                        })
-                        : "Select Date"}
-                    </button>
-
-                    {/* Calendar popover — opens upward */}
-                    {calOpen && (
-                      <div className="absolute z-50 bottom-full mb-2 left-0 shadow-xl rounded-lg overflow-hidden border border-border bg-card">
-                        <Calendar
-                          minDate={today}
-                          value={field.value ? new Date(field.value) : null}
-                          onChange={(val) => {
-                            if (val instanceof Date) {
-                              const yyyy = val.getFullYear();
-                              const mm = String(val.getMonth() + 1).padStart(
-                                2,
-                                "0"
-                              );
-                              const dd = String(val.getDate()).padStart(
-                                2,
-                                "0"
-                              );
-                              field.onChange(`${yyyy}-${mm}-${dd}`);
-                            }
-                            setCalOpen(false);
-                          }}
-                        />
-                      </div>
+                    <input
+                      type="date"
+                      min={todayStr}
+                      value={field.value || ""}
+                      onChange={(e) => field.onChange(e.target.value)}
+                      onClick={(e) => {
+                        try {
+                          e.currentTarget.showPicker?.();
+                        } catch {}
+                      }}
+                      aria-label="Travel Date"
+                      className={`w-full h-11 pl-8 pr-2.5 border border-input rounded-sm bg-background text-sm focus:outline-none focus:ring-0 [&::-webkit-calendar-picker-indicator]:opacity-0 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:cursor-pointer ${
+                        field.value ? "text-foreground" : "text-transparent"
+                      }`}
+                    />
+                    {!field.value && (
+                      <span className="absolute left-8 right-2.5 top-1/2 -translate-y-1/2 text-sm text-muted-foreground pointer-events-none truncate">
+                        Select Date
+                      </span>
                     )}
                   </div>
                 </FormControl>

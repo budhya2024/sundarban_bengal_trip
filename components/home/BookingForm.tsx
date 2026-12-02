@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useState, useTransition, useRef } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import Calendar from "react-calendar";
-import "react-calendar/dist/Calendar.css";
 import {
   FaLock,
   FaPhoneAlt,
@@ -56,21 +54,9 @@ export const BookingForm = ({ isModal = false }: { isModal?: boolean }) => {
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [packages, setPackages] = useState<{ key: string; name: string }[]>([]);
-  const [calOpen, setCalOpen] = useState(false);
-  const calRef = useRef<HTMLDivElement>(null);
 
   const { toast } = useToast();
-
-  // Close calendar when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (calRef.current && !calRef.current.contains(e.target as Node)) {
-        setCalOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  const todayStr = new Date().toISOString().split("T")[0];
 
   useEffect(() => {
     (async () => {
@@ -193,65 +179,37 @@ export const BookingForm = ({ isModal = false }: { isModal?: boolean }) => {
                 */}
             <div className="col-span-1 md:contents">
               <div className="grid grid-cols-2 gap-2 sm:gap-4 md:contents">
-                {/* Travel Date — React Calendar */}
+                {/* Travel Date — Native Date Picker */}
                 <FormField
                   control={form.control}
                   name="date"
                   render={({ field }) => (
                     <FormItem className="md:col-auto">
-                      <div className="relative" ref={calRef}>
+                      <div className="relative">
                         <FaCalendarAlt className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground pointer-events-none z-10" />
-
-                        {/* Trigger button — shows placeholder or selected date */}
-                        <button
-                          type="button"
-                          onClick={() => setCalOpen((o) => !o)}
+                        <input
+                          type="date"
+                          min={todayStr}
+                          value={field.value || ""}
+                          onChange={(e) => field.onChange(e.target.value)}
+                          onClick={(e) => {
+                            try {
+                              e.currentTarget.showPicker?.();
+                            } catch {}
+                          }}
+                          aria-label="Travel Date"
                           className={`
-                              w-full h-12 pl-10 sm:pl-12 pr-3 sm:pr-4 text-left
+                              w-full h-12 pl-10 sm:pl-12 pr-3 sm:pr-4
                               border border-input rounded-md bg-background
-                              text-sm sm:text-base focus:outline-none focus:ring-0 truncate
-                              ${field.value ? "text-foreground" : "text-muted-foreground"}
+                              text-sm sm:text-base focus:outline-none focus:ring-0
+                              [&::-webkit-calendar-picker-indicator]:opacity-0 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:cursor-pointer
+                              ${field.value ? "text-foreground" : "text-transparent"}
                             `}
-                        >
-                          <span className="truncate block">
-                            {field.value
-                              ? new Date(field.value).toLocaleDateString(
-                                "en-IN",
-                                {
-                                  day: "2-digit",
-                                  month: "short",
-                                  year: "numeric",
-                                },
-                              )
-                              : "Select date"}
+                        />
+                        {!field.value && (
+                          <span className="absolute left-10 sm:left-12 right-3 top-1/2 -translate-y-1/2 text-sm sm:text-base text-muted-foreground pointer-events-none truncate">
+                            Select date
                           </span>
-                        </button>
-
-                        {/* Calendar popover */}
-                        {calOpen && (
-                          <div className="absolute z-50 bottom-full mb-2 left-0 shadow-lg rounded-xl overflow-hidden border border-border bg-card">
-                            <Calendar
-                              minDate={today}
-                              value={
-                                field.value ? new Date(field.value) : null
-                              }
-                              onChange={(val) => {
-                                if (val instanceof Date) {
-                                  // Store as YYYY-MM-DD string (matches BookingSchema)
-                                  const yyyy = val.getFullYear();
-                                  const mm = String(
-                                    val.getMonth() + 1,
-                                  ).padStart(2, "0");
-                                  const dd = String(val.getDate()).padStart(
-                                    2,
-                                    "0",
-                                  );
-                                  field.onChange(`${yyyy}-${mm}-${dd}`);
-                                }
-                                setCalOpen(false);
-                              }}
-                            />
-                          </div>
                         )}
                       </div>
                       <FormMessage className="text-xs" />
