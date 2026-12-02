@@ -30,15 +30,8 @@ const MASONRY_ASPECTS = [
   "aspect-[3/4]",
 ];
 
-const sanitizeUrl = (url?: string | null, width?: number) => {
-  const clean = (url || "").replace(/['"]+/g, "").trim();
-  if (!clean) return "";
-  if (clean.includes("ik.imagekit.io") && !clean.includes("tr=")) {
-    const tr = width ? `f-webp,q-80,w-${width}` : "f-webp,q-80";
-    return clean.includes("?") ? `${clean}&tr=${tr}` : `${clean}?tr=${tr}`;
-  }
-  return clean;
-};
+const sanitizeUrl = (url?: string | null) =>
+  (url || "").replace(/['"]+/g, "").trim();
 
 const GalleryPage = ({
   galleryItems,
@@ -143,7 +136,7 @@ const GalleryPage = ({
                 {visibleImages.map((image, index) => {
                   const aspectClass =
                     MASONRY_ASPECTS[index % MASONRY_ASPECTS.length];
-                  const imgSrc = sanitizeUrl(image.url, 600);
+                  const imgSrc = sanitizeUrl(image.url);
                   if (!imgSrc) return null;
 
                   return (
@@ -250,7 +243,7 @@ const GalleryPage = ({
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={sanitizeUrl(currentLightboxItem.url, 1600)}
+              src={sanitizeUrl(currentLightboxItem.url)}
               alt={currentLightboxItem.title || "Sundarban Photo"}
               className="max-w-full max-h-[80vh] object-contain rounded-xl shadow-2xl"
             />
