@@ -1,28 +1,47 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
+import { HeroSection } from "@/components/home/HeroSection";
+import TrustSection from "@/components/home/TrustSection";
+import { BookingForm } from "@/components/home/BookingForm";
 import { HomeSettingsValues } from "@/schemas/homeSettings.schema";
 import { getHomeSettings } from "@/app/actions/home.actions";
-import { HeroSection } from "@/components/home/HeroSection";
-import { DurgaPujaHeroSlider } from "@/components/home/DurgaPujaHeroSlider";
-import { BookingForm } from "@/components/home/BookingForm";
-import { AboutSection } from "@/components/home/WhyChooseSection";
-import { ExploreSundarbanSection } from "@/components/home/ExploreSundarbanSection";
-import { TourPackagesSection } from "@/components/home/TourPackagesSection";
-import { SonarBanglaPackagesSection } from "@/components/home/SonarBanglaPackagesSection";
-import { GallerySection } from "@/components/home/GallerySection";
-import { TestimonialsSection } from "@/components/home/TestimonialsSection";
-import { FAQSection } from "@/components/home/FAQSection";
-import { BlogSection } from "@/components/home/BlogSection";
-import { ContactSection } from "@/components/home/ContactSection";
-import { CTASection } from "@/components/home/CTASection";
-import HotelSwiper from "@/components/home/HotelSwiper";
-import HotelMenu from "@/components/home/HotelMenu";
-import { HeroSlider } from "@/components/home/HeroSlider";
-import TravelExperience from "@/components/home/TravelExperience";
-import TrustSection from "@/components/home/TrustSection";
+
+const TourPackagesSection = dynamic(() =>
+  import("@/components/home/TourPackagesSection").then((m) => m.TourPackagesSection)
+);
+const SonarBanglaPackagesSection = dynamic(() =>
+  import("@/components/home/SonarBanglaPackagesSection").then((m) => m.SonarBanglaPackagesSection)
+);
+const TravelExperience = dynamic(() => import("@/components/home/TravelExperience"));
+const HotelSwiper = dynamic(() => import("@/components/home/HotelSwiper"));
+const AboutSection = dynamic(() =>
+  import("@/components/home/WhyChooseSection").then((m) => m.AboutSection)
+);
+const ExploreSundarbanSection = dynamic(() =>
+  import("@/components/home/ExploreSundarbanSection").then((m) => m.ExploreSundarbanSection)
+);
+const GallerySection = dynamic(() =>
+  import("@/components/home/GallerySection").then((m) => m.GallerySection)
+);
+const HotelMenu = dynamic(() => import("@/components/home/HotelMenu"));
+const TestimonialsSection = dynamic(() =>
+  import("@/components/home/TestimonialsSection").then((m) => m.TestimonialsSection)
+);
+const FAQSection = dynamic(() =>
+  import("@/components/home/FAQSection").then((m) => m.FAQSection)
+);
+const BlogSection = dynamic(() =>
+  import("@/components/home/BlogSection").then((m) => m.BlogSection)
+);
+const CTASection = dynamic(() =>
+  import("@/components/home/CTASection").then((m) => m.CTASection)
+);
+const Footer = dynamic(() =>
+  import("@/components/Footer").then((m) => m.Footer)
+);
 
 const Index = () => {
   const [homeSetting, setHomeSetting] = useState<HomeSettingsValues | null>(
@@ -46,7 +65,6 @@ const Index = () => {
     <main className="min-h-screen">
       <Navbar />
       <HeroSection />
-      {/* <DurgaPujaHeroSlider /> */}
       <TrustSection />
       <BookingForm />
       <TourPackagesSection />
@@ -63,7 +81,6 @@ const Index = () => {
       />
       <FAQSection data={homeSetting?.faqs || []} loading={loading} />
       <BlogSection />
-      {/* <ContactSection /> */}
       <CTASection />
       <Footer />
     </main>

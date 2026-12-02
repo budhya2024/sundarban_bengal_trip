@@ -1,15 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay, EffectFade } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-fade";
 
-import Link from "next/link";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Clock4, Star, Tag } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Star } from "lucide-react";
 
 const slides = [
   {
@@ -45,8 +43,6 @@ const slides = [
 ];
 
 export const HeroSection = () => {
-  const [progress, setProgress] = useState(0);
-
   useEffect(() => {
     // Defer preloading subsequent slide images until after critical LCP has painted
     const timer = setTimeout(() => {
@@ -56,7 +52,7 @@ export const HeroSection = () => {
           img.src = slide.image;
         }
       });
-    }, 2500);
+    }, 3000);
 
     return () => clearTimeout(timer);
   }, []);
@@ -73,9 +69,6 @@ export const HeroSection = () => {
           delay: 5000,
           disableOnInteraction: false,
         }}
-        onAutoplayTimeLeft={(_swiper, _time, percentage) => {
-          setProgress((1 - percentage) * 100);
-        }}
         effect="fade"
         loop={true}
         className="h-[340px] md:h-[80vh]"
@@ -89,9 +82,10 @@ export const HeroSection = () => {
                 alt={slide.title}
                 fill
                 priority={index === 0}
+                fetchPriority={index === 0 ? "high" : "auto"}
                 loading={index === 0 ? "eager" : "lazy"}
-                quality={75}
-                sizes="(max-width: 768px) 100vw, 100vw"
+                quality={70}
+                sizes="100vw"
                 className="object-cover"
               />
 

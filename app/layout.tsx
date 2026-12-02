@@ -3,12 +3,10 @@ import Script from "next/script";
 import { IBM_Plex_Sans, Hind_Siliguri } from "next/font/google";
 
 import "./globals.css";
-import "swiper/css";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
-import { ScrollToTop } from "@/components/ScrollToTop";
 import { SocialSidebar } from "@/components/SocialSidebar";
 import { MobileCallbackBar } from "@/components/MobileCallbackBar";
 import TanstackProvider from "@/components/TanstackProvider";
@@ -435,9 +433,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <TanstackProvider>
           <TooltipProvider>
             <Sonner />
-
-            <ScrollToTop />
-
             <SocialSidebar />
 
             {/* <GlobalBookingModal /> */}
