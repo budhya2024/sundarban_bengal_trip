@@ -74,9 +74,11 @@ export default function HotelMenu() {
               <div className="relative h-[240px] md:h-[360px] rounded-2xl overflow-hidden shadow-lg group">
                 <Image
                   src={item.image}
-                  alt={item.name}
+                  alt={`${item.name} — authentic Bengali dish served on Sundarban tours`}
                   fill
-                  sizes="(max-width: 768px) 240px, 320px"
+                  sizes="(max-width: 768px) 220px, 300px"
+                  quality={75}
+                  loading="lazy"
                   className="object-cover group-hover:scale-105 transition duration-500"
                 />
 

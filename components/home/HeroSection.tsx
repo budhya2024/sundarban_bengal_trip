@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect } from "react";
+import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Autoplay, EffectFade } from "swiper/modules";
+import { Navigation, Autoplay, EffectFade, Keyboard } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-fade";
 
+import Link from "next/link";
 import Image from "next/image";
-import { Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Clock4, Star, Tag } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const slides = [
   {
@@ -43,24 +45,13 @@ const slides = [
 ];
 
 export const HeroSection = () => {
-  useEffect(() => {
-    // Defer preloading subsequent slide images until after critical LCP has painted
-    const timer = setTimeout(() => {
-      slides.slice(1).forEach((slide) => {
-        if (typeof window !== "undefined") {
-          const img = new window.Image();
-          img.src = slide.image;
-        }
-      });
-    }, 3000);
-
-    return () => clearTimeout(timer);
-  }, []);
+  const [progress, setProgress] = useState(0);
 
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-hidden" aria-label="Featured Sundarban Tour Packages">
       <Swiper
-        modules={[Navigation, Autoplay, EffectFade]}
+        modules={[Navigation, Autoplay, EffectFade, Keyboard]}
+        keyboard={{ enabled: true }}
         navigation={{
           nextEl: ".hero-next",
           prevEl: ".hero-prev",
@@ -68,6 +59,9 @@ export const HeroSection = () => {
         autoplay={{
           delay: 5000,
           disableOnInteraction: false,
+        }}
+        onAutoplayTimeLeft={(_swiper, _time, percentage) => {
+          setProgress((1 - percentage) * 100);
         }}
         effect="fade"
         loop={true}
@@ -79,12 +73,12 @@ export const HeroSection = () => {
               {/* Background Image: only slide 0 is LCP prioritized */}
               <Image
                 src={slide.image}
-                alt={slide.title}
+                alt={`${slide.title} — Sundarban boat safari and tour experience`}
                 fill
                 priority={index === 0}
-                fetchPriority={index === 0 ? "high" : "auto"}
+                fetchPriority={index === 0 ? "high" : "low"}
                 loading={index === 0 ? "eager" : "lazy"}
-                quality={70}
+                quality={75}
                 sizes="100vw"
                 className="object-cover"
               />

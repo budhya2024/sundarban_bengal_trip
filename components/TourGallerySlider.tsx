@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination, Navigation, EffectFade } from "swiper/modules";
+import { Autoplay, Pagination, Navigation, EffectFade, Keyboard } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
@@ -32,7 +32,8 @@ export const TourGallerySlider = () => {
     <div data-aos="fade-up" className="space-y-3">
       <div className="relative rounded-xl overflow-hidden shadow-elevated group">
         <Swiper
-          modules={[Autoplay, Pagination, Navigation, EffectFade]}
+          modules={[Autoplay, Pagination, Navigation, EffectFade, Keyboard]}
+          keyboard={{ enabled: true }}
           effect="fade"
           autoplay={{ delay: 3200, disableOnInteraction: false }}
 
@@ -48,10 +49,12 @@ export const TourGallerySlider = () => {
               <div className="relative w-full h-56 sm:h-72 md:h-80">
                 <Image
                   src={img.src}
-                  alt={img.caption}
+                  alt={`${img.caption} — Sundarban Bengal Trip`}
                   fill
+                  loading="lazy"
+                  quality={75}
                   className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="(max-width: 768px) 100vw, 40vw"
                 />
                 {/* Gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
@@ -68,13 +71,15 @@ export const TourGallerySlider = () => {
 
         {/* Prev / Next — visible on touch & desktop hover */}
         <button
-          className="gallery-prev absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-[4px] bg-white/20 backdrop-blur-sm border border-white/30 text-white flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity hover:bg-white/40 cursor-pointer"
+          type="button"
+          className="gallery-prev absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-[4px] bg-white/20 backdrop-blur-sm border border-white/30 text-white flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-opacity hover:bg-white/40 cursor-pointer"
           aria-label="Previous photo"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
         <button
-          className="gallery-next absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-[4px] bg-white/20 backdrop-blur-sm border border-white/30 text-white flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity hover:bg-white/40 cursor-pointer"
+          type="button"
+          className="gallery-next absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-[4px] bg-white/20 backdrop-blur-sm border border-white/30 text-white flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-opacity hover:bg-white/40 cursor-pointer"
           aria-label="Next photo"
         >
           <ChevronRight className="w-4 h-4" />

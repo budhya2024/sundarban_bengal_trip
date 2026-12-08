@@ -139,33 +139,40 @@ const GalleryPage = ({
                   const imgSrc = sanitizeUrl(image.url);
                   if (!imgSrc) return null;
 
+                  const altText = image.title
+                    ? `${image.title} — Sundarban Bengal Trip`
+                    : `Sundarban mangrove and wildlife gallery photo ${index + 1}`;
+
                   return (
                     <div
                       key={image.id || index}
-                      className={`break-inside-avoid mb-3 sm:mb-4 group relative block w-full ${aspectClass} rounded-2xl overflow-hidden bg-muted/30 border border-border/40 shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer`}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Open ${altText}`}
+                      className={`break-inside-avoid mb-3 sm:mb-4 group relative block w-full ${aspectClass} rounded-2xl overflow-hidden bg-muted/30 border border-border/40 shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary`}
                       onClick={() => setLightboxIndex(index)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setLightboxIndex(index);
+                        }
+                      }}
                     >
                       <img
                         src={imgSrc}
-                        alt={image.title || "Sundarban Trip Photo"}
+                        alt={altText}
                         loading="lazy"
                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                       />
 
                       {/* Clean Hover Overlay */}
                       <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-start justify-end p-3 sm:p-4">
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setLightboxIndex(index);
-                          }}
+                        <span
+                          aria-hidden="true"
                           className="w-8 h-8 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-lg transition-transform hover:scale-110"
-                          title="View Full Photo"
-                          aria-label="View Full Photo"
                         >
                           <Maximize2 className="w-4 h-4" />
-                        </button>
+                        </span>
                       </div>
                     </div>
                   );
@@ -209,6 +216,9 @@ const GalleryPage = ({
       {/* Lightbox Modal with Carousel Controls & Keyboard Nav */}
       {currentLightboxItem && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Gallery photo lightbox"
           className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
           onClick={() => setLightboxIndex(null)}
         >

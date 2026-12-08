@@ -145,6 +145,7 @@ export default function HotelSwiper() {
                     alt={hotel.alt}
                     fill
                     sizes="(max-width: 768px) 288px, 384px"
+                    quality={75}
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />
@@ -169,6 +170,7 @@ export default function HotelSwiper() {
                     alt={hotel.alt}
                     fill
                     sizes="(max-width: 768px) 288px, 384px"
+                    quality={75}
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />

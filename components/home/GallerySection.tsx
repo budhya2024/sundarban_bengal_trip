@@ -78,10 +78,18 @@ export const GallerySection = () => {
                 >
                   <Image
                     src={image.url}
-                    alt={image.title || "Sundarban Gallery"}
+                    alt={
+                      image.title
+                        ? `${image.title} — Sundarban Jungle Safari`
+                        : `Sundarban Jungle Safari moment ${index + 1}`
+                    }
                     fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    quality={90}
+                    sizes={
+                      index === 0
+                        ? "(max-width: 768px) 100vw, 50vw"
+                        : "(max-width: 768px) 50vw, 25vw"
+                    }
+                    quality={75}
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />

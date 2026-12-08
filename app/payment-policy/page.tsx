@@ -3,6 +3,7 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
+import { CreditCard, Landmark, ShieldCheck, Smartphone } from "lucide-react";
 
 const PaymentPolicy = () => {
 
@@ -90,6 +91,37 @@ const PaymentPolicy = () => {
                   and WhatsApp upon receipt of payment.
                 </li>
               </ul>
+
+              {/* Secure Payment Options Showcase */}
+              <div className="mt-6 rounded-xl border border-border bg-muted/40 p-5">
+                <div className="flex items-center gap-2 text-primary font-semibold mb-4">
+                  <ShieldCheck className="w-5 h-5" />
+                  <span>100% Secure Payment Options</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="rounded-lg border border-border bg-card p-3.5 flex items-start gap-3">
+                    <Smartphone className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-semibold text-foreground text-sm">UPI Payments</p>
+                      <p className="text-xs text-muted-foreground">Google Pay, PhonePe, Paytm, BHIM UPI</p>
+                    </div>
+                  </div>
+                  <div className="rounded-lg border border-border bg-card p-3.5 flex items-start gap-3">
+                    <CreditCard className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-semibold text-foreground text-sm">Credit &amp; Debit Cards</p>
+                      <p className="text-xs text-muted-foreground">Visa, Mastercard, RuPay (SSL Encrypted)</p>
+                    </div>
+                  </div>
+                  <div className="rounded-lg border border-border bg-card p-3.5 flex items-start gap-3">
+                    <Landmark className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-semibold text-foreground text-sm">Bank Transfer</p>
+                      <p className="text-xs text-muted-foreground">NEFT, IMPS, RTGS &amp; Official Desk</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
             {/* Section 3 */}

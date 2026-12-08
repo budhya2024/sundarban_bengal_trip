@@ -31,7 +31,7 @@ const get30DaysBookingData = (identifier: string, index: number) => {
 
 // Swiper
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination } from "swiper/modules";
+import { Autoplay, Pagination, Keyboard } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import { PackageSkeleton } from "./TourPackagesSection";
@@ -93,7 +93,8 @@ export const SonarBanglaPackagesSection = () => {
           </div>
         ) : (
           <Swiper
-            modules={[Autoplay, Pagination]}
+            modules={[Autoplay, Pagination, Keyboard]}
+            keyboard={{ enabled: true }}
             autoplay={{ delay: 4500, disableOnInteraction: false }}
             pagination={{ clickable: true }}
             spaceBetween={20}
