@@ -4,9 +4,9 @@ const items = [
   {
     title: "Pickup & Transfer",
     description:
-      "Convenient pickup from Science City, Howrah or Sealdah and comfortable Pickup & Drop to the Godhkhali ferry ghat.",
-    image: "/assets/hose-boat.webp",
-    alt: "Pickup and transfer",
+      "Convenient AC vehicle pickup from Science City, Howrah, or Sealdah with a comfortable drop-off at Godkhali ferry ghat.",
+    image: "/assets/pickup.webp",
+    alt: "AC vehicle pickup and transfer from Kolkata to Godkhali ferry ghat",
   },
   {
     title: "Comfortable Stay",

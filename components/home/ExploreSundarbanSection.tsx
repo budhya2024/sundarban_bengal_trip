@@ -86,7 +86,7 @@ export const ExploreSundarbanSection = () => {
                 Book Your Sundarban Tour From Kolkata Today
               </h3>
               <p className="text-muted-foreground mb-4">
-                Need a break and want to experience the wild life far away from Kolkata! This is your only chance to breath in the fresh air of mangrove. Our Sundarban tour booking is going on. Book your seat now for a comfortable journey with Sundarban tour package from kolkata from the buzzling street of Kolkata to the mysterious land of Royal Bengal tigers.
+                Need a break and want to experience wildlife far away from the city? Here is your chance to breathe in the fresh air of the mangroves. Bookings for our Sundarban tours are now open—reserve your seat for a comfortable journey from the bustling streets of Kolkata to the mysterious land of the Royal Bengal Tiger.
               </p>
 
               <Button variant="hero" asChild>

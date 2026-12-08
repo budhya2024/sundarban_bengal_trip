@@ -64,7 +64,7 @@ export default function TrustSection() {
 
         {/* Text */}
         <p className="text-sm md:text-lg font-semibold text-white">
-          Join <span className="font-bold">10,000+</span> Happy travelers
+          Join <span className="font-bold">10,000+</span> Happy Travelers
         </p>
 
         {/* Avatars */}

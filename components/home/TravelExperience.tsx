@@ -7,14 +7,14 @@ const features = [
   {
     title: "Pickup & Transfer",
     description:
-      "Convenient pickup from Science City, Howrah or Sealdah and comfortable Pickup & Drop to the Godhkhali ferry ghat.",
-    image: "/assets/hose-boat.webp",
-    alt: "Pickup and transfer",
+      "Convenient AC vehicle pickup from Science City, Howrah, or Sealdah with a comfortable drop-off at Godkhali ferry ghat.",
+    image: "/assets/pickup.webp",
+    alt: "AC vehicle pickup and transfer from Kolkata to Godkhali ferry ghat",
   },
   {
     title: "Comfortable Stay",
     description:
-      "Pre-booked cozy resorts or hotels close to nature so you can relax after the day’s adventures.",
+      "Pre-booked cozy resorts and hotels close to nature so you can relax after the day’s adventures.",
     image: "/assets/sonarbanglahotel.webp",
     alt: "Hotel stay",
   },
@@ -33,14 +33,14 @@ export default function TravelExperience() {
       <div className="container">
         <div className="space-y-6 text-left">
           <h2 className="font-display text-2xl md:text-3xl  font-bold leading-tight text-foreground max-w-5xl">
-            Explore the Beauty of Sundarban with Premium Travel Experience
+            Explore the Beauty of Sundarban with a Premium Travel Experience
           </h2>
 
           <p className="text-base text-muted-foreground leading-relaxed">
-            The true transition into the wild begins the moment you leave the restless streets of Kolkata. The journey from the city to the Sundarbans is beautiful—watching towering buildings slowly melt away into endless paddy fields, little muddy huts and quiet village life as you head deep into the South 24 Parganas.
+            The true transition into the wild begins the moment you leave the bustling streets of Kolkata. The journey from the city to the Sundarbans is unforgettable—watching towering buildings slowly give way to endless paddy fields, earthen cottages, and quiet village life as you head deep into South 24 Parganas.
           </p>
           <p className="text-base text-muted-foreground leading-relaxed">
-            Experience the journey starting with a premium vehicle pick up from Kolkata , transporting you directly to the Mangrove forests with the Safari boats experience, luxury resort and premium cuisines on board with Sundarban tour package from kolkata.
+            Your journey starts with a comfortable AC vehicle pickup from Kolkata, taking you straight to the mangrove gateway for guided boat safaris, cozy resort stays, and authentic Bengali cuisine—all included in our Sundarban tour package from Kolkata.
           </p>
         </div>
 

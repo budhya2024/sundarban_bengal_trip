@@ -14,42 +14,42 @@ const features = [
   {
     icon: FaBed,
     title: "ACCOMMODATION",
-    description: "We provide the best accommodation facility",
+    description: "Comfortable, clean resorts and hotel stays",
   },
   {
     icon: FaBowlFood,
     title: "GOOD FOOD",
-    description: "We provide the best kind of Bengali food",
+    description: "Authentic, freshly prepared Bengali cuisine",
   },
   {
     icon: FaShieldHalved,
     title: "SAFETY",
-    description: "Your safety is our most priority job here",
+    description: "Your safety is our top priority at every step",
   },
   {
     icon: FaLock,
     title: "PRIVACY",
-    description: "We know the value of the privacy of our visitors",
+    description: "We respect and protect our guests' privacy",
   },
   {
     icon: FaShip,
     title: "HOUSE BOAT",
-    description: "You will get best boating experience",
+    description: "Enjoy a smooth, scenic river cruise experience",
   },
   {
     icon: FaCarSide,
     title: "PICKUP & DROP",
-    description: "We also provide efficient pickup & drop service",
+    description: "Reliable door-to-door pickup and drop-off service",
   },
   {
     icon: FaCamera,
     title: "SIGHTSEEING",
-    description: "make your experience memorable here",
+    description: "Curated sightseeing to make your trip unforgettable",
   },
   {
     icon: FaUserDoctor,
     title: "DOCTOR ON CALL",
-    description: "Emergency doctor call available anytime",
+    description: "24/7 on-call medical assistance for emergencies",
   },
 ];
 
@@ -85,10 +85,10 @@ export const AboutSection = () => {
 
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-6">
-              Our expertly organised Sundarban trips are designed to immerse you safely into this UNESCO World Heritage site. For over 15 years Sundarban Bengal trip has been the first choice for wildlife enthusiastic and adventure seeker people. We take care of every detail—from securing required forest department permits and arranging local, naturalist guides to booking eco-friendly jungle resorts.
+              Our expertly organized Sundarban trips are designed to immerse you safely in this UNESCO World Heritage Site. For over 15 years, Sundarban Bengal Trip has been the trusted choice for wildlife enthusiasts and adventure seekers. We take care of every detail—from securing forest department permits and arranging local naturalist guides to booking eco-friendly jungle resorts.
             </p>
             <p className="text-muted-foreground leading-relaxed ">
-              Whether you are an wildlife photographer, a birdwatcher, or a traveler seeking deep tranquility,  Sundarban tour package from kolkata balance thrilling wilderness exploration with sustainable, responsible travel practices that support local island communities.
+              Whether you are a wildlife photographer, a birdwatcher, or a traveler seeking deep tranquility, our Sundarban tour packages from Kolkata balance thrilling wilderness exploration with sustainable, responsible travel practices that support local island communities.
             </p>
 
 
