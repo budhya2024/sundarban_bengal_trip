@@ -3,6 +3,7 @@ import Script from "next/script";
 import { IBM_Plex_Sans, Hind_Siliguri } from "next/font/google";
 
 import "./globals.css";
+import "swiper/css";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toaster";
