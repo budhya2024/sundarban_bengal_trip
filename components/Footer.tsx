@@ -403,7 +403,7 @@ export const Footer = () => {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex flex-col gap-1">
               <p className="text-primary-foreground/60 text-sm">
-                © {new Date().getFullYear()}, Sundarban Bengal Trips. All rights
+                © {new Date().getFullYear()}, Sundarban Bengal Trip. All rights
                 reserved.
               </p>
 
