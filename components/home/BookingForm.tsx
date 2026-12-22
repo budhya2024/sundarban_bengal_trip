@@ -385,7 +385,7 @@ export const BookingForm = ({ isModal = false }: { isModal?: boolean }) => {
 
   const ModalComponent = (
     <Dialog open={isSuccessModalOpen} onOpenChange={setIsSuccessModalOpen}>
-      <DialogContent className="sm:max-w-md border-none rounded-3xl p-0 overflow-hidden shadow-2xl outline-none">
+      <DialogContent id="booking-success-modal" className="sm:max-w-md border-none rounded-3xl p-0 overflow-hidden shadow-2xl outline-none">
         {/* Green gradient banner */}
         <div className="relative bg-gradient-to-br from-[#064e3b] via-[#0b664a] to-[#047857] px-8 pt-12 pb-16 text-center overflow-hidden">
           <div className="relative inline-flex items-center justify-center mb-5">

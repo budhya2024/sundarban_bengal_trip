@@ -130,6 +130,7 @@ export const BookingModal = ({
       )}
 
       <DialogContent
+        id={isSuccess ? "booking-success-modal" : undefined}
         className={`w-[95%] sm:max-w-[540px]  sm:w-full max-h-[90vh] overflow-y-auto rounded-3xl transition-all duration-300 ${isSuccess ? "pt-10 px-0 pb-0 overflow-hidden shadow-2xl" : "p-6 md:p-8"
           }`}
       >
