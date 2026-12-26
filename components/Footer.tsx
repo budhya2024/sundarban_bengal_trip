@@ -144,10 +144,7 @@ export const Footer = () => {
                   name: "Sundarban Durga Puja Special Packages",
                   link: "/sundarban-durga-puja-special-packages",
                 },
-                {
-                  name: "Customised Tour Package",
-                  link: "/contact",
-                },
+
               ].map((item) => (
                 <li key={item.name}>
                   <Link
@@ -378,25 +375,6 @@ export const Footer = () => {
           </div>
         </div>
 
-        {/* Secure Payment Options Strip */}
-        <div className="mt-6 pt-6 border-t border-primary-foreground/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-primary-foreground/80">
-          <div className="flex items-center gap-2 font-medium text-primary-foreground">
-            <ShieldCheck className="w-4 h-4 text-secondary shrink-0" />
-            <span>100% Secure Payment Options:</span>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            {["UPI (GPay / PhonePe / Paytm)", "Visa / Mastercard / RuPay", "Net Banking (NEFT / IMPS)", "256-Bit SSL Protected"].map(
-              (method) => (
-                <span
-                  key={method}
-                  className="px-2.5 py-1 rounded-[4px] bg-primary-foreground/10 border border-primary-foreground/15 text-[11px] font-medium"
-                >
-                  {method}
-                </span>
-              )
-            )}
-          </div>
-        </div>
 
         {/* Bottom Bar */}
         <div className="mt-8  pt-6 md:pt-8 border-t border-primary-foreground/20">

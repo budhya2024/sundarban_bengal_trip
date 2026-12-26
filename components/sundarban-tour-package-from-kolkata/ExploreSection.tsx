@@ -91,9 +91,9 @@ export const ExploreSection = () => {
 
                         <p className="text-white/80 text-xs sm:text-sm mb-4">{item.subtitle}</p>
 
-                        <div className="rounded-xl border border-white/15 bg-black/40 backdrop-blur-md p-4 shadow-lg">
+                        <div className="rounded-full border border-white/15 bg-black/40 backdrop-blur-md p-4 shadow-lg">
                           <div className="flex items-center gap-3 mb-2">
-                            <div className="w-9 h-9 rounded-lg bg-secondary/20 flex items-center justify-center shrink-0">
+                            <div className="w-9 h-9 rounded-full bg-secondary/20 flex items-center justify-center shrink-0">
                               <ShieldCheck className="w-5 h-5 text-secondary" />
                             </div>
 
@@ -125,7 +125,7 @@ export const ExploreSection = () => {
               <div className="space-y-6">
                 {/* Feature 1 */}
                 <div className="flex gap-4 items-start">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
                     <Trees className="w-6 h-6 text-primary" />
                   </div>
 
@@ -143,7 +143,7 @@ export const ExploreSection = () => {
 
                 {/* Feature 2 */}
                 <div className="flex gap-4 items-start">
-                  <div className="w-12 h-12 rounded-xl bg-secondary/15 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-12 h-12 rounded-full bg-secondary/15 flex items-center justify-center shrink-0 mt-0.5">
                     <Sparkles className="w-6 h-6 text-secondary" />
                   </div>
 
@@ -177,7 +177,7 @@ export const ExploreSection = () => {
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                   <a
                     href="tel:+917586889519"
-                    className="inline-flex items-center justify-center gap-2.5 bg-primary hover:bg-primary/90 text-white font-semibold px-5 py-3 rounded-xl shadow-sm transition-all  text-sm"
+                    className="inline-flex items-center justify-center gap-2.5 bg-primary hover:bg-primary/90 text-white font-semibold px-5 py-3 rounded-full shadow-sm transition-all  text-sm"
                   >
                     <Phone className="w-4 h-4" />
                     <span>+91 75868 89519</span>
@@ -185,7 +185,7 @@ export const ExploreSection = () => {
 
                   <a
                     href="mailto:sundarbanbengaltrip@gmail.com"
-                    className="inline-flex items-center justify-center gap-2.5 bg-muted hover:bg-secondary/15 text-foreground hover:text-secondary font-medium px-5 py-3 rounded-xl border border-border/60 transition-colors text-sm"
+                    className="inline-flex items-center justify-center gap-2.5 bg-muted hover:bg-secondary/15 text-foreground hover:text-secondary font-medium px-5 py-3 rounded-full border border-border/60 transition-colors text-sm"
                   >
                     <Mail className="w-4 h-4" />
                     <span>Contact Us</span>

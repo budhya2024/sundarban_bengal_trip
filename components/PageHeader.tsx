@@ -48,9 +48,9 @@ export const PageHeader = ({
           </div>
 
           {/* Title */}
-          <h1 className="font-display text-xl sm:text-3xl md:text-4xl  font-bold text-white leading-relaxed  mb-3 sm:mb-6 max-w-4xl">
+          <p className="font-display text-xl sm:text-3xl md:text-4xl  font-bold text-white leading-relaxed  mb-3 sm:mb-6 max-w-4xl">
             {title}
-          </h1>
+          </p>
 
           {/* Line */}
           <div className="w-16 sm:w-24 md:w-32 h-[2.5px] bg-secondary mb-2.5 sm:mb-3.5 rounded-full" />

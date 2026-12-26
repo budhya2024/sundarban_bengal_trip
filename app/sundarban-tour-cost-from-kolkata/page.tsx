@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
@@ -167,6 +168,35 @@ export default function Page() {
           subtitle="Complete package price guide for budget, family and luxury travelers with hotel, food, boat safari, and season-based pricing."
           backgroundImage="/assets/howrah-bridge-howrah-west-bengal-city-1-hero.webp"
         />
+
+        {/* Factors Influencing Sundarban Tour Package Price */}
+        <section className="py-10 md:py-16 bg-background border-t border-border/40">
+          <div className="container">
+            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] items-center">
+              <div className="relative h-64 sm:h-80 lg:h-[340px] w-full rounded-2xl overflow-hidden shadow-md border border-border/40">
+                <Image
+                  src="/assets/group-tour-sundarban.webp"
+                  alt="Group Sundarban tour package pricing and boat safari"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  quality={75}
+                  loading="lazy"
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="space-y-4">
+                <h2 className="font-display text-xl md:text-2xl lg:text-3xl font-bold text-foreground">
+                  What Factors Influence the Final Price of a Sundarban Tour Package?
+                </h2>
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                  Unlike a standard price, the price for a holiday to the Sundarbans will vary according to a number of factors. Larger parties can often divide costs more effectively than either two or three people. Further, single-occupancy rooms tend to be more expensive than those where two or three people share. As mentioned above, hiring individual cars will also prove more costly than using communal transport. Likewise, hiring a private boat is more costly than travelling on a group boat. Prices also rise during popular times such as winter and at the weekend – however, reserving your holiday in good time helps to ensure that suitable holidays are available. To avoid unexpected charges always check both what is and isn&apos;t covered by any quotes that you receive.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <CostBody />
 
       </main>

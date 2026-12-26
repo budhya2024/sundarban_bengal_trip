@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
@@ -207,6 +208,34 @@ export default function Page() {
         />
 
         <PackageHero />
+
+        {/* Well-Planned Sundarban Tour Section */}
+        <section className="py-10 md:py-16 bg-background border-t border-border/40">
+          <div className="container">
+            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] items-center">
+              <div className="relative h-64 sm:h-80 lg:h-[340px] w-full rounded-2xl overflow-hidden shadow-md border border-border/40">
+                <Image
+                  src="/assets/sundarban-river-boating-with-mangrove-forest-.webp"
+                  alt="Well-planned Sundarban boat safari through the mangrove forest"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  quality={75}
+                  loading="lazy"
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="space-y-4">
+                <h2 className="font-display text-xl md:text-2xl lg:text-3xl font-bold text-foreground">
+                  What Makes a Well-Planned Sundarban Tour Different from an Ordinary Weekend Trip?
+                </h2>
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                  Whilst many take a car to a holiday destination to relax – a Sundarbans holiday is very different. Carefully organised tours utilise expert knowledge to optimise both boat trips and times when animals are most active to provide a highly interesting way of experiencing this unique environment. For those new to the area expert guides explain the complex interactions between tides, mangroves and fauna – information which is often overlooked by less experienced tourists. Furthermore, a well-managed holiday provides opportunities to engage with the nearby communities and learn more about life in the delta. Finally, by effectively combining periods spent travelling on the water with times for relaxation at your accommodation, you can easily adhere to the holiday timetable and make the most of each day and night – without becoming tired.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <JourneyHighlights />
 

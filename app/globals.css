@@ -420,6 +420,23 @@ select:focus {
   }
 }
 
+.snowflake {
+  will-change: transform;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 15px), 50vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 105vh, 0);
+  }
+}
+
 /* Swiper Pagination Dots Custom Styling */
 .swiper-pagination {
   position: relative !important;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
@@ -154,6 +155,34 @@ export default function CheapPackagePage() {
           subtitle="Affordable shared boat packages, budget hotel stays, and smart group tours for travelers from Kolkata."
           backgroundImage="/assets/sundarban-package-tour-from-kolkata-with-hotel-sonar-bangla.webp"
         />
+
+        {/* Smart Ways to Reduce Sundarban Travel Expenses */}
+        <section className="py-10 md:py-16 bg-background border-t border-border/40">
+          <div className="container">
+            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] items-center">
+              <div className="relative h-64 sm:h-80 lg:h-[340px] w-full rounded-2xl overflow-hidden shadow-md border border-border/40">
+                <Image
+                  src="/assets/sundarban-tour-cost.webp"
+                  alt="Budget-friendly Sundarban tour package from Kolkata"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  quality={75}
+                  loading="lazy"
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="space-y-4">
+                <h2 className="font-display text-xl md:text-2xl lg:text-3xl font-bold text-foreground">
+                  Smart Ways to Reduce Your Sundarban Travel Expenses Without Missing Essential Experiences
+                </h2>
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                  You do not need to forego key aspects of visiting the Sundarbans to save money. Often, both cheaper options and greater choice become available if you travel at times other than popular holiday periods and on weekdays. Traveling with a group – whether friends or relatives – also allows costs to be divided and reduces individual expenditure particularly where group transport and boats are used. You can then assess which areas you require &lsquo;luxury&rsquo; facilities and which you can manage with basic facilities. As mentioned above, always distinguish between &lsquo;must have&rsquo; items (for example food, entry tickets and boat trips) and &lsquo;nice-to-have&rsquo; extras (such as private car and boat arrangements and premium options) when organising your visit. Prior to making any payments, request a list of what is provided to ensure that you are not charged for extra items when you arrive. Finally, bring your own items such as drinking water, sunscreen and food to help to maintain low additional costs.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <CheapPackageContent />
 

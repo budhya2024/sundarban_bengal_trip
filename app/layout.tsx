@@ -10,6 +10,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { SocialSidebar } from "@/components/SocialSidebar";
 import { MobileCallbackBar } from "@/components/MobileCallbackBar";
+import { SnowfallEffect } from "@/components/SnowfallEffect";
 import TanstackProvider from "@/components/TanstackProvider";
 
 export const metadata: Metadata = {
@@ -435,6 +436,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <TooltipProvider>
             <Sonner />
             <SocialSidebar />
+
+            <SnowfallEffect />
 
             {/* <GlobalBookingModal /> */}
 

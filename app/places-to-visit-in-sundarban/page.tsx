@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
@@ -110,6 +111,34 @@ export default function PlacesToVisitPage() {
           subtitle="Explore the most beautiful tourist attractions, watchtowers, and wildlife spots in the Sundarbans with Sundarban Bengal Trip."
           backgroundImage="/assets/house-boat.webp"
         />
+
+        {/* Hidden Natural Experiences */}
+        <section className="py-10 md:py-16 bg-background border-t border-border/40">
+          <div className="container">
+            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] items-center">
+              <div className="relative h-64 sm:h-80 lg:h-[340px] w-full rounded-2xl overflow-hidden shadow-md border border-border/40">
+                <Image
+                  src="/assets/Dobanki-Watch-Tower.webp"
+                  alt="Dobanki Watch Tower and hidden natural attractions in Sundarban"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  quality={75}
+                  loading="lazy"
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="space-y-4">
+                <h2 className="font-display text-xl md:text-2xl lg:text-3xl font-bold text-foreground">
+                  Hidden Natural Experiences and Lesser-Known Attractions to Explore in Sundarban
+                </h2>
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                  Away from more popular areas, the Sundarbans provide opportunities to explore less well known aspects of this remarkable area. Boats weave between different channels and reveal both broad river mouths and more restricted passages where trees send out complex root systems into the water. As the tides ebb, visitors can observe a variety of wildlife including mudskippers and fiddler crabs along rivers and in coastal areas. At certain times of the year, the area becomes a great place to view a wide range of birds – including bright coloured kingfishers and hawks together with various species of waterfowl. Exploring less visited localities provides further opportunities to see distinctive buildings and learn about native skills and community lifestyles. Some watchtowers provide views across open areas including lakes, whilst others look out over forested areas. As mentioned earlier, boats determine which areas are accessible and so recognising your boat&apos;s itinerary will help to establish what areas and views you may come across.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <PlacesContent />
       </main>

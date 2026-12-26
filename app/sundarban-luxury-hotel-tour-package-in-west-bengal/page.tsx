@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
@@ -139,6 +140,34 @@ export default function SundarbanLuxuryHotelTourPackagePage() {
           subtitle="Ultimate Comfort & Nature — 5-star hospitality, luxury river suites at Hotel Sonar Bangla, and exclusive VIP boat safaris with sundarbanbengaltrip."
           backgroundImage="/assets/sonarbanglahotel.webp"
         />
+
+        {/* Luxury Stay in Sundarban Section */}
+        <section className="py-10 md:py-16 bg-background border-t border-border/40">
+          <div className="container">
+            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] items-center">
+              <div className="relative h-64 sm:h-80 lg:h-[340px] w-full rounded-2xl overflow-hidden shadow-md border border-border/40">
+                <Image
+                  src="/assets/sonar-bangla-hotel-suite.webp"
+                  alt="Luxury hotel suite stay in Sundarban West Bengal"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  quality={75}
+                  loading="lazy"
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="space-y-4">
+                <h2 className="font-display text-xl md:text-2xl lg:text-3xl font-bold text-foreground">
+                  What Defines a Comfortable Luxury Stay in the Remote Sundarban Region?
+                </h2>
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                  True luxury can be found in some of the more out-of-the-way places – such as the Sundarbans. Spacious, well-equipped and comfortably air conditioned accommodation provides a perfect place to relax following time spent travelling by boat. For even greater appeal, many accommodation providers offer excellent locations from which guests can enjoy beautiful river views and fresh air – without having to leave their accommodation to do so. Good food is also key – seek out establishments which prepare food in clean conditions using locally-sourced produce. Further, facilities are often adapted to cater for particular dietary needs (for example providing soft food for older people and children). Efficient and personalised service facilitates both check-in and requests relating to your accommodation. Above all, a satisfactory &lsquo;luxury&rsquo; holiday works well with scheduled boat trips and excursions to allow guests to move easily between relaxing at their accommodation and exploring the rivers.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <LuxuryTourContent />
       </main>

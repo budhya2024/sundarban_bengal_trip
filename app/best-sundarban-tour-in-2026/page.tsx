@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
@@ -120,6 +121,34 @@ export default function BestSundarbanTourIn2026Page() {
           subtitle="Plan an unforgettable wildlife holiday with premium stay, food & jungle safari with Sundarban Bengal Trip."
           backgroundImage="/assets/bestsundarbantourpackage.webp"
         />
+
+        {/* Comparing Sundarban Tour Packages in 2027 */}
+        <section className="py-10 md:py-16 bg-background border-t border-border/40">
+          <div className="container">
+            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] items-center">
+              <div className="relative h-64 sm:h-80 lg:h-[340px] w-full rounded-2xl overflow-hidden shadow-md border border-border/40">
+                <Image
+                  src="/assets/bestsundarbantourpackage.webp"
+                  alt="Best Sundarban tour package comparison for 2027"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  quality={75}
+                  loading="lazy"
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="space-y-4">
+                <h2 className="font-display text-xl md:text-2xl lg:text-3xl font-bold text-foreground">
+                  What Should Travellers Look for When Comparing Sundarban Tour Packages in 2027?
+                </h2>
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                  As more holiday options become available in 2027, it is important to analyse tour companies to assess the standard of provision they offer. Check that both the property and boats are well maintained and that rooms are clean. Confirm that suitable emergency electricity is provided and that boats have appropriate life-vests together with qualified personnel. Also check that on-board toilets are clean and that there are good seats for passengers to use when travelling by boat for long periods. Ensure that prices are clearly set out and that you receive a confirmed booking which details your room, boat transport and food plus information about any permits. Prior to making an initial payment, check company rules relating to changing or cancelling holidays – particularly where weather or personal circumstances may affect your holiday. To further assess companies, read up-to-date genuine comments from other holiday makers and check pictures taken on recent holidays to assess both the standard of provision and the level of service offered.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <BestTourContent />
       </main>

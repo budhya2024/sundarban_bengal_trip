@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
@@ -92,6 +93,34 @@ export default function SundarbanSonarBanglaResortPackagePage() {
           subtitle="Your Dream Holiday — 5-star comforts, luxury river view suites, swimming pool, and mangrove safaris with sundarbanbengaltrip."
           backgroundImage="/assets/sonarbanglahotel.webp"
         />
+
+        {/* Things to Know Before Booking Sonar Bangla Resort */}
+        <section className="py-10 md:py-16 bg-background border-t border-border/40">
+          <div className="container">
+            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] items-center">
+              <div className="relative h-64 sm:h-80 lg:h-[340px] w-full rounded-2xl overflow-hidden shadow-md border border-border/40">
+                <Image
+                  src="/assets/sonarbanglahotel.webp"
+                  alt="Hotel Sonar Bangla Resort in Gosaba Sundarban"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  quality={75}
+                  loading="lazy"
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="space-y-4">
+                <h2 className="font-display text-xl md:text-2xl lg:text-3xl font-bold text-foreground">
+                  Things to Know Before Booking Your Stay at Sonar Bangla Resort
+                </h2>
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                  This hotel is situated in the Gosaba area and overlooks the impressive Sundarbans. To ensure that you select the most appropriate accommodation to suit your party, find out which types of rooms (Deluxe, Premium and Suites) are available and ascertain information regarding maximum number of people and any additional bed provision. As mentioned above, a range of facilities are available for guests to enjoy including an open-air pool, garden and both indoor and outdoor game areas. Food may also be ordered from the hotels various restaurants – so establish if your holiday includes full board and/or particular meals. Be aware of both check-in and check-out times – particularly at peak periods when prior booking is required. Lastly, confirm how your holiday will link in with both boat excursions and other activities in order that you optimise your time.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <SonarBanglaResortContent />
       </main>
